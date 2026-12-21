@@ -1,0 +1,148 @@
+{
+  "actors": [
+    {
+      "group": "hero",
+      "index": 0,
+      "file": "hero-00.png",
+      "canvas": 144
+    },
+    {
+      "group": "hero",
+      "index": 1,
+      "file": "hero-01.png",
+      "canvas": 144
+    },
+    {
+      "group": "hero",
+      "index": 2,
+      "file": "hero-02.png",
+      "canvas": 144
+    },
+    {
+      "group": "hero",
+      "index": 3,
+      "file": "hero-03.png",
+      "canvas": 144
+    },
+    {
+      "group": "hero",
+      "index": 4,
+      "file": "hero-04.png",
+      "canvas": 144
+    },
+    {
+      "group": "hero",
+      "index": 5,
+      "file": "hero-05.png",
+      "canvas": 144
+    },
+    {
+      "group": "warden",
+      "index": 0,
+      "file": "warden-00.png",
+      "canvas": 300
+    },
+    {
+      "group": "warden",
+      "index": 1,
+      "file": "warden-01.png",
+      "canvas": 300
+    },
+    {
+      "group": "warden",
+      "index": 2,
+      "file": "warden-02.png",
+      "canvas": 300
+    },
+    {
+      "group": "warden",
+      "index": 3,
+      "file": "warden-03.png",
+      "canvas": 300
+    },
+    {
+      "group": "warden",
+      "index": 4,
+      "file": "warden-04.png",
+      "canvas": 300
+    },
+    {
+      "group": "warden",
+      "index": 5,
+      "file": "warden-05.png",
+      "canvas": 300
+    },
+    {
+      "group": "warden",
+      "index": 6,
+      "file": "warden-06.png",
+      "canvas": 300
+    },
+    {
+      "group": "warden",
+      "index": 7,
+      "file": "warden-07.png",
+      "canvas": 300
+    },
+    {
+      "group": "warden",
+      "index": 8,
+      "file": "warden-08.png",
+      "canvas": 300
+    },
+    {
+      "group": "warden",
+      "index": 9,
+      "file": "warden-09.png",
+      "canvas": 300
+    },
+    {
+      "group": "warden",
+      "index": 10,
+      "file": "warden-10.png",
+      "canvas": 300
+    },
+    {
+      "group": "warden",
+      "index": 11,
+      "file": "warden-11.png",
+      "canvas": 300
+    },
+    {
+      "group": "helper",
+      "index": 0,
+      "file": "helper-00.png",
+      "canvas": 104
+    },
+    {
+      "group": "helper",
+      "index": 1,
+      "file": "helper-01.png",
+      "canvas": 104
+    },
+    {
+      "group": "helper",
+      "index": 2,
+      "file": "helper-02.png",
+      "canvas": 104
+    },
+    {
+      "group": "helper",
+      "index": 3,
+      "file": "helper-03.png",
+      "canvas": 104
+    },
+    {
+      "group": "helper",
+      "index": 4,
+      "file": "helper-04.png",
+      "canvas": 104
+    },
+    {
+      "group": "helper",
+      "index": 5,
+      "file": "helper-05.png",
+      "canvas": 104
+    }
+  ]
+}

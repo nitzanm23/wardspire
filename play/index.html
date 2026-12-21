@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    WardSpire: the web game, which is Python with pygame, drawn on the canvas below.
+    Sections: Bar (home, keys, full screen), Stage (the canvas, the loader over it, and the
+      touch controls beside it).
+    The page only loads Python and starts it: every screen of the game, its menus included,
+    is drawn by the Python package.
+    src/play/main.ts downloads Pyodide, pygame and the game, shows the progress, and starts
+    them when the player presses Enter the spire (browsers allow sound only after a click).
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Play WardSpire in the browser: climb a tower of twelve realms and break the ward of each realm's warden. The game is Python with pygame, running in the page."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#0b1026" />
+    <meta name="color-scheme" content="dark" />
+
+    <title>WardSpire | Play in the Browser</title>
+
+    <link rel="icon" href="../favicon.ico" sizes="32x32" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://nitzanm23.github.io/wardspire/play/" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+
+    <!-- Social sharing preview. These require absolute URLs -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WardSpire" />
+    <meta property="og:title" content="WardSpire | Play in the Browser" />
+    <meta
+      property="og:description"
+      content="Climb a tower of twelve realms and break each warden's ward. Python and pygame, running in the browser."
+    />
+    <meta
+      property="og:url"
+      content="https://nitzanm23.github.io/wardspire/play/"
+    />
+    <meta
+      property="og:image"
+      content="https://nitzanm23.github.io/wardspire/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="WardSpire: a storm knight fighting the Volt Hydra in a perspective arena, beside the climb"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body class="play">
+    <header class="play-bar">
+      <a class="play-home" href="../">
+        <img src="../brand/mark.svg" width="28" height="28" alt="" />
+        <span>WardSpire</span>
+      </a>
+      <p class="play-keys" data-keys>
+        Move <kbd>A</kbd><kbd>D</kbd>, jump <kbd>Space</kbd>, attack
+        <kbd>J</kbd>, special <kbd>K</kbd>, dash <kbd>L</kbd>, pause
+        <kbd>Esc</kbd>
+      </p>
+      <button class="play-button" type="button" data-fullscreen hidden>
+        Full screen
+      </button>
+    </header>
+
+    <main class="stage" id="main">
+      <div class="frame" data-frame>
+        <canvas
+          id="canvas"
+          width="960"
+          height="720"
+          tabindex="0"
+          aria-label="WardSpire, the game"
+        ></canvas>
+        <div class="loader" data-loader role="status" aria-live="polite">
+          <img
+            class="loader-mark"
+            src="../brand/mark.svg"
+            width="72"
+            height="72"
+            alt=""
+          />
+          <h1 class="loader-title">WardSpire</h1>
+          <p class="loader-status" data-status>Downloading the game</p>
+          <div class="loader-bar" aria-hidden="true">
+            <span data-progress></span>
+          </div>
+          <button class="loader-start" type="button" data-start hidden>
+            Enter the spire
+          </button>
+          <p class="loader-note" data-note>
+            The first visit downloads about 21 MB, and the wardens' art follows
+            while you climb. Your browser keeps it for next time.
+          </p>
+        </div>
+      </div>
+      <!-- Touch controls, shown beside the canvas on touch screens while a run is playing -->
+      <div class="touch" data-touch hidden>
+        <div class="stick" data-stick aria-hidden="true">
+          <span class="stick-knob" data-knob></span>
+        </div>
+        <div class="pads">
+          <button class="pad pad-jump" type="button" data-hold="jump">
+            Jump
+          </button>
+          <button class="pad pad-attack" type="button" data-hold="attack">
+            Attack
+          </button>
+          <button class="pad pad-special" type="button" data-hold="special">
+            Special
+          </button>
+          <button class="pad pad-dash" type="button" data-hold="dash">
+            Dash
+          </button>
+        </div>
+        <button class="pad pad-pause" type="button" data-pause>Pause</button>
+      </div>
+      <p class="rotate" data-rotate>
+        Turn your device sideways to play WardSpire.
+      </p>
+    </main>
+
+    <noscript>
+      <p class="noscript">
+        WardSpire runs in the browser with JavaScript on. You can also
+        <a href="../#download">download it for Mac or Windows</a>.
+      </p>
+    </noscript>
+
+    <script type="module" src="../src/play/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    WardSpire: the product page, with the downloads and the way into the web game.
+    Sections: Header, Hero (the cover painting and the two ways to play), How a run goes, The
+      fights, The twelve wardens, Six heroes, One Python game, Download, Footer.
+    src/site/main.ts points the main download button at the installer for this computer. The
+      page never loads Python: the game itself is at play/.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="WardSpire is a climbing game with boss fights. Climb a tower of twelve realms, face each realm's warden in an arena where every attack warns before it lands, and choose relics on the way up. Free in the browser and on Mac and Windows."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#0b1026" />
+    <meta name="color-scheme" content="dark" />
+
+    <title>WardSpire | Climb the Spire, Break the Twelve Wards</title>
+
+    <link rel="icon" href="./favicon.ico" sizes="32x32" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://nitzanm23.github.io/wardspire/" />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+
+    <!-- The painting behind the hero, wanted before the stylesheet asks for it -->
+    <link
+      rel="preload"
+      as="image"
+      href="./screens/cover.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
+
+    <!-- Social sharing preview (LinkedIn, Slack, WhatsApp, X). These require absolute URLs -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WardSpire" />
+    <meta
+      property="og:title"
+      content="WardSpire | Climb the Spire, Break the Twelve Wards"
+    />
+    <meta
+      property="og:description"
+      content="A climbing game with warden fights, written in Python with pygame. Play it in the browser, or download it for Mac and Windows."
+    />
+    <meta property="og:url" content="https://nitzanm23.github.io/wardspire/" />
+    <meta
+      property="og:image"
+      content="https://nitzanm23.github.io/wardspire/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="WardSpire: a storm knight fighting the Volt Hydra in a perspective arena, beside the climb"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the content</a>
+
+    <!-- ========== HEADER ========== -->
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="WardSpire home">
+        <img src="./brand/logo.svg" width="214" height="38" alt="" />
+      </a>
+      <nav class="site-nav" aria-label="Page">
+        <a href="#run">How a run goes</a>
+        <a href="#wardens">Wardens</a>
+        <a href="#heroes">Heroes</a>
+        <a href="#python">Python</a>
+        <a href="#download">Download</a>
+      </nav>
+      <a class="button primary small" href="./play/">Play now</a>
+    </header>
+
+    <main id="main">
+      <!-- ========== HERO ========== -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-text">
+          <h1 id="hero-title">Climb the spire. Break the twelve wards.</h1>
+          <p class="lede">
+            WardSpire is a climbing game with boss fights. Race up a tower that
+            rises faster the higher you get, and every 25 floors, face the
+            warden who guards the next realm, in an arena where every attack
+            shows where it will land before it does.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="./play/">Play in the browser</a>
+            <a class="button" href="#download" data-download-main
+              >Download for Mac or Windows</a
+            >
+          </div>
+          <p class="hero-note" data-download-note>
+            Free, with no account. Your records stay on your device.
+          </p>
+        </div>
+      </section>
+
+      <!-- ========== HOW A RUN GOES ========== -->
+      <section class="section" id="run" aria-labelledby="run-title">
+        <h2 id="run-title">How a run goes</h2>
+        <p class="section-lead">
+          Every run is the same loop, twelve times over, and each loop is a
+          little faster and a little harder than the last.
+        </p>
+        <ol class="run">
+          <li class="run-step">
+            <img
+              src="./screens/climb.webp"
+              width="960"
+              height="720"
+              alt="The climb: a fennec hero mid-combo between icy ledges, with the score, the floor and a combo meter at the top"
+              loading="lazy"
+            />
+            <div>
+              <h3>Climb</h3>
+              <p>
+                Run to build speed, then jump: a running jump goes higher. Land
+                two or more floors up in a row and the combo grows, and long
+                combos are worth far more than the floors themselves. The view
+                keeps rising, so standing still is a fall.
+              </p>
+            </div>
+          </li>
+          <li class="run-step">
+            <img
+              src="./screens/gate.webp"
+              width="960"
+              height="720"
+              alt="A full-width gate ledge with the next warden's name above it"
+              loading="lazy"
+            />
+            <div>
+              <h3>Reach the gate</h3>
+              <p>
+                At floor 25 the tower ends in a gate, with the name of the
+                warden behind it. Skyshards and relic caches on the way fill
+                your energy and make you stronger before you land on it.
+              </p>
+            </div>
+          </li>
+          <li class="run-step">
+            <img
+              src="./screens/fight.webp"
+              width="960"
+              height="720"
+              alt="A warden fight: the Volt Hydra charging along a lane marked in gold, while a storm knight dodges"
+              loading="lazy"
+            />
+            <div>
+              <h3>Break the ward</h3>
+              <p>
+                The gate opens into an arena you can cross in every direction.
+                Each warden has its own patterns and helpers, and from its
+                second phase, a signature move: a leap at your mark, a charge
+                down a lane, a crossing of light.
+              </p>
+            </div>
+          </li>
+          <li class="run-step">
+            <img
+              src="./screens/relic.webp"
+              width="960"
+              height="720"
+              alt="Three relic cards to choose from, each showing exactly what it would change"
+              loading="lazy"
+            />
+            <div>
+              <h3>Take a relic</h3>
+              <p>
+                A fallen warden leaves three relics. Each one says exactly what
+                it would change before you take it, and it lasts for the rest of
+                the run. Then the climb goes on, into the next realm.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ========== THE FIGHTS ========== -->
+      <section class="section split" id="fights" aria-labelledby="fights-title">
+        <div>
+          <h2 id="fights-title">Hard fights that are always fair</h2>
+          <ul class="rules">
+            <li>
+              <strong>Gold warns, red hurts.</strong> Every attack marks the
+              floor first, and the mark never moves, so stepping out of it in
+              time always works.
+            </li>
+            <li>
+              <strong>Rings roll along the floor.</strong> Jump them. You can
+              jump a second time in the air.
+            </li>
+            <li>
+              <strong>Dash through a hit as it lands</strong> for a Perfect
+              slip: no damage, energy back, and a stronger next attack. Three
+              slips release a pulse that clears the shots around you.
+            </li>
+            <li>
+              <strong>Wardens change as they weaken.</strong> At 70% and 35% of
+              its health a warden calls more helpers, attacks more often, and
+              uses its signature move.
+            </li>
+          </ul>
+        </div>
+        <figure class="shot">
+          <img
+            src="./screens/finale.webp"
+            width="960"
+            height="720"
+            alt="The Volt Hydra falls, with the words Ward broken across the arena"
+            loading="lazy"
+          />
+          <figcaption>
+            The camera is fixed and shows the whole arena, so nothing hits you
+            from off screen.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- ========== THE TWELVE WARDENS ========== -->
+      <section class="section" id="wardens" aria-labelledby="wardens-title">
+        <h2 id="wardens-title">Twelve wardens, from the top down</h2>
+        <p class="section-lead">
+          The first six realms are halls inside the spire. Halfway up, the climb
+          breaks out of its walls into the open sky. Each warden guards one
+          gate, and each one fights its own way.
+        </p>
+        <ol class="tower" reversed>
+          <li class="warden realm-11">
+            <img
+              src="./screens/wardens/warden-11.webp"
+              width="135"
+              height="150"
+              alt=""
+              loading="lazy"
+            />
+            <div>
+              <p class="warden-gate"><span>Gate 300</span> Aurora Summit</p>
+              <h3>Aurora Leviathan</h3>
+              <p class="warden-move">Polar dive</p>
+            </div>
+          </li>
+          <li class="warden realm-10">
+            <img
+              src="./screens/wardens/warden-10.webp"
+              width="153"
+              height="150"
+              alt=""
+              loading="lazy"
+            />
+            <div>
+              <p class="warden-gate">
+                <span>Gate 275</span> Chrono Observatory
+              </p>
+              <h3>Hourglass Keeper</h3>
+              <p class="warden-move">Rewind</p>
+            </div>
+          </li>
+          <li class="warden realm-9">
+            <img
+              src="./screens/wardens/warden-09.webp"
+              width="149"
+              height="150"
+              alt=""
+              loading="lazy"
+            />
+            <div>
+              <p class="warden-gate"><span>Gate 250</span> Neon Tempest</p>
+              <h3>Volt Hydra</h3>
+              <p class="warden-move">Thunder rush</p>
+            </div>
+          </li>
+          <li class="warden realm-8">
+            <img
+              src="./screens/wardens/warden-08.webp"
+              width="128"
+              height="150"
+              alt=""
+              loading="lazy"
+            />
+            <div>
+              <p class="warden-gate"><span>Gate 225</span> Sunspire Ruins</p>
+              <h3>Sunscar Regent</h3>
+              <p class="warden-move">Solar cross</p>
+            </div>
+          </li>
+          <li class="warden realm-7">
+            <img
+              src="./screens/wardens/warden-07.webp"
+              width="124"
+              height="150"
+              alt=""
+              loading="lazy"
+            />
+            <div>
+              <p class="warden-gate"><span>Gate 200</span> Sporelight Grove</p>
+              <h3>Mycelial Oracle</h3>
+              <p class="warden-move">Spore bloom</p>
+            </div>
+          </li>
+          <li class="warden realm-6">
+            <img
+              src="./screens/wardens/warden-06.webp"
+              width="167"
+              height="150"
+              alt=""
+              loading="lazy"
+            />
+            <div>
+              <p class="warden-gate"><span>Gate 175</span> Abyssal Archive</p>
+              <h3>Abyssal Archivist</h3>
+              <p class="warden-move">Twin tide</p>
+            </div>
+          </li>
+          <li class="warden realm-5">
+            <img
+              src="./screens/wardens/warden-05.webp"
+              width="137"
+              height="150"
+              alt=""
+              loading="lazy"
+            />
+            <div>
+              <p class="warden-gate"><span>Gate 150</span> Astral Crown</p>
+              <h3>Astral Seraph</h3>
+              <p class="warden-move">Falling star</p>
+            </div>
+          </li>
+          <li class="warden realm-4">
+            <img
+              src="./screens/wardens/warden-04.webp"
+              width="118"
+              height="150"
+              alt=""
+              loading="lazy"
+            />
+            <div>
+              <p class="warden-gate"><span>Gate 125</span> Jade Sanctuary</p>
+              <h3>Rootbound Sovereign</h3>
+              <p class="warden-move">Root field</p>
+            </div>
+          </li>
+          <li class="warden realm-3">
+            <img
+              src="./screens/wardens/warden-03.webp"
+              width="167"
+              height="150"
+              alt=""
+              loading="lazy"
+            />
+            <div>
+              <p class="warden-gate"><span>Gate 100</span> Ember Foundry</p>
+              <h3>Cindermaw</h3>
+              <p class="warden-move">Magma charge</p>
+            </div>
+          </li>
+          <li class="warden realm-2">
+            <img
+              src="./screens/wardens/warden-02.webp"
+              width="126"
+              height="150"
+              alt=""
+              loading="lazy"
+            />
+            <div>
+              <p class="warden-gate"><span>Gate 75</span> Amethyst Vault</p>
+              <h3>Prism Warden</h3>
+              <p class="warden-move">Prism cross</p>
+            </div>
+          </li>
+          <li class="warden realm-1">
+            <img
+              src="./screens/wardens/warden-01.webp"
+              width="179"
+              height="150"
+              alt=""
+              loading="lazy"
+            />
+            <div>
+              <p class="warden-gate"><span>Gate 50</span> Brass Engine</p>
+              <h3>Brassjaw Colossus</h3>
+              <p class="warden-move">Engine rush</p>
+            </div>
+          </li>
+          <li class="warden realm-0">
+            <img
+              src="./screens/wardens/warden-00.webp"
+              width="174"
+              height="150"
+              alt=""
+              loading="lazy"
+            />
+            <div>
+              <p class="warden-gate"><span>Gate 25</span> Frostworks</p>
+              <h3>Rimeforge Titan</h3>
+              <p class="warden-move">Glacier drop</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ========== SIX HEROES ========== -->
+      <section class="section" id="heroes" aria-labelledby="heroes-title">
+        <h2 id="heroes-title">Six heroes, six ways to fight</h2>
+        <p class="section-lead">
+          They climb the same way. In the arena each has a weapon and a special
+          of their own, paid for with the energy you gather on the climb.
+        </p>
+        <ul class="heroes">
+          <li class="hero-card hero-0">
+            <img
+              src="./screens/heroes/hero-00.webp"
+              width="113"
+              height="132"
+              alt=""
+              loading="lazy"
+            />
+            <h3>Pip</h3>
+            <p class="hero-title">Axolotl engineer</p>
+            <p>
+              Rapid pulses. Overclock doubles the fire rate for four seconds.
+            </p>
+            <dl class="hero-kit">
+              <dt>Weapon</dt>
+              <dd>Pulse gauntlet</dd>
+              <dt>Special</dt>
+              <dd>Overclock</dd>
+            </dl>
+          </li>
+          <li class="hero-card hero-1">
+            <img
+              src="./screens/heroes/hero-01.webp"
+              width="107"
+              height="132"
+              alt=""
+              loading="lazy"
+            />
+            <h3>Cinder</h3>
+            <p class="hero-title">Ember dragon</p>
+            <p>
+              Three fire sparks a breath. Phoenix burst fans nine flames that
+              burn.
+            </p>
+            <dl class="hero-kit">
+              <dt>Weapon</dt>
+              <dd>Ember breath</dd>
+              <dt>Special</dt>
+              <dd>Phoenix burst</dd>
+            </dl>
+          </li>
+          <li class="hero-card hero-2">
+            <img
+              src="./screens/heroes/hero-02.webp"
+              width="107"
+              height="132"
+              alt=""
+              loading="lazy"
+            />
+            <h3>Rook</h3>
+            <p class="hero-title">Fennec sky pirate</p>
+            <p>
+              Fast blades that pierce. Razor recall throws three that come back.
+            </p>
+            <dl class="hero-kit">
+              <dt>Weapon</dt>
+              <dd>Sky daggers</dd>
+              <dt>Special</dt>
+              <dd>Razor recall</dd>
+            </dl>
+          </li>
+          <li class="hero-card hero-3">
+            <img
+              src="./screens/heroes/hero-03.webp"
+              width="158"
+              height="132"
+              alt=""
+              loading="lazy"
+            />
+            <h3>Orlo</h3>
+            <p class="hero-title">Clockwork astronomer</p>
+            <p>
+              Stars that seek their target. Time veil slows every foe for four
+              seconds.
+            </p>
+            <dl class="hero-kit">
+              <dt>Weapon</dt>
+              <dd>Star scepter</dd>
+              <dt>Special</dt>
+              <dd>Time veil</dd>
+            </dl>
+          </li>
+          <li class="hero-card hero-4">
+            <img
+              src="./screens/heroes/hero-04.webp"
+              width="136"
+              height="132"
+              alt=""
+              loading="lazy"
+            />
+            <h3>Moss</h3>
+            <p class="hero-title">Mushroom knight</p>
+            <p>Seeds that poison. Bloom sanctuary heals and scatters spores.</p>
+            <dl class="hero-kit">
+              <dt>Weapon</dt>
+              <dd>Spore seeds</dd>
+              <dt>Special</dt>
+              <dd>Bloom sanctuary</dd>
+            </dl>
+          </li>
+          <li class="hero-card hero-5">
+            <img
+              src="./screens/heroes/hero-05.webp"
+              width="138"
+              height="132"
+              alt=""
+              loading="lazy"
+            />
+            <h3>Zephyr</h3>
+            <p class="hero-title">Storm knight</p>
+            <p>
+              A lance of lightning that pierces. Thunderclap strikes every foe
+              nearby.
+            </p>
+            <dl class="hero-kit">
+              <dt>Weapon</dt>
+              <dd>Storm lance</dd>
+              <dt>Special</dt>
+              <dd>Thunderclap</dd>
+            </dl>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ========== ONE PYTHON GAME ========== -->
+      <section class="section split" id="python" aria-labelledby="python-title">
+        <div>
+          <h2 id="python-title">One Python game, in two homes</h2>
+          <p class="section-lead">
+            WardSpire is written in Python with pygame, and the same code runs
+            in both places. On a computer it is a native app. In the browser,
+            Pyodide runs Python compiled to WebAssembly, and pygame draws on the
+            page.
+          </p>
+          <p class="section-lead">
+            The rules of the game are plain Python with no screen attached, and
+            they are tested on their own: a bot plays every hero against every
+            warden, and whole runs, through the same keys a player presses.
+          </p>
+        </div>
+        <ol
+          class="stack"
+          aria-label="How WardSpire is built, from the rules to the screen"
+        >
+          <li>
+            <strong>The rules</strong>
+            <span
+              >The climb, the fights, the relics. Deterministic, tested</span
+            >
+          </li>
+          <li>
+            <strong>The game</strong>
+            <span>Screens, drawing, sound and keys, with pygame</span>
+          </li>
+          <li class="stack-split">
+            <span
+              ><strong>Desktop</strong> A native window, packed with
+              PyInstaller</span
+            >
+            <span
+              ><strong>Browser</strong> Pyodide on a canvas, saves in the
+              browser</span
+            >
+          </li>
+        </ol>
+      </section>
+
+      <!-- ========== DOWNLOAD ========== -->
+      <section class="section" id="download" aria-labelledby="download-title">
+        <h2 id="download-title">Play it your way</h2>
+        <ul class="platforms">
+          <li class="platform">
+            <h3>Browser</h3>
+            <p>
+              Nothing to install. A keyboard, or touch with the screen sideways.
+            </p>
+            <a class="button primary" href="./play/">Play now</a>
+          </li>
+          <li class="platform">
+            <h3>Mac</h3>
+            <p>macOS 12 or later.</p>
+            <a
+              class="button"
+              href="https://github.com/nitzanm23/wardspire/releases/latest/download/WardSpire-macOS-AppleSilicon.dmg"
+              >Apple silicon</a
+            >
+            <a
+              class="button"
+              href="https://github.com/nitzanm23/wardspire/releases/latest/download/WardSpire-macOS-Intel.dmg"
+              >Intel</a
+            >
+          </li>
+          <li class="platform">
+            <h3>Windows</h3>
+            <p>Windows 10 or 11, 64-bit.</p>
+            <a
+              class="button"
+              href="https://github.com/nitzanm23/wardspire/releases/latest/download/WardSpire-Windows-Setup.exe"
+              >Download</a
+            >
+          </li>
+        </ul>
+        <p class="download-note">
+          The app is not signed yet. On a Mac, open it the first time with
+          right-click, then Open. On Windows, choose More info, then Run anyway.
+          The source is on
+          <a href="https://github.com/nitzanm23/wardspire">GitHub</a>.
+        </p>
+      </section>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="site-footer">
+      <img
+        src="./brand/logo.svg"
+        width="169"
+        height="30"
+        alt=""
+        class="footer-logo"
+      />
+      <p>Desktop and browser game · Portfolio demonstration</p>
+      <p>
+        &copy; <span data-year>2026</span> WardSpire. Built by
+        <a
+          class="footer-credit"
+          href="https://nm-dev.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m18 16 4-4-4-4" />
+            <path d="m6 8-4 4 4 4" />
+            <path d="m14.5 4-5 16" /></svg
+          >&nbsp;NM Dev.</a
+        >
+      </p>
+    </footer>
+
+    <script type="module" src="./src/site/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wardspire"
+version = "1.0.0"
+description = "A climbing game with warden fights, written in Python with pygame-ce, for the desktop and the browser."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+authors = [{ name = "Nitzan Mizrachi" }]
+# The same package runs in the browser: Pyodide ships its own build of pygame-ce
+dependencies = ["pygame-ce>=2.5,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.12", "mypy>=1.15"]
+# Rebuilds the shipped art and sound from the source files (python/scripts/build_assets.py)
+assets = ["pillow>=11", "numpy>=2", "scipy>=1.14", "imagequant>=1.1"]
+# The installers for macOS and Windows
+build = ["pyinstaller>=6.16"]
+
+[project.scripts]
+wardspire = "wardspire.desktop:main"
+wardspire-bot = "wardspire.cli:main"
+
+[project.urls]
+Homepage = "https://nitzanm23.github.io/wardspire/"
+Source = "https://github.com/nitzanm23/wardspire"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+wardspire = ["py.typed", "assets/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+files = ["src", "tests"]
+
+# The browser-only module talks to JavaScript, which has no type information
+[[tool.mypy.overrides]]
+module = ["js", "pyodide", "pyodide.*"]
+ignore_missing_imports = true

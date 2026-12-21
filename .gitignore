@@ -1,0 +1,40 @@
+# Operating system files
+.DS_Store
+._*
+__MACOSX/
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
+*.swp
+*~
+
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+.lighthouseci/
+
+# Local environment, logs, and temporary files
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+
+# Python
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+
+# Built by scripts/prepare-python.mjs: Pyodide, pygame and the packed game
+public/python/
+
+# Built by PyInstaller and the installer scripts
+installers/

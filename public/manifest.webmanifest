@@ -1,0 +1,31 @@
+{
+  "id": "./",
+  "name": "WardSpire: Climb the spire, break the twelve wards",
+  "short_name": "WardSpire",
+  "description": "A climbing game with warden fights: climb a tower of twelve realms, fight each realm's warden, and choose relics on the way up.",
+  "start_url": "./play/",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#0b1026",
+  "background_color": "#0b1026",
+  "icons": [
+    {
+      "src": "web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "web-app-manifest-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

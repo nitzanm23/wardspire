@@ -1,0 +1,163 @@
+# CI/CD for WardSpire
+#
+# On every push to main:  Python + site checks  ->  package dist/  ->  deploy to GitHub Pages
+# On every pull request:  the same checks only (nothing is published)
+#
+# The desktop installers are built by release.yml, on a version tag.
+# One-time setup in the repository: Settings -> Pages -> Source: "GitHub Actions".
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch: # adds a "Run workflow" button in the Actions tab
+
+# A newer push to a pull request cancels its older check. Runs on main are never cancelled, so a
+# deployment that has started always finishes (GitHub's recommendation for Pages).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+# The site is served from https://nitzanm23.github.io/wardspire/, so every asset URL in the
+# build starts with /wardspire/ (read by vite.config.ts).
+env:
+  DEPLOY_BASE: /wardspire/
+
+jobs:
+  # The game's Python package, on the oldest and newest Python it supports. The tests draw the
+  # real screens off screen (SDL's dummy video driver) and play whole runs with the bot.
+  python:
+    name: Check the Python package
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12", "3.14"]
+    defaults:
+      run:
+        working-directory: python
+    env:
+      SDL_VIDEODRIVER: dummy
+      SDL_AUDIODRIVER: dummy
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: python/pyproject.toml
+
+      - name: Install the package with its tools
+        run: pip install -e ".[dev]"
+
+      - name: Lint and format check (Ruff)
+        run: ruff check . ../packaging && ruff format --check . ../packaging
+
+      - name: Type check (mypy, strict)
+        run: mypy
+
+      - name: Run the tests
+        run: pytest
+
+      - name: Play a climb and a fight through the real screens
+        run: wardspire --self-test
+
+  validate:
+    name: Check, build, validate HTML & Lighthouse
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Type check, ESLint, Prettier, and the tests. "npm test" first downloads pygame for
+      # Pyodide (checked against Pyodide's own SHA-256) and packs the game. Any failure stops
+      # the deploy.
+      - name: Run checks and tests
+        run: npm run check
+
+      # Builds dist/ and runs scripts/verify-build.mjs, which fails if the pages, brand assets,
+      # screenshots, manifest, Pyodide, pygame or the packed game are missing, or if Python
+      # ended up in the product page's download.
+      - name: Build the website
+        run: npm run build
+
+      # Checks the built pages against the HTML standard and common accessibility rules. Two
+      # purely stylistic rules (doctype casing, self-closing tags) are turned off in
+      # .github/htmlvalidate.json to match the Prettier formatting used here.
+      - name: Validate HTML
+        run: npx --yes html-validate@11.21.1 --config .github/htmlvalidate.json dist/index.html dist/play/index.html
+
+      # Serves dist/ with "vite preview" under /wardspire/ and runs Lighthouse 3 times on both
+      # pages (Chrome is preinstalled on GitHub's Ubuntu runners). The build fails if
+      # Accessibility, Best Practices or SEO drop below 95. Performance is a warning only.
+      - name: Run Lighthouse CI
+        run: npx --yes @lhci/cli@0.16.1 autorun --config=.github/lighthouserc.json
+
+      - name: Upload build
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist
+          retention-days: 1
+
+  package:
+    name: Package site
+    needs: [python, validate] # runs only if the Python and site checks passed
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read # let configure-pages read the Pages settings
+    steps:
+      # The exact build that passed the checks above is published. It is not built a second time.
+      - name: Download build
+        uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  # Deploying in its own job means a failed deploy can be re-run on its own: the uploaded site is
+  # reused instead of being uploaded a second time.
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write # publish to GitHub Pages
+      id-token: write # prove to Pages that this run comes from this repository
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    # One deployment at a time. A deployment that has started is never cancelled.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5
