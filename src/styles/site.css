@@ -542,7 +542,9 @@
   }
 }
 
-@media (max-width: 680px) {
+/* The links fold into the Menu button where the five links and Play now stop fitting on one line
+   beside the logo. Keep in step with src/site/main.ts */
+@media (max-width: 880px) {
   .site-header {
     flex-wrap: wrap;
     gap: 10px;
@@ -611,7 +613,9 @@
       border-radius: var(--radius);
     }
   }
+}
 
+@media (max-width: 680px) {
   .brand img {
     height: 32px;
   }
