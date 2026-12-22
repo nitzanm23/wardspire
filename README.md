@@ -119,7 +119,7 @@ flowchart LR
 | `wardspire/web.py`           | The browser host: localStorage, animation frames, the wardens' downloads           | Browser (Pyodide)     |
 | `python/scripts/`            | The art pipeline, the composed sounds and music, and the pictures from the game    | Development machine   |
 | `src/play/`                  | Downloads and starts Python, pygame and the game, and the touch controls           | Browser               |
-| `src/site/`                  | The product page's download button                                                 | Browser               |
+| `src/site/`                  | The product page's download button and its Menu button on narrow screens           | Browser               |
 | `scripts/`                   | Prepares Pyodide and pygame, packs the game, checks the build                      | Node.js, CI           |
 | `packaging/`                 | The PyInstaller spec, app icons, the Windows installer, the macOS disk image       | GitHub Actions        |
 
@@ -127,7 +127,7 @@ flowchart LR
 
 ## 🧪 Testing
 
-**144 Python tests** with pytest, and **37 TypeScript tests** with Vitest:
+**144 Python tests** with pytest, and **40 TypeScript tests** with Vitest:
 
 ```bash
 cd python && pytest    # the rules, the bot's runs, and the real screens drawn off screen
@@ -143,6 +143,7 @@ npm test               # the pages, the game page's loader and sound, the packed
 | `python/tests/test_cli.py`     | `wardspire-bot`: names and numbers, the cast, a tower's gate, a fight and a run from the terminal                                                                                              |
 | `python/tests/test_game.py`    | The real app drawn off screen: keyboard focus, clicks, a climb, pause, a trial won and recorded, a warden beaten, settings, rebinding, menu sounds, touch input, the sound speaker, the credit |
 | `tests/pages.test.ts`          | Both pages' heads, icons, the download links, the wardens and heroes as the game names them, the footer, the sitemap, the version                                                              |
+| `tests/menu.test.ts`           | The Menu button on narrow screens: hidden without the script, opens with focus on the first link, closes on Escape, a link or a click outside                                                  |
 | `tests/site.test.ts`           | Which installer each computer is offered, the loader's stages, and the touch stick                                                                                                             |
 | `tests/pack.test.ts`           | The zip writer read back byte for byte, every module in the packed game, and the wardens' art left out of it                                                                                   |
 | `tests/audio.test.ts`          | The web sound player: sounds and songs that play once decoded, songs swapped by scene, and files the browser can't decode                                                                      |
@@ -192,7 +193,7 @@ wardspire/
 ├── index.html                   # The product page
 ├── play/index.html              # The web game's page
 ├── src/
-│   ├── site/                    # The product page's script
+│   ├── site/                    # The product page's script and its Menu button
 │   ├── play/                    # Starts Python on the game page, its sound, and the touch controls
 │   └── styles/                  # Tokens, base, the product page, the game page
 ├── public/                      # Icons, brand, screens, manifest, sitemap

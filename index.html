@@ -4,8 +4,9 @@
     WardSpire: the product page, with the downloads and the way into the web game.
     Sections: Header, Hero (the cover painting and the two ways to play), How a run goes, The
       fights, The twelve wardens, Six heroes, One Python game, Download, Footer.
-    src/site/main.ts points the main download button at the installer for this computer. The
-      page never loads Python: the game itself is at play/.
+    src/site/main.ts points the main download button at the installer for this computer and runs
+      the Menu button on narrow screens. The page never loads Python: the game itself is at
+      play/.
   -->
 
   <head>
@@ -69,9 +70,24 @@
     <!-- ========== HEADER ========== -->
     <header class="site-header">
       <a class="brand" href="./" aria-label="WardSpire home">
-        <img src="./brand/logo.svg" width="214" height="38" alt="" />
+        <picture>
+          <source media="(max-width: 480px)" srcset="./brand/mark.svg" />
+          <img src="./brand/logo.svg" width="214" height="38" alt="" />
+        </picture>
       </a>
-      <nav class="site-nav" aria-label="Page">
+      <button
+        class="menu-button"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        data-menu
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        Menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Page">
         <a href="#run">How a run goes</a>
         <a href="#wardens">Wardens</a>
         <a href="#heroes">Heroes</a>

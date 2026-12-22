@@ -1,9 +1,10 @@
 /**
  * WardSpire: the product page's script.
  *
- * Points the main download button at the installer for this computer, and keeps the year in
- * the footer current. Without JavaScript the page still works: the button goes to the
- * download section.
+ * Points the main download button at the installer for this computer, runs the Menu button on
+ * narrow screens (menu.ts), and keeps the year in the footer current. Without JavaScript the
+ * page still works: the button goes to the download section, and the links wrap under the
+ * header.
  */
 
 import "@fontsource/grenze/700.css";
@@ -13,6 +14,7 @@ import "../styles/tokens.css";
 import "../styles/base.css";
 import "../styles/site.css";
 
+import { startMenu } from "./menu";
 import { downloadFor, platformOf } from "./platform";
 
 /** Points the main button at this computer's installer, when there is one */
@@ -31,5 +33,7 @@ function startDownload(): void {
 }
 
 startDownload();
+const header = document.querySelector<HTMLElement>(".site-header");
+if (header) startMenu(header, "(max-width: 680px)");
 for (const year of document.querySelectorAll("[data-year]"))
   year.textContent = String(new Date().getFullYear());

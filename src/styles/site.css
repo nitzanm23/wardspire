@@ -112,6 +112,11 @@
   color: var(--ink);
 }
 
+/* The Menu button and its panel, on narrow screens only (src/site/menu.ts) */
+.menu-button {
+  display: none;
+}
+
 /* ========== HERO ========== */
 
 .hero {
@@ -538,12 +543,73 @@
 }
 
 @media (max-width: 680px) {
-  .site-nav {
-    display: none;
+  .site-header {
+    flex-wrap: wrap;
+    gap: 10px;
   }
 
   .brand {
     margin-right: auto;
+  }
+
+  /* Without the script, the links wrap onto a row of their own under the header */
+  .site-nav {
+    order: 3;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin-left: 0;
+  }
+
+  /* With scripting on, the links fold behind the Menu button from the first paint, so
+     nothing moves when the script arrives */
+  @media (scripting: enabled) {
+    .menu-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: rgb(11 16 38 / 0.6);
+      color: var(--ink);
+      font: inherit;
+      font-weight: 700;
+    }
+
+    .menu-button svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+
+    .site-nav {
+      display: none;
+    }
+
+    /* The open menu lies over the page, under the header, instead of pushing the page down */
+    .menu-open .site-nav {
+      position: absolute;
+      top: calc(100% - 4px);
+      right: var(--gutter);
+      left: var(--gutter);
+      display: grid;
+      gap: 2px;
+      padding: 8px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-panel);
+      background: var(--deep);
+      box-shadow: var(--shadow);
+    }
+
+    .menu-open .site-nav a {
+      padding: 12px 14px;
+      border-radius: var(--radius);
+    }
   }
 
   .brand img {
