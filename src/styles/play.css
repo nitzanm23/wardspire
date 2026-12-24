@@ -33,7 +33,7 @@
 }
 
 .play-keys {
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--mist);
   font-size: 0.95rem;
 }
@@ -130,6 +130,11 @@
   transition: width 0.3s;
 }
 
+/* The bar fills from the right in Hebrew, so its color runs the same way */
+.loader-bar span:dir(rtl) {
+  background: linear-gradient(270deg, var(--teal), var(--gold));
+}
+
 .loader-start {
   height: 56px;
   margin-top: 6px;
@@ -191,8 +196,10 @@
   }
 }
 
+/* The stick stays under the left thumb and the buttons under the right one, in both languages */
 .touch {
   display: none;
+  direction: ltr;
 }
 
 body[data-game="play"] .touch {
@@ -294,6 +301,6 @@ body[data-game="play"] .touch {
   }
 
   .play-button {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 }

@@ -4,6 +4,10 @@ Each screen draws itself from the app's state and records its buttons with the p
 app moves the focus between those buttons with the arrow keys, by their place on the screen,
 and runs a button's action on Enter or a click. A button whose action starts with `adjust:`
 takes Left and Right as a change of value instead, as a slider does.
+
+Every word comes from words.py in the language in use. In Hebrew the painter mirrors the
+layout, so the screens still place everything from the left, and use `paint.place` and
+`paint.at` for the pictures they draw themselves.
 """
 
 from __future__ import annotations
@@ -17,7 +21,8 @@ from .. import __version__
 from ..catalog import HEROES, REALMS
 from ..config import FLOORS_PER_WARDEN, HEIGHT, WARDENS, WIDTH
 from ..items import ITEMS, preview
-from ..records import ACTION_LABELS, ACTIONS
+from ..records import ACTIONS
+from ..words import NATIVE, counted, current, say, tr
 from .ui import GOLD, INK, LINE, MUTED, NIGHT, TEAL, Button, Color, Painter, mix
 
 if TYPE_CHECKING:
@@ -77,12 +82,18 @@ class Screens:
         return self.shades[key]
 
     def backdrop(self, screen: pygame.Surface, app: App, shade: str = "dim") -> None:
-        """The cover painting under a shade, drifting slowly. The two are joined once."""
+        """The cover painting under a shade, drifting slowly. The two are joined once. The side
+        shade darkens the side the menu is on, the right one when the menu is mirrored."""
         covers = app.assets.covers
-        if shade not in covers:
+        key = f"{shade}-mirrored" if self.paint.mirror and shade == "left" else shade
+        if key not in covers:
             image = app.assets.cover.copy()
-            image.blit(self._shade(shade, image.get_size(), 40), (0, 0))
-            covers[shade] = image
+            layer = self._shade(shade, image.get_size(), 40)
+            if key != shade:
+                layer = pygame.transform.flip(layer, True, False)
+            image.blit(layer, (0, 0))
+            covers[key] = image
+        shade = key
         drift = 0 if app.settings.reduced_motion else math.sin(self.paint.time * 0.05) * 30
         screen.blit(covers[shade], (-40 + round(drift), -40))
 
@@ -98,36 +109,34 @@ class Screens:
         """The first screen: the cover, the name and the main menu."""
         paint = self.paint
         self.backdrop(screen, app, "left")
-        mark(screen, (100, 112), 88)
+        mark(screen, (paint.at(100), 112), 88)
         paint.text(screen, "WardSpire", (156, 62), 84, INK, "display")
-        paint.text(
-            screen,
-            "Climb the spire. Break the twelve wards.",
-            (66, 178),
-            23,
-            (214, 220, 240),
-            "strong",
-        )
+        paint.text(screen, say("tagline"), (66, 178), 23, (214, 220, 240), "strong")
         items = [
-            ("Climb", "climb"),
-            ("Trials", "trials"),
-            ("Records", "records"),
-            ("Settings", "settings"),
-            ("How to play", "guide"),
+            (say("climb"), "climb"),
+            (say("trials"), "trials"),
+            (say("records"), "records"),
+            (say("settings"), "settings"),
+            (say("guide"), "guide"),
         ]
         if app.host.can_quit:
-            items.append(("Quit", "quit"))
+            items.append((say("quit"), "quit"))
         for i, (label, action) in enumerate(items):
             paint.button(screen, (64, 248 + i * 58, 290, 48), label, action, app.is_focused(action))
         records = app.records
         if records.runs:
-            cleared = sum(records.defeated)
-            best = f"Best {records.best_score:,}  ·  Floor {records.best_floor}"
-            line = f"{best}  ·  {cleared} of 12 wardens"
+            line = say(
+                "title_best",
+                score=f"{records.best_score:,}",
+                floor=records.best_floor,
+                cleared=sum(records.defeated),
+            )
             paint.text(screen, line, (WIDTH - 36, HEIGHT - 66), 18, INK, "strong", "bottomright")
         paint.credit(screen, WIDTH - 36, HEIGHT - 46, __version__)
         paint.hint(
-            screen, [("Up/Down", "Choose"), ("Enter", "Open")], (WIDTH / 2 - 150, HEIGHT - 36)
+            screen,
+            [(say("key_updown"), say("choose")), ("Enter", say("open"))],
+            (WIDTH / 2 - 150, HEIGHT - 36),
         )
 
     # --- Hero choice ---
@@ -138,10 +147,8 @@ class Screens:
         index = app.hero
         kit = HEROES[index]
         self.backdrop(screen, app)
-        self.heading(
-            screen, "Choose your climber", "Each hero fights the wardens in their own way."
-        )
-        pedestal = (250, 470)
+        self.heading(screen, say("heroes_title"), say("heroes_line"))
+        pedestal = (paint.at(250), 470)
         glow = app.assets.glow(190, kit.color, 80)
         screen.blit(
             glow,
@@ -162,12 +169,13 @@ class Screens:
         screen.blit(frame, frame.get_rect(midbottom=(pedestal[0], pedestal[1] + 14)))
 
         x = 470
-        paint.text(screen, kit.name, (x, 150), 64, kit.color, "display")
-        paint.text(screen, kit.title, (x + 2, 226), 22, INK, "strong")
-        y = paint.paragraph(screen, kit.summary, (x + 2, 262), 420, 20, (200, 208, 232))
+        paint.text(screen, tr(kit.name), (x, 150), 64, kit.color, "display")
+        paint.text(screen, tr(kit.title), (x + 2, 226), 22, INK, "strong")
+        y = paint.paragraph(screen, tr(kit.summary), (x + 2, 262), 420, 20, (200, 208, 232))
+        detail = say("weapon_detail", damage=f"{kit.damage:.0f}", cooldown=f"{kit.cooldown:.2f}")
         rows = [
-            ("Weapon", kit.weapon, f"{kit.damage:.0f} damage every {kit.cooldown:.2f} s"),
-            ("Special", kit.special, f"{kit.cost:.0f} energy"),
+            (say("weapon"), tr(kit.weapon), detail),
+            (say("special"), tr(kit.special), say("special_detail", cost=f"{kit.cost:.0f}")),
         ]
         y += 12
         for label, name, detail in rows:
@@ -179,7 +187,7 @@ class Screens:
         if reached:
             paint.text(
                 screen,
-                f"Best run: {reached} warden{'s' if reached > 1 else ''} defeated",
+                counted(reached, "best_run_one", "best_run"),
                 (x + 2, y + 4),
                 17,
                 GOLD,
@@ -197,21 +205,18 @@ class Screens:
                 8,
             )
             face = app.assets.portrait("hero", i, 62)
-            screen.blit(face, face.get_rect(midbottom=(box.centerx, box.bottom - 6)))
-            paint.buttons.append(Button(box, f"hero:{i}"))
+            spot = paint.place(box)
+            screen.blit(face, face.get_rect(midbottom=(spot.centerx, spot.bottom - 6)))
+            paint.buttons.append(Button(spot, f"hero:{i}"))
             if app.is_focused(f"hero:{i}"):
-                pygame.draw.rect(screen, GOLD, box.inflate(6, 6), 2, border_radius=10)
+                pygame.draw.rect(screen, GOLD, spot.inflate(6, 6), 2, border_radius=10)
         realm = app.start_realm
         unlocked = app.unlocked_realms
-        realm_label = (
-            f"Start: realm {realm + 1}, {REALMS[realm].name}"
-            if unlocked > 1
-            else "Start: realm 1, Frostworks"
-        )
+        realm_label = say("start_realm", number=realm + 1, name=tr(REALMS[realm].name))
         paint.button(
             screen,
             (600, 552, 300, 36),
-            "Begin the climb",
+            say("begin"),
             "begin",
             app.is_focused("begin"),
             kit.color,
@@ -225,10 +230,16 @@ class Screens:
             size=18,
             enabled=unlocked > 1,
         )
-        paint.button(screen, (600, 640, 300, 36), "Back", "back", app.is_focused("back"), size=20)
+        paint.button(
+            screen, (600, 640, 300, 36), say("back"), "back", app.is_focused("back"), size=20
+        )
         paint.hint(
             screen,
-            [("Left/Right", "Hero"), ("Enter", "Begin"), ("Esc", "Back")],
+            [
+                (say("key_leftright"), say("hero_key")),
+                ("Enter", say("begin_key")),
+                ("Esc", say("back")),
+            ],
             (300, HEIGHT - 30),
         )
 
@@ -238,12 +249,12 @@ class Screens:
         """Pick any warden to fight on its own, at the first warden's strength."""
         paint = self.paint
         self.backdrop(screen, app)
-        self.heading(screen, "Trials", "Fight one warden for practice. Your fastest win is kept.")
+        self.heading(screen, say("trials"), say("trials_line"))
         kit = HEROES[app.hero]
         paint.button(
             screen,
             (WIDTH - 330, 52, 266, 44),
-            f"Hero: {kit.name}",
+            say("trial_hero", name=tr(kit.name)),
             "adjust:hero",
             app.is_focused("adjust:hero"),
             kit.color,
@@ -261,15 +272,17 @@ class Screens:
                 10,
             )
             face = app.assets.portrait("warden", i, 96)
-            screen.blit(face, face.get_rect(midbottom=(box.centerx, box.y + 104)))
-            paint.text(screen, realm.warden.name, (box.x + 12, box.y + 108), 19, INK, "strong")
+            spot = paint.place(box)
+            screen.blit(face, face.get_rect(midbottom=(spot.centerx, box.y + 104)))
+            name = tr(realm.warden.name)
+            paint.text(screen, name, (box.x + 12, box.y + 108), 19, INK, "strong")
             best = app.records.trial_times[i]
-            status = f"Best {best:.1f} s" if best else realm.name
+            status = say("trial_best", time=f"{best:.1f}") if best else tr(realm.name)
             paint.text(screen, status, (box.x + 12, box.y + 130), 15, GOLD if best else realm.color)
-            paint.buttons.append(Button(box, f"trial:{i}"))
+            paint.buttons.append(Button(spot, f"trial:{i}"))
         paint.hint(
             screen,
-            [("Arrows", "Choose"), ("Enter", "Fight"), ("Esc", "Back")],
+            [(say("key_arrows"), say("choose")), ("Enter", say("fight_key")), ("Esc", say("back"))],
             (WIDTH / 2, HEIGHT - 26),
         )
 
@@ -283,17 +296,17 @@ class Screens:
         realm = REALMS[(run.realm_index - 1) % WARDENS]
         paint.text(
             screen,
-            f"{realm.warden.name} has fallen",
+            say("fallen", name=tr(realm.warden.name)),
             (WIDTH / 2, 92),
             22,
             realm.color,
             "strong",
             "center",
         )
-        paint.text(screen, "Choose a relic", (WIDTH / 2, 140), 56, INK, "display", "center")
+        paint.text(screen, say("choose_relic"), (WIDTH / 2, 140), 56, INK, "display", "center")
         paint.text(
             screen,
-            "It lasts for the rest of the run.",
+            say("relic_lasts"),
             (WIDTH / 2, 188),
             20,
             MUTED,
@@ -313,24 +326,35 @@ class Screens:
                 12,
             )
             glow = app.assets.glow(70, item.color, 90 if focused else 50)
+            spot = paint.place(box)
             screen.blit(
                 glow,
-                glow.get_rect(center=(box.centerx, box.y + 78)),
+                glow.get_rect(center=(spot.centerx, box.y + 78)),
                 special_flags=pygame.BLEND_RGB_ADD,
             )
             paint.gem(screen, (box.centerx, box.y + 78), 30, item.color)
-            paint.text(screen, relic.name, (box.centerx, box.y + 132), 28, INK, "title", "center")
+            name = tr(relic.name)
+            paint.text(screen, name, (box.centerx, box.y + 132), 28, INK, "title", "center")
             y = paint.paragraph(
-                screen, relic.effect, (box.x + 20, box.y + 168), box.width - 40, 18, (200, 208, 232)
+                screen,
+                tr(relic.effect),
+                (box.x + 20, box.y + 168),
+                box.width - 40,
+                18,
+                (200, 208, 232),
             )
             for line in preview(run.hero, relic.key):
                 paint.text(screen, line, (box.x + 20, y + 8), 17, item.color, "strong")
                 y += 24
             paint.keycap(screen, str(i + 1), (box.centerx - 13, box.bottom - 28))
-            paint.buttons.append(Button(box, f"relic:{i}"))
+            paint.buttons.append(Button(spot, f"relic:{i}"))
         paint.hint(
             screen,
-            [("1-3", "Choose"), ("Left/Right", "Compare"), ("Enter", "Take")],
+            [
+                ("1-3", say("choose")),
+                (say("key_leftright"), say("compare")),
+                ("Enter", say("take")),
+            ],
             (WIDTH / 2, HEIGHT - 40),
         )
 
@@ -341,14 +365,15 @@ class Screens:
         paint = self.paint
         run = app.run
         screen.blit(self._shade("dim"), (0, 0))
+        hero = tr(HEROES[run.hero_index].name)
         if run.trial is not None:
-            title = "Trial won" if run.completed else "Trial lost"
-            line = f"{REALMS[run.trial].warden.name}  ·  {HEROES[run.hero_index].name}"
+            title = say("trial_won") if run.completed else say("trial_lost")
+            line = f"{tr(REALMS[run.trial].warden.name)}  ·  {hero}"
         elif run.completed:
-            title, line = "Summit reached", "All twelve wards are broken."
+            title, line = say("summit"), say("summit_line")
         else:
-            title = "The climb ends"
-            line = f"{HEROES[run.hero_index].name} fell in {run.realm_name}"
+            title = say("climb_ends")
+            line = say("fell_in", hero=hero, realm=run.realm_name)
         paint.text(screen, title, (WIDTH / 2, 70), 64, INK, "display", "center")
         paint.text(screen, line, (WIDTH / 2, 124), 22, MUTED, anchor="center")
         fights = run.fights
@@ -358,23 +383,23 @@ class Screens:
             dealt = fight.damage_dealt if fight else arena.damage_dealt if arena else 0.0
             taken = fight.damage_taken if fight else arena.damage_taken if arena else 0.0
             stats = [
-                ("Time", f"{fight.time:.1f} s" if fight else "-"),
-                ("Damage dealt", f"{dealt:,.0f}"),
-                ("Damage taken", f"{taken:,.0f}"),
+                (say("time"), say("seconds", time=f"{fight.time:.1f}") if fight else "-"),
+                (say("dealt"), f"{dealt:,.0f}"),
+                (say("taken"), f"{taken:,.0f}"),
                 (
-                    "Perfect slips",
+                    say("perfect_slips"),
                     str(fight.slips if fight else run.arena.total_slips if run.arena else 0),
                 ),
             ]
         else:
             minutes, seconds = divmod(int(run.total_time), 60)
             stats = [
-                ("Score", f"{run.score:,}"),
-                ("Highest floor", str(run.highest_floor)),
-                ("Wardens", f"{run.wardens_cleared} of {WARDENS}"),
-                ("Best combo", f"{run.combo.best} floors"),
-                ("Skyshards", str(run.shards)),
-                ("Time", f"{minutes}:{seconds:02d}"),
+                (say("score"), f"{run.score:,}"),
+                (say("highest_floor"), str(run.highest_floor)),
+                (say("wardens"), say("of", count=run.wardens_cleared, total=WARDENS)),
+                (say("best_combo"), say("floors", count=run.combo.best)),
+                (say("skyshards"), str(run.shards)),
+                (say("time"), f"{minutes}:{seconds:02d}"),
             ]
         box = pygame.Rect(WIDTH // 2 - 300, 168, 600, 64 + (len(stats) + 1) // 2 * 64)
         paint.panel(screen, box, (14, 20, 46, 230))
@@ -392,7 +417,7 @@ class Screens:
             )
             paint.text(screen, news, (WIDTH / 2, y + 12), 20, GOLD, "strong", "center")
             y += 30
-        again = "Fight again" if run.trial is not None else "Climb again"
+        again = say("fight_again") if run.trial is not None else say("climb_again")
         y = max(y + 14, HEIGHT - 190)
         paint.button(
             screen, (WIDTH // 2 - 160, y, 320, 44), again, "again", app.is_focused("again")
@@ -400,12 +425,16 @@ class Screens:
         paint.button(
             screen,
             (WIDTH // 2 - 160, y + 52, 320, 44),
-            "Choose another hero" if run.trial is None else "Choose another warden",
+            say("another_hero") if run.trial is None else say("another_warden"),
             "change",
             app.is_focused("change"),
         )
         paint.button(
-            screen, (WIDTH // 2 - 160, y + 104, 320, 44), "Title", "title", app.is_focused("title")
+            screen,
+            (WIDTH // 2 - 160, y + 104, 320, 44),
+            say("title"),
+            "title",
+            app.is_focused("title"),
         )
 
     # --- Pause ---
@@ -414,13 +443,13 @@ class Screens:
         """The pause menu, over the frozen game."""
         paint = self.paint
         screen.blit(self._shade("dim"), (0, 0))
-        paint.text(screen, "Paused", (WIDTH / 2, 150), 64, INK, "display", "center")
+        paint.text(screen, say("paused"), (WIDTH / 2, 150), 64, INK, "display", "center")
         items = [
-            ("Resume", "resume"),
-            ("Restart", "restart"),
-            ("Settings", "settings"),
-            ("How to play", "guide"),
-            ("Leave the run", "title"),
+            (say("resume"), "resume"),
+            (say("restart"), "restart"),
+            (say("settings"), "settings"),
+            (say("guide"), "guide"),
+            (say("leave"), "title"),
         ]
         for i, (label, action) in enumerate(items):
             paint.button(
@@ -432,38 +461,39 @@ class Screens:
             )
         run = app.run
         if run.journal:
-            paint.text(screen, "This run", (WIDTH / 2, 528), 16, MUTED, "strong", "center")
+            paint.text(screen, say("this_run"), (WIDTH / 2, 528), 16, MUTED, "strong", "center")
             for i, line in enumerate(run.journal[-3:]):
                 paint.text(screen, line, (WIDTH / 2, 552 + i * 24), 17, INK, anchor="center")
 
     # --- Settings ---
 
     def settings(self, screen: pygame.Surface, app: App) -> None:
-        """Sound, motion and keys."""
+        """Sound, motion, keys and language."""
         paint = self.paint
         s = app.settings
         self.backdrop(screen, app)
-        self.heading(screen, "Settings", "Saved as you change them.")
+        self.heading(screen, say("settings"), say("settings_line"))
         left = [
-            (f"Music  {round(s.music * 100)}%", "adjust:music"),
-            (f"Effects  {round(s.volume * 100)}%", "adjust:volume"),
-            (f"Sound  {'off' if s.muted else 'on'}", "toggle:muted"),
-            (f"Reduced motion  {'on' if s.reduced_motion else 'off'}", "toggle:motion"),
-            (f"Keys  {s.layout.title()}", "adjust:layout"),
+            (say("music", value=round(s.music * 100)), "adjust:music"),
+            (say("effects", value=round(s.volume * 100)), "adjust:volume"),
+            (say("sound_off" if s.muted else "sound_on"), "toggle:muted"),
+            (say("motion_on" if s.reduced_motion else "motion_off"), "toggle:motion"),
+            (say("keys", layout=say(f"layout_{s.layout}")), "adjust:layout"),
+            (say("language", name=NATIVE[current()]), "adjust:language"),
         ]
         for i, (label, action) in enumerate(left):
             paint.button(
                 screen, (64, 160 + i * 54, 340, 44), label, action, app.is_focused(action), size=21
             )
-        paint.text(screen, "Key bindings", (470, 160), 18, MUTED, "strong")
+        paint.text(screen, say("bindings"), (470, 160), 18, MUTED, "strong")
         for i, action in enumerate(ACTIONS):
             box = (470, 188 + i * 46, 420, 40)
             waiting = app.binding == action
-            key = "Press a key" if waiting else paint.key_label(s.keys[action])
+            key = say("press_key") if waiting else paint.key_label(s.keys[action])
             paint.button(
                 screen,
                 box,
-                ACTION_LABELS[action],
+                say(f"action_{action}"),
                 f"bind:{action}",
                 app.is_focused(f"bind:{action}") or waiting,
                 size=19,
@@ -479,11 +509,13 @@ class Screens:
                     box[1] + 20,
                 ),
             )
-        paint.button(screen, (64, 446, 340, 44), "Back", "back", app.is_focused("back"), size=21)
+        paint.button(
+            screen, (64, 500, 340, 44), say("back"), "back", app.is_focused("back"), size=21
+        )
         if app.binding:
             paint.text(
                 screen,
-                "Press the new key. Escape cancels.",
+                say("press_new"),
                 (WIDTH / 2, HEIGHT - 70),
                 20,
                 GOLD,
@@ -492,13 +524,7 @@ class Screens:
             )
         elif app.message:
             paint.text(screen, app.message, (WIDTH / 2, HEIGHT - 70), 20, GOLD, "strong", "center")
-        paint.text(
-            screen,
-            "M mutes at any time. F11 switches full screen on the desktop.",
-            (64, 516),
-            17,
-            MUTED,
-        )
+        paint.text(screen, say("settings_note"), (64, 570), 17, MUTED)
 
     # --- Guide ---
 
@@ -511,31 +537,31 @@ class Screens:
             for action in ("left", "right", "jump", "attack", "special", "dash")
         )
         self.backdrop(screen, app)
-        self.heading(screen, "How to play")
+        self.heading(screen, say("guide"))
         columns = [
             (
-                "The climb",
+                say("the_climb"),
                 TEAL,
                 [
-                    f"Run with {left} and {right}, jump with {jump}.",
-                    "Speed lifts you higher, so run before you jump.",
-                    "Land two or more floors up in a row for a combo. Long combos score far more.",
-                    "The view rises faster and faster. Falling below it ends the run.",
-                    "Skyshards give energy. Every eighth floor holds a relic.",
-                    f"Every {FLOORS_PER_WARDEN} floors a gate leads to a warden.",
+                    say("guide_run", left=left, right=right, jump=jump),
+                    say("guide_speed"),
+                    say("guide_combo"),
+                    say("guide_view"),
+                    say("guide_shards"),
+                    say("guide_gate", floors=FLOORS_PER_WARDEN),
                 ],
             ),
             (
-                "The fights",
+                say("the_fights"),
                 GOLD,
                 [
-                    f"Move anywhere with the four move keys. {jump} jumps, twice in the air.",
-                    f"{attack} or the left mouse button attacks.",
-                    f"{special} or the right mouse button is your special.",
-                    "Gold marks where an attack will land. Red is the attack itself.",
-                    "Rings travel along the floor: jump over them.",
-                    f"Dash with {dash} through an attack as it lands: a Perfect slip.",
-                    "Three slips release a pulse. Wardens grow stronger at 70% and 35%.",
+                    say("guide_move", jump=jump),
+                    say("guide_attack", attack=attack),
+                    say("guide_special", special=special),
+                    say("guide_marks"),
+                    say("guide_rings"),
+                    say("guide_slip", dash=dash),
+                    say("guide_pulse"),
                 ],
             ),
         ]
@@ -546,7 +572,9 @@ class Screens:
             for line in lines:
                 paint.gem(screen, (x + 6, y + 11), 5, color)
                 y = paint.paragraph(screen, line, (x + 22, y), 380, 19, (210, 216, 236)) + 8
-        paint.button(screen, (64, HEIGHT - 96, 240, 44), "Back", "back", app.is_focused("back"))
+        paint.button(
+            screen, (64, HEIGHT - 96, 240, 44), say("back"), "back", app.is_focused("back")
+        )
 
     # --- Records ---
 
@@ -555,31 +583,37 @@ class Screens:
         paint = self.paint
         r = app.records
         self.backdrop(screen, app)
-        self.heading(screen, "Records", "Kept on this device.")
+        self.heading(screen, say("records"), say("records_line"))
         stats = [
-            ("Best score", f"{r.best_score:,}"),
-            ("Highest floor", str(r.best_floor)),
-            ("Runs", str(r.runs)),
-            ("Summits", str(r.summits)),
+            (say("best_score"), f"{r.best_score:,}"),
+            (say("highest_floor"), str(r.best_floor)),
+            (say("runs"), str(r.runs)),
+            (say("summits"), str(r.summits)),
         ]
         for i, (label, value) in enumerate(stats):
             box = pygame.Rect(64 + i * 212, 150, 200, 84)
             paint.panel(screen, box, (14, 20, 46, 220))
             paint.text(screen, label, (box.x + 18, box.y + 14), 16, MUTED, "strong", shadow=False)
             paint.text(screen, value, (box.x + 18, box.y + 36), 32, INK, "heavy", shadow=False)
-        paint.text(screen, "Wardens", (64, 262), 18, MUTED, "strong")
+        paint.text(screen, say("wardens"), (64, 262), 18, MUTED, "strong")
         for i, realm in enumerate(REALMS):
             x = 64 + (i % 2) * 424
             y = 292 + (i // 2) * 44
             done = r.defeated[i]
             paint.gem(screen, (x + 8, y + 12), 7, realm.color if done else (60, 68, 104))
-            paint.text(screen, realm.warden.name, (x + 26, y), 20, INK if done else MUTED, "strong")
+            name = tr(realm.warden.name)
+            paint.text(screen, name, (x + 26, y), 20, INK if done else MUTED, "strong")
             best = r.trial_times[i]
-            note = f"Trial {best:.1f} s" if best else ("Defeated" if done else "Not yet")
+            if best:
+                note = say("record_trial", time=f"{best:.1f}")
+            else:
+                note = say("defeated") if done else say("not_yet")
             paint.text(
                 screen, note, (x + 400, y + 2), 17, GOLD if best else MUTED, anchor="topright"
             )
-        paint.button(screen, (64, HEIGHT - 96, 240, 44), "Back", "back", app.is_focused("back"))
+        paint.button(
+            screen, (64, HEIGHT - 96, 240, 44), say("back"), "back", app.is_focused("back")
+        )
 
     # --- Loading ---
 
@@ -589,11 +623,11 @@ class Screens:
         screen.blit(self._shade("dim"), (0, 0))
         realm = REALMS[app.run.realm_index]
         paint.text(
-            screen, "The gate opens", (WIDTH / 2, HEIGHT / 2 - 40), 48, INK, "display", "center"
+            screen, say("gate_opens"), (WIDTH / 2, HEIGHT / 2 - 40), 48, INK, "display", "center"
         )
         paint.text(
             screen,
-            f"Bringing {realm.warden.name} into the arena",
+            say("bringing", name=tr(realm.warden.name)),
             (WIDTH / 2, HEIGHT / 2 + 12),
             20,
             MUTED,

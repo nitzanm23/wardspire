@@ -174,11 +174,11 @@ describe("the site files", () => {
       expect(existsSync(`public/${file}`)).toBe(true);
   });
 
-  it("list both pages in the sitemap, and every manifest icon exists", () => {
+  it("list every page in the sitemap, the Hebrew one included, and every manifest icon exists", () => {
     const sitemap = readFileSync("public/sitemap.xml", "utf8");
     expect(
       [...sitemap.matchAll(/<loc>(.+)<\/loc>/g)].map((match) => match[1]),
-    ).toEqual([pages.site.url, pages.play.url]);
+    ).toEqual([pages.site.url, `${pages.site.url}he/`, pages.play.url]);
     const manifest = JSON.parse(
       readFileSync("public/manifest.webmanifest", "utf8"),
     ) as {

@@ -78,6 +78,7 @@ The whole game is one Python package. The rules (the climb, the fights, the reli
 - **Sound composed in code:** Every effect and the four music loops (menus, the climb, the fights, the rest between) are built by `scripts/build_sounds.py` from oscillators, noise, FM bells and drums, with reverb. Menus tick, confirm and step back with their own sounds.
 - **Records:** Best score, highest floor, wardens defeated, and the fastest win against each warden, saved on the device.
 - **Reduced motion:** One setting turns off screen shake, trails and particles.
+- **English and Hebrew:** The game, its menus and its guide, the game page and the product page all come in both languages, with a Hebrew product page at [`/he/`](https://nitzanm23.github.io/wardspire/he/). In Hebrew the menus read from the right, and every hero, realm, warden and relic has a Hebrew name. The game opens in the system's or the browser's language, the choice in Settings is remembered, and the Windows installer speaks Hebrew on a Hebrew Windows.
 
 ---
 
@@ -95,6 +96,9 @@ The whole game is one Python package. The rules (the climb, the fights, the reli
 - **A game page that loads quickly:** The page downloads Python, pygame and the game into the browser's cache as it opens, but runs them only after the click on Enter the spire, which also lets the browser play sound. One bar fills as the files download, and a second as Python, pygame and the game start. The pygame wheel is downloaded once at build time and kept only if its SHA-256 matches Pyodide's lock file.
 - **The engine from a terminal:** `wardspire-bot` prints the cast, draws a tower from a seed, and lets the bot fight any warden or play a run, with no window, which makes a balance change quick to check.
 - **Saves that can't break the game:** Settings and records are loaded field by field, and a damaged or old field falls back to its default without losing the rest. Desktop saves are written to a temporary file and moved into place.
+- **Hebrew in pygame:** pygame draws characters in the order they are stored, and Hebrew is stored in reading order. `bidi.py` reorders each line the way a browser would, following the Unicode Bidirectional Algorithm for a right to left line, so names, numbers and keys inside Hebrew stay left to right ("קומה 131 · 7" keeps its numbers apart). Text with Hebrew is drawn in Frank Ruhl Libre and Heebo, cut down to Latin and Hebrew.
+- **Mirrored menus from one layout:** The screens describe their layout from the left once. In Hebrew the painter places every panel, button, text and hit area as if the screen were flipped, while the text reads normally, so clicks and arrow keys follow what is on screen. The world and the in-game meters are not mirrored.
+- **Words apart from the rules:** Every line on screen comes from `words.py` in the language in use, and the catalog's Hebrew names live in `catalog_he.py`, keyed by the English ones, so the numbers stay in one place. Tests check that both languages take the same values and that every name a screen shows has its Hebrew.
 - **Installers built in CI:** On a version tag, GitHub Actions builds the app with PyInstaller on macOS (Apple silicon and Intel) and Windows, runs `--self-test` on each build (a climb and a warden fight played by the bot through the real screens, off screen), then makes the `.dmg` images and an Inno Setup installer and publishes a release.
 
 ---
@@ -120,6 +124,7 @@ flowchart LR
 | `python/scripts/`            | The art pipeline, the composed sounds and music, and the pictures from the game    | Development machine   |
 | `src/play/`                  | Downloads and starts Python, pygame and the game, and the touch controls           | Browser               |
 | `src/site/`                  | The product page's download button and its Menu button on narrow screens           | Browser               |
+| `src/i18n/`                  | The language of each page, the game page's words, the Hebrew product page text     | Browser               |
 | `scripts/`                   | Prepares Pyodide and pygame, packs the game, checks the build                      | Node.js, CI           |
 | `packaging/`                 | The PyInstaller spec, app icons, the Windows installer, the macOS disk image       | GitHub Actions        |
 
@@ -127,27 +132,29 @@ flowchart LR
 
 ## 🧪 Testing
 
-**144 Python tests** with pytest, and **40 TypeScript tests** with Vitest:
+**167 Python tests** with pytest, and **54 TypeScript tests** with Vitest:
 
 ```bash
 cd python && pytest    # the rules, the bot's runs, and the real screens drawn off screen
 npm test               # the pages, the game page's loader and sound, the packed game
 ```
 
-| File                           | What it checks                                                                                                                                                                                 |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `python/tests/test_climb.py`   | Combos, landings at speed, walls, pickups, the rising view, reachable floors over 12 seeds of 1,000 floors, and real inputs to floor 75                                                        |
-| `python/tests/test_arena.py`   | Warnings before damage, depth and height in collisions, no tunneling, slips and pulses, specials, phases, signature moves, fairness                                                            |
-| `python/tests/test_run.py`     | The gate, relics and their limits and previews, trials, every hero against a warden and every warden beaten, a run through two wardens                                                         |
-| `python/tests/test_records.py` | Default, saved and damaged settings and records, key binding with swaps, what a run improved, file saves that never raise                                                                      |
-| `python/tests/test_cli.py`     | `wardspire-bot`: names and numbers, the cast, a tower's gate, a fight and a run from the terminal                                                                                              |
-| `python/tests/test_game.py`    | The real app drawn off screen: keyboard focus, clicks, a climb, pause, a trial won and recorded, a warden beaten, settings, rebinding, menu sounds, touch input, the sound speaker, the credit |
-| `tests/pages.test.ts`          | Both pages' heads, icons, the download links, the wardens and heroes as the game names them, the footer, the sitemap, the version                                                              |
-| `tests/menu.test.ts`           | The Menu button on narrow screens: hidden without the script, opens with focus on the first link, closes on Escape, a link or a click outside                                                  |
-| `tests/site.test.ts`           | Which installer each computer is offered, the loader's stages, and the touch stick                                                                                                             |
-| `tests/pack.test.ts`           | The zip writer read back byte for byte, every module in the packed game, and the wardens' art left out of it                                                                                   |
-| `tests/audio.test.ts`          | The web sound player: sounds and songs that play once decoded, songs swapped by scene, and files the browser can't decode                                                                      |
-| `tests/lazy-memory.test.ts`    | The change to Pyodide's shared memory, made against the real Pyodide file                                                                                                                      |
+| File                           | What it checks                                                                                                                                                                                     |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `python/tests/test_climb.py`   | Combos, landings at speed, walls, pickups, the rising view, reachable floors over 12 seeds of 1,000 floors, and real inputs to floor 75                                                            |
+| `python/tests/test_arena.py`   | Warnings before damage, depth and height in collisions, no tunneling, slips and pulses, specials, phases, signature moves, fairness                                                                |
+| `python/tests/test_run.py`     | The gate, relics and their limits and previews, trials, every hero against a warden and every warden beaten, a run through two wardens                                                             |
+| `python/tests/test_records.py` | Default, saved and damaged settings and records, key binding with swaps, what a run improved, file saves that never raise                                                                          |
+| `python/tests/test_cli.py`     | `wardspire-bot`: names and numbers, the cast, a tower's gate, a fight and a run from the terminal                                                                                                  |
+| `python/tests/test_hebrew.py`  | Both languages' messages, every catalog name in Hebrew, the line order pygame draws, the language setting, the mirrored menus, clicks on them, relic cards that fit, a climb and a fight in Hebrew |
+| `python/tests/test_game.py`    | The real app drawn off screen: keyboard focus, clicks, a climb, pause, a trial won and recorded, a warden beaten, settings, rebinding, menu sounds, touch input, the sound speaker, the credit     |
+| `tests/pages.test.ts`          | Both pages' heads, icons, the download links, the wardens and heroes as the game names them, the footer, the sitemap, the version                                                                  |
+| `tests/i18n.test.ts`           | The Hebrew product page, the first visit script, how the game page picks its language, its words in both languages, the font preloads                                                              |
+| `tests/menu.test.ts`           | The Menu button on narrow screens: hidden without the script, opens with focus on the first link, closes on Escape, a link or a click outside                                                      |
+| `tests/site.test.ts`           | Which installer each computer is offered, the loader's stages, and the touch stick                                                                                                                 |
+| `tests/pack.test.ts`           | The zip writer read back byte for byte, every module in the packed game, and the wardens' art left out of it                                                                                       |
+| `tests/audio.test.ts`          | The web sound player: sounds and songs that play once decoded, songs swapped by scene, and files the browser can't decode                                                                          |
+| `tests/lazy-memory.test.ts`    | The change to Pyodide's shared memory, made against the real Pyodide file                                                                                                                          |
 
 CI also runs Ruff and mypy in strict mode on the Python package on Python 3.12 and 3.14, plays a climb and a fight through the real screens with `wardspire --self-test`, validates the HTML, and runs Lighthouse.
 
@@ -160,7 +167,7 @@ CI also runs Ruff and mypy in strict mode on the Python package on Python 3.12 a
 - **PyInstaller** for the desktop app, **Inno Setup** for the Windows installer
 - **TypeScript 6.0 (strict)** and **Vite 8** for the product page and the game page's loader
 - **Pillow, NumPy, SciPy and imagequant** for the asset pipeline, **ffmpeg** for sound and the GIF
-- **Fonts:** Grenze and Barlow Semi Condensed, in the game and on the site (self-hosted with Fontsource)
+- **Fonts:** Grenze and Barlow Semi Condensed, and Frank Ruhl Libre and Heebo for Hebrew, in the game and on the site (self-hosted with Fontsource)
 - **pytest**, **Ruff**, **mypy** (strict), **Vitest** with **happy-dom**, **ESLint 10 + typescript-eslint**, **Prettier**
 - **GitHub Actions:** Python checks, site checks, HTML validation, Lighthouse CI, GitHub Pages deployment, and release builds for macOS and Windows
 
@@ -182,6 +189,8 @@ wardspire/
 │   │   ├── hero.py, items.py    # The hero's stats, relics and their previews
 │   │   ├── animation.py         # Animation clips and facing
 │   │   ├── records.py           # Settings, records and where they are saved
+│   │   ├── words.py, catalog_he.py # Every line on screen in English and Hebrew
+│   │   ├── bidi.py              # Hebrew lines in the order pygame draws them
 │   │   ├── autopilot.py         # The bot that plays through the keys
 │   │   ├── desktop.py           # The desktop game, its options and its self-test
 │   │   ├── cli.py               # wardspire-bot: the rules from a terminal
@@ -193,11 +202,12 @@ wardspire/
 ├── index.html                   # The product page
 ├── play/index.html              # The web game's page
 ├── src/
+│   ├── i18n/                    # The pages' languages, the game page's words, the Hebrew product page
 │   ├── site/                    # The product page's script and its Menu button
 │   ├── play/                    # Starts Python on the game page, its sound, and the touch controls
 │   └── styles/                  # Tokens, base, the product page, the game page
 ├── public/                      # Icons, brand, screens, manifest, sitemap
-├── scripts/                     # prepare-python, lazy-memory, pack-game, verify-build
+├── scripts/                     # hebrew-page, prepare-python, lazy-memory, pack-game, verify-build
 ├── tests/                       # Vitest: pages, site scripts, sound, Pyodide, the packed game
 ├── packaging/                   # PyInstaller spec, icons, Inno Setup, the disk image
 ├── docs/                        # Screenshots, the GIF, signatures
@@ -263,7 +273,7 @@ npm run dev
 
 ### The art, the sound and the pictures
 
-The shipped art is built from the original generated sheets, which are kept outside the repository. The sounds and the music are composed in code. The README's and the website's pictures are taken from the running game. All three need ffmpeg:
+The shipped art is built from the original generated sheets, which are kept outside the repository. The sounds and the music are composed in code. The README's and the website's pictures are taken from the running game, and the Hebrew page's pictures from the game played in Hebrew. All three need ffmpeg:
 
 ```bash
 pip install -e "./python[assets]"
@@ -274,7 +284,7 @@ python python/scripts/capture.py
 
 ### CI, deployment & releases
 
-Every push and pull request runs [`ci.yml`](.github/workflows/ci.yml) with two jobs. The Python job runs Ruff, mypy, pytest and the self-test on Python 3.12 and 3.14. The site job runs `npm run check`, the production build with `DEPLOY_BASE=/wardspire/`, `html-validate` on both pages, and Lighthouse CI. Pushes to `main` that pass both publish that same `dist/` folder to GitHub Pages.
+Every push and pull request runs [`ci.yml`](.github/workflows/ci.yml) with two jobs. The Python job runs Ruff, mypy, pytest and the self-test on Python 3.12 and 3.14. The site job runs `npm run check`, the production build with `DEPLOY_BASE=/wardspire/`, `html-validate` on every page, and Lighthouse CI. Pushes to `main` that pass both publish that same `dist/` folder to GitHub Pages.
 
 A version tag runs [`release.yml`](.github/workflows/release.yml), which builds, self-tests and packs the app on three runners and publishes a GitHub release. To release, raise the version in `python/pyproject.toml`, `python/src/wardspire/__init__.py` and `package.json` (a test checks they match), then:
 
@@ -324,7 +334,7 @@ Dependabot opens grouped monthly updates for npm, pip, and the workflows' action
 - **Artwork:** The characters, wardens, realms, ledges and the cover painting are AI-generated artwork from the original prototype of this game, cleaned and laid out by `python/scripts/build_assets.py`. The logo, the mark and the app icon are my own design.
 - **Sounds and music:** Composed in code for this game by `python/scripts/build_sounds.py`, with no recordings or samples.
 - **Libraries:** pygame-ce (LGPL 2.1), Pyodide (MPL 2.0, with the one change in `scripts/lazy-memory.mjs` made at build time), PyInstaller (GPL 2.0 with an exception that allows any license for the apps it builds).
-- **Fonts:** Grenze and Barlow Semi Condensed (both OFL 1.1). The game ships them with their licenses, and the site self-hosts them with [Fontsource](https://fontsource.org/).
+- **Fonts:** Grenze, Barlow Semi Condensed, Frank Ruhl Libre and Heebo (all OFL 1.1). The Hebrew two are cut down to the weights and the Latin and Hebrew letters the game uses. The game ships them with their licenses, and the site self-hosts them with [Fontsource](https://fontsource.org/).
 - **Inspiration:** The climb is a tribute to the classic tower-climbing arcade games. WardSpire uses none of their code, art or sound.
 - **License:** My own code is released under the [MIT License](LICENSE). Third-party assets above keep their own terms.
 

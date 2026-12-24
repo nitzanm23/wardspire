@@ -99,7 +99,7 @@
 .site-nav {
   display: flex;
   gap: 24px;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .site-nav a {
@@ -135,6 +135,20 @@
     ),
     linear-gradient(0deg, var(--night) 0%, rgb(11 16 38 / 0) 30%),
     url("/screens/cover.webp") 70% center / cover no-repeat,
+    var(--night);
+}
+
+/* In Hebrew the text is on the right, so the shade that keeps it readable is too */
+.hero:dir(rtl) {
+  background:
+    linear-gradient(
+      270deg,
+      rgb(11 16 38 / 0.94) 0%,
+      rgb(11 16 38 / 0.7) 38%,
+      rgb(11 16 38 / 0) 70%
+    ),
+    linear-gradient(0deg, var(--night) 0%, rgb(11 16 38 / 0) 30%),
+    url("/screens/cover.webp") 30% center / cover no-repeat,
     var(--night);
 }
 
@@ -210,7 +224,7 @@
   position: absolute;
   top: 24px;
   bottom: 24px;
-  left: 23px;
+  inset-inline-start: 23px;
   width: 2px;
   background: linear-gradient(var(--teal), var(--gold));
   opacity: 0.5;
@@ -222,7 +236,7 @@
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: clamp(24px, 4vw, 48px);
   align-items: center;
-  padding-left: 72px;
+  padding-inline-start: 72px;
   counter-increment: floor;
 }
 
@@ -230,7 +244,7 @@
   content: counter(floor);
   position: absolute;
   top: 50%;
-  left: 0;
+  inset-inline-start: 0;
   display: grid;
   place-items: center;
   width: 48px;
@@ -270,8 +284,8 @@
 }
 
 .rules li {
-  padding-left: 22px;
-  border-left: 2px solid var(--line-strong);
+  padding-inline-start: 22px;
+  border-inline-start: 2px solid var(--line-strong);
   color: var(--mist);
 }
 
@@ -300,13 +314,24 @@
   grid-template-columns: 96px minmax(0, 1fr);
   gap: 14px;
   align-items: center;
-  padding: 14px 18px 14px 12px;
+  padding-block: 14px;
+  padding-inline: 12px 18px;
   border: 1px solid var(--line);
-  border-left: 3px solid var(--realm);
+  border-inline-start: 3px solid var(--realm);
   border-radius: var(--radius);
   background:
     radial-gradient(
       120% 140% at 0% 50%,
+      color-mix(in srgb, var(--realm) 18%, transparent),
+      transparent 60%
+    ),
+    var(--card);
+}
+
+.warden:dir(rtl) {
+  background:
+    radial-gradient(
+      120% 140% at 100% 50%,
       color-mix(in srgb, var(--realm) 18%, transparent),
       transparent 60%
     ),
@@ -330,7 +355,7 @@
 }
 
 .warden-gate span {
-  margin-right: 6px;
+  margin-inline-end: 6px;
   color: var(--ink);
 }
 
@@ -542,16 +567,17 @@
   }
 }
 
-/* The links fold into the Menu button where the five links and Play now stop fitting on one line
-   beside the logo. Keep in step with src/site/main.ts */
-@media (max-width: 880px) {
+/* The links fold into the Menu button where the five links, the language link and Play now stop
+   fitting on one line beside the logo. Hebrew needs more room than English, so its width sets
+   this one breakpoint for both pages. Keep in step with src/site/main.ts */
+@media (max-width: 985px) {
   .site-header {
     flex-wrap: wrap;
     gap: 10px;
   }
 
   .brand {
-    margin-right: auto;
+    margin-inline-end: auto;
   }
 
   /* Without the script, the links wrap onto a row of their own under the header */
@@ -560,7 +586,7 @@
     flex-basis: 100%;
     flex-wrap: wrap;
     gap: 4px 18px;
-    margin-left: 0;
+    margin-inline-start: 0;
   }
 
   /* With scripting on, the links fold behind the Menu button from the first paint, so
@@ -597,8 +623,7 @@
     .menu-open .site-nav {
       position: absolute;
       top: calc(100% - 4px);
-      right: var(--gutter);
-      left: var(--gutter);
+      inset-inline: var(--gutter);
       display: grid;
       gap: 2px;
       padding: 8px;
@@ -635,6 +660,6 @@
   }
 
   .run-step {
-    padding-left: 60px;
+    padding-inline-start: 60px;
   }
 }

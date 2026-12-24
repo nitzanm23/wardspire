@@ -1,10 +1,10 @@
 /**
  * WardSpire: build check.
  *
- * Runs after "vite build" (npm run build) and fails the build if dist/ is missing either page,
- * the brand files, icons, screenshots, fonts, the manifest or sitemap, the Pyodide runtime,
- * pygame, the packed game or the wardens' art, or if Python ended up in the product page's
- * download.
+ * Runs after "vite build" (npm run build) and fails the build if dist/ is missing a page (the
+ * product page in English and Hebrew, and the game), the brand files, icons, screenshots,
+ * fonts, the manifest or sitemap, the Pyodide runtime, pygame, the packed game or the wardens'
+ * art, or if Python ended up in the product page's download.
  */
 
 import assert from "node:assert/strict";
@@ -15,6 +15,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 // --- Static files ---
 const required = [
   "index.html",
+  "he/index.html",
   "play/index.html",
   "manifest.webmanifest",
   "favicon.svg",
@@ -33,6 +34,12 @@ const required = [
   "screens/fight.webp",
   "screens/finale.webp",
   "screens/relic.webp",
+  // The same pictures played in Hebrew, for the Hebrew page
+  "screens/he/climb.webp",
+  "screens/he/gate.webp",
+  "screens/he/fight.webp",
+  "screens/he/finale.webp",
+  "screens/he/relic.webp",
 ];
 for (const file of required)
   assert.ok(existsSync(`dist/${file}`), `Missing build asset: ${file}`);
@@ -56,7 +63,7 @@ assert.ok(
   ),
   "The manifest needs a maskable icon",
 );
-for (const page of ["index.html", "play/index.html"]) {
+for (const page of ["index.html", "he/index.html", "play/index.html"]) {
   const html = readFileSync(`dist/${page}`, "utf8");
   assert.ok(html.includes("og:image"), `${page} lost its social preview`);
   assert.ok(
@@ -84,6 +91,24 @@ assert.ok(existsSync("dist/python/sizes.json"), "Missing the download sizes");
 
 // --- The product page never loads Python ---
 const assets = readdirSync("dist/assets");
+// --- The Hebrew page: right to left, sharing the English page's script and styles ---
+const hebrew = readFileSync("dist/he/index.html", "utf8");
+assert.ok(
+  /<html lang="he" dir="rtl">/.test(hebrew),
+  "he/index.html is not a right to left Hebrew page",
+);
+const scriptOf = (/** @type {string} */ page) =>
+  page.match(/<script type="module"[^>]*src="([^"]+)"/)?.[1];
+const english = readFileSync("dist/index.html", "utf8");
+assert.ok(
+  scriptOf(english) && scriptOf(english) === scriptOf(hebrew),
+  "The Hebrew page does not load the built script",
+);
+assert.ok(
+  !/\sdata-i18n(-attr)?="/.test(english + hebrew),
+  "A page still carries its translation markers",
+);
+
 const siteHtml = readFileSync("dist/index.html", "utf8");
 const siteScripts = [
   ...siteHtml.matchAll(/src="[^"]*assets\/([^"]+\.js)"/g),
@@ -95,7 +120,12 @@ for (const script of siteScripts)
   );
 
 // --- Fonts ---
-for (const font of ["grenze", "barlow-semi-condensed"])
+for (const font of [
+  "grenze",
+  "barlow-semi-condensed",
+  "frank-ruhl-libre-hebrew",
+  "heebo-hebrew",
+])
   assert.ok(
     assets.some((file) => file.startsWith(font) && file.endsWith(".woff2")),
     `Missing font: ${font}`,

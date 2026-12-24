@@ -5,6 +5,7 @@
       "startServerReadyPattern": "Local",
       "url": [
         "http://localhost:4173/wardspire/",
+        "http://localhost:4173/wardspire/he/",
         "http://localhost:4173/wardspire/play/"
       ],
       "numberOfRuns": 3

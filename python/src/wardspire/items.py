@@ -1,7 +1,8 @@
 """WardSpire: what each pickup does, and the exact change it made.
 
 A notice after a pickup always says what actually changed ("+12 health", not "+18" when the
-hero was 12 short of full), so it compares the hero before and after.
+hero was 12 short of full), so it compares the hero before and after. The words come in the
+language in use (words.py).
 """
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ from dataclasses import dataclass
 
 from .catalog import Color
 from .hero import HeroState
+from .words import say, tr
 
 
 @dataclass(frozen=True)
@@ -58,25 +60,27 @@ def snapshot(hero: HeroState) -> Snapshot:
 
 def changes(before: Snapshot, after: Snapshot) -> list[str]:
     """What changed between two snapshots, in words."""
-    labels = (
-        ("health", "health"),
-        ("max_health", "max health"),
-        ("energy", "energy"),
-        ("max_energy", "max energy"),
-        ("shield", "shield"),
-    )
+    stats = ("health", "max_health", "energy", "max_energy", "shield")
     result = [
-        f"+{after[key] - before[key]:.0f} {label}"
-        for key, label in labels
+        say("gain", count=f"{after[key] - before[key]:.0f}", stat=say(f"stat_{key}"))
+        for key in stats
         if after[key] > before[key] + 0.1
     ]
-    if after["damage"] > before["damage"]:
-        result.append(f"Damage {before['damage'] * 100:.0f}% to {after['damage'] * 100:.0f}%")
-    if after["rate"] > before["rate"]:
-        result.append(f"Attack rate {before['rate'] * 100:.0f}% to {after['rate'] * 100:.0f}%")
-    if after["echo"] > before["echo"]:
-        result.append(f"Echo star {before['echo'] * 9:.0f} to {after['echo'] * 9:.0f} damage")
-    return result or ["Already at the limit"]
+    for key, words, scale in (
+        ("damage", "damage_change", 100),
+        ("rate", "rate_change", 100),
+        ("echo", "echo_change", 9),
+    ):
+        if after[key] > before[key]:
+            result.append(
+                say(words, before=f"{before[key] * scale:.0f}", after=f"{after[key] * scale:.0f}")
+            )
+    return result or [say("at_limit")]
+
+
+def notice(title: str, details: list[str]) -> str:
+    """A pickup's notice: its name, in the language in use, and what it changed."""
+    return say("notice", title=tr(title), details=say("and").join(details))
 
 
 def preview(hero: HeroState, key: str) -> list[str]:

@@ -4,7 +4,7 @@
   "private": true,
   "description": "A climbing game with warden fights, written in Python with pygame and running in the browser and as a desktop game, with automated tests and CI quality checks.",
   "license": "MIT",
-  "author": "NM Dev \u00b7 Nitzan Mizrachi (https://nm-dev.com)",
+  "author": "NM Dev · Nitzan Mizrachi (https://nm-dev.com)",
   "type": "module",
   "engines": {
     "node": "^22.13.0 || >=24.0.0"
@@ -27,7 +27,9 @@
   },
   "dependencies": {
     "@fontsource/barlow-semi-condensed": "^5.3.1",
+    "@fontsource/frank-ruhl-libre": "^5.3.1",
     "@fontsource/grenze": "^5.3.1",
+    "@fontsource/heebo": "^5.3.1",
     "pyodide": "314.0.8"
   },
   "devDependencies": {

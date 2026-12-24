@@ -9,18 +9,24 @@
  *
  * From then on the game is Python: this script only keeps the page from scrolling on game keys,
  * offers full screen, plays the sound the game names (audio.ts), and on touch screens adds the
- * controls in touch.ts.
+ * controls in touch.ts. The page and the game open in the same language (language.ts), which
+ * the page hands to Python.
  */
 
 import "@fontsource/grenze/700.css";
 import "@fontsource/barlow-semi-condensed/500.css";
 import "@fontsource/barlow-semi-condensed/600.css";
+import "@fontsource/frank-ruhl-libre/hebrew-700.css";
+import "@fontsource/heebo/hebrew-500.css";
+import "@fontsource/heebo/hebrew-600.css";
 import "../styles/tokens.css";
 import "../styles/base.css";
 import "../styles/play.css";
 
 import { loadPyodide, type PyodideAPI } from "pyodide";
+import { browserStorage, playLanguage } from "../i18n/lang";
 import { type Player, startAudio } from "./audio";
+import { applyPlayLanguage, words } from "./language";
 import { TOUCH_ONLY, megabytes, readProgress, type Stage } from "./loading";
 import { emptyState, startTouch, type TouchState } from "./touch";
 
@@ -49,9 +55,21 @@ let starting = false;
 const fullscreen =
   document.querySelector<HTMLButtonElement>("[data-fullscreen]")!;
 
+const language = playLanguage(
+  location.search,
+  browserStorage(),
+  navigator.languages,
+);
+applyPlayLanguage(document, language.lang);
+// The game tells the page when the player picks another language in its Settings
+(
+  window as unknown as { wardspireLanguage: (lang: string) => void }
+).wardspireLanguage = (lang) =>
+  applyPlayLanguage(document, lang === "he" ? "he" : "en");
+
 /** Shows a stage of the start-up and how far it got */
 function report(stage: Stage, done = 0, detail = ""): void {
-  const { label, value } = readProgress(stage, done);
+  const { label, value } = readProgress(stage, done, language.lang);
   status.textContent = detail ? `${label}, ${detail}` : label;
   bar.style.width = `${Math.round(value * 100)}%`;
 }
@@ -93,7 +111,7 @@ async function warmUp(): Promise<ArrayBuffer> {
   if (!response.ok) throw new Error("Could not read the game's file list");
   const sizes = (await response.json()) as Record<string, number>;
   const total = Object.values(sizes).reduce((sum, size) => sum + size, 0);
-  note.textContent = `The first visit downloads ${megabytes(total)}, and the wardens' art follows while you climb. Your browser keeps it for next time.`;
+  note.textContent = words().note(megabytes(total));
   const files = await download(sizes);
   if (!starting) report("downloaded");
   return files[0]!;
@@ -145,8 +163,10 @@ async function start(archive: Promise<ArrayBuffer>): Promise<void> {
   fullscreen.hidden = !document.fullscreenEnabled;
   canvas.focus();
   python.globals.set("WARDENS_URL", `${PYTHON}wardens/`);
+  python.globals.set("LANGUAGE", language.lang);
+  python.globals.set("ASKED", language.asked);
   await python.runPythonAsync(
-    "from wardspire.web import start\nawait start(WARDENS_URL)",
+    "from wardspire.web import start\nawait start(WARDENS_URL, LANGUAGE, ASKED)",
   );
 }
 
@@ -155,8 +175,7 @@ function fail(error: unknown): void {
   console.error(error);
   loader.hidden = false;
   startButton.hidden = true;
-  status.textContent =
-    "WardSpire could not start. Reload the page to try again.";
+  status.textContent = words().failed;
 }
 
 window.addEventListener("keydown", (event) => {

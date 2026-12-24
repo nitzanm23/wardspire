@@ -7,6 +7,10 @@ the next frame on a clock, in the browser it waits for the page's next animation
 
 Keyboard focus moves between a screen's buttons by their position: Down goes to the nearest
 button below, Right to the nearest on the right, and so on. A click or Enter runs a button.
+
+The game runs in English or Hebrew. It opens in the language saved in the settings, or while
+that is "auto", in the host's: the system's on the desktop, the page's in the browser. Settings
+switches it at once. In Hebrew the menus are drawn mirrored, and the world and its meters not.
 """
 
 from __future__ import annotations
@@ -29,6 +33,7 @@ from ..records import (
     load_settings,
     save,
 )
+from ..words import LANGUAGES, Language, current, language, say, use
 from .arena_view import ArenaView
 from .assets import Assets, actor_path
 from .audio import Audio, MixerSpeaker
@@ -67,6 +72,13 @@ class App:
         self.arena = ArenaView(self.assets, self.paint)
         self.settings = load_settings(host.store)
         self.records = load_records(host.store)
+        # A ?lang= link on the web counts as the player's pick, and is saved like one
+        asked = host.asked_language()
+        if asked is not None:
+            self.settings.language = asked
+            save(host.store, SETTINGS_KEY, self.settings)
+        picked = self.settings.language
+        self.set_language(host.language() if picked == "auto" else language(picked))
         self.audio = Audio(speaker, self.settings)
         self.pilot = Pilot() if pilot else None
         self.state = "title"
@@ -109,6 +121,11 @@ class App:
         self.message = ""
         self.clear_input()
 
+    def set_language(self, lang: Language) -> None:
+        """Write the game in a language from now on, and tell the host."""
+        use(lang)
+        self.host.use_language(lang)
+
     def clear_input(self) -> None:
         """Forget presses that were not used yet."""
         for key in self.pressed:
@@ -137,7 +154,7 @@ class App:
         if run.trial is not None:
             won = run.completed and run.fights
             if won and self.records.finish_trial(run.trial, run.fights[-1].time):
-                self.news = ["New fastest win"]
+                self.news = [say("new_fastest")]
         else:
             realms = [fight.warden for fight in run.fights]
             self.news = self.records.finish_run(
@@ -218,14 +235,21 @@ class App:
             self.start_realm = (self.start_realm + change) % self.unlocked_realms
         elif what == "hero":
             self.hero = (self.hero + change) % len(HEROES)
+        elif what == "language":
+            # Two languages, so either way goes to the other one. A pick is no longer "auto"
+            index = LANGUAGES.index(current())
+            lang = LANGUAGES[(index + change) % len(LANGUAGES)]
+            self.settings.language = lang
+            self.set_language(lang)
+            self.save_settings()
         elif what in ("music", "volume"):
             value = round(min(1.0, max(0.0, getattr(s, what) + change * 0.1)), 1)
             setattr(s, what, value)
             self.save_settings()
         elif what == "layout":
             names = list(LAYOUTS)
-            current = names.index(s.layout) if s.layout in names else -1
-            s.use_layout(names[(current + change) % len(names)])
+            index = names.index(s.layout) if s.layout in names else -1
+            s.use_layout(names[(index + change) % len(names)])
             self.save_settings()
 
     def back(self) -> None:
@@ -256,11 +280,11 @@ class App:
                 self.binding = None
             elif self.settings.bind(self.binding, key):
                 self.binding = None
-                self.message = "Saved. A key that was in use swapped places."
+                self.message = say("swapped")
                 self.save_settings()
             else:
                 self.audio.play("error")
-                self.message = "That key is kept for menus and sound. Choose another."
+                self.message = say("reserved")
             return
         if key == pygame.K_m:
             self.settings.muted = not self.settings.muted
@@ -285,7 +309,10 @@ class App:
             and key in (pygame.K_LEFT, pygame.K_RIGHT)
             and self.focus != "adjust:realm"
         ):
-            self.act("adjust:hero", 1 if key == pygame.K_RIGHT else -1)
+            # The heroes are in a row, so Right moves along it: to the next one, or, in a
+            # mirrored row that starts on the right, to the one before
+            forward = (key == pygame.K_RIGHT) != (current() == "he")
+            self.act("adjust:hero", 1 if forward else -1)
             return
         moves = {
             pygame.K_UP: (0, -1),
@@ -422,6 +449,7 @@ class App:
         screen = self.screen
         self.paint.buttons = []
         self.paint.cursor = pygame.mouse.get_pos()
+        self.paint.mirror = False
         reduced = self.settings.reduced_motion
         if self.state in LIVE:
             run = self.run
@@ -448,6 +476,7 @@ class App:
                     self.arena.hud(screen, arena, self.settings.keys, reduced)
                 else:
                     self.climb.hud(screen, run, self.records.best_score)
+            self.paint.mirror = current() == "he"
             {
                 "pause": self.screens.pause,
                 "reward": self.screens.reward,
@@ -455,7 +484,9 @@ class App:
                 "loading": self.screens.loading,
             }.get(self.state, lambda s, a: None)(screen, self)
         else:
+            self.paint.mirror = current() == "he"
             getattr(self.screens, self.state)(screen, self)
+        self.paint.mirror = False
         if self.state not in ("play", "loading"):
             actions = [b.action for b in self.paint.buttons]
             if actions and self.focus not in actions:

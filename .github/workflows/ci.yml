@@ -102,10 +102,10 @@ jobs:
       # purely stylistic rules (doctype casing, self-closing tags) are turned off in
       # .github/htmlvalidate.json to match the Prettier formatting used here.
       - name: Validate HTML
-        run: npx --yes html-validate@11.21.1 --config .github/htmlvalidate.json dist/index.html dist/play/index.html
+        run: npx --yes html-validate@11.21.1 --config .github/htmlvalidate.json dist/index.html dist/he/index.html dist/play/index.html
 
-      # Serves dist/ with "vite preview" under /wardspire/ and runs Lighthouse 3 times on both
-      # pages (Chrome is preinstalled on GitHub's Ubuntu runners). The build fails if
+      # Serves dist/ with "vite preview" under /wardspire/ and runs Lighthouse 3 times on each
+      # page (Chrome is preinstalled on GitHub's Ubuntu runners). The build fails if
       # Accessibility, Best Practices or SEO drop below 95. Performance is a warning only.
       - name: Run Lighthouse CI
         run: npx --yes @lhci/cli@0.16.1 autorun --config=.github/lighthouserc.json

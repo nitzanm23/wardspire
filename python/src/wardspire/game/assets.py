@@ -28,6 +28,13 @@ FONT_FILES = {
     "body": "BarlowSemiCondensed-Medium.ttf",
     "strong": "BarlowSemiCondensed-SemiBold.ttf",
     "heavy": "BarlowSemiCondensed-Bold.ttf",
+    # Hebrew, for any text with Hebrew in it: Frank Ruhl Libre for Grenze, Heebo for Barlow.
+    # Both are cut down to Latin and Hebrew, at the weights the game uses
+    "he-display": "FrankRuhlLibre-Black.ttf",
+    "he-title": "FrankRuhlLibre-Bold.ttf",
+    "he-body": "Heebo-Medium.ttf",
+    "he-strong": "Heebo-SemiBold.ttf",
+    "he-heavy": "Heebo-Bold.ttf",
 }
 # Every sound in assets/sounds, by its file name. scripts/build_sounds.py composes them
 SOUNDS = sorted(path.stem for path in (ASSETS / "sounds").glob("*.ogg"))

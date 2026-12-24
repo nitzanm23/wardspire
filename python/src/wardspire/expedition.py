@@ -21,7 +21,8 @@ from .climb import Climb
 from .config import FLOORS_PER_WARDEN, HEIGHT, PLAYER_HEIGHT, PLAYER_WIDTH, WARDENS, WIDTH
 from .generation import Platform
 from .hero import HeroState
-from .items import ITEMS, cache_relic, changes, snapshot
+from .items import ITEMS, cache_relic, changes, notice, snapshot
+from .words import say, tr
 
 Phase = Literal["climb", "arena", "reward", "victory"]
 
@@ -129,7 +130,7 @@ class Expedition(Climb):
 
     def notice(self, title: str, details: list[str]) -> None:
         """Show what a pickup or relic changed, and keep it in the run's journal."""
-        self.notice_text = title + ": " + ", ".join(details)
+        self.notice_text = notice(title, details)
         self.notice_time = 3.0
         self.journal = [*self.journal, self.notice_text][-8:]
 
@@ -208,19 +209,19 @@ class Expedition(Climb):
             old_energy = self.hero.energy
             count = self.shards - before
             self.hero.charge(count * 8)
-            gained = [f"+{count * 40} points"]
+            gained = [say("points", count=count * 40)]
             if self.hero.energy > old_energy:
-                gained.insert(0, f"+{self.hero.energy - old_energy:.0f} energy")
+                gained.insert(0, say("energy_gain", count=f"{self.hero.energy - old_energy:.0f}"))
             self.notice(ITEMS["shard"].title, gained)
         if "combo" in events:
             self.hero.charge(5)
-            self.hint = f"{self.combo.floors}-floor combo, +5 energy"
+            self.hint = say("combo_hint", count=self.combo.floors)
             self.hint_time = 1.8
         elif "land" in events and self.combo.best == 0:
-            self.hint = "For a combo, run first, then jump two floors or more"
+            self.hint = say("combo_tip")
             self.hint_time = 2.0
         if "goal" in events:
-            self.journal = [*self.journal, "Run goal: " + self.message][-8:]
+            self.journal = [*self.journal, say("run_goal", goal=self.message)][-8:]
         events += self._caches()
         if not self.dead and self.player.grounded and self.highest_floor >= self.boundary:
             gate = next(p for p in self.platforms if p.number == self.boundary)
@@ -242,12 +243,12 @@ class Expedition(Climb):
                 before = snapshot(self.hero)
                 self.hero.upgrade(key)
                 self.notice(ITEMS[key].title, changes(before, snapshot(self.hero)))
-                self.message = f"Relic found: {relic(key).name}"
+                self.message = say("relic_found", name=tr(relic(key).name))
                 self.message_time = 2.8
                 return ["relic"]
         return []
 
     @property
     def realm_name(self) -> str:
-        """The name of the realm being climbed."""
-        return REALMS[self.realm_index].name
+        """The name of the realm being climbed, in the language in use."""
+        return tr(REALMS[self.realm_index].name)

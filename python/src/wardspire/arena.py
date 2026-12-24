@@ -30,7 +30,8 @@ from .animation import ActionClock, Direction, facing
 from .catalog import CHARGERS, HELPERS, HEROES, REALMS, SIGNATURES, SUMMONS
 from .climb import Player
 from .hero import HeroState
-from .items import ITEMS, changes, snapshot
+from .items import ITEMS, changes, notice, snapshot
+from .words import say, tr
 
 Point = tuple[float, float, float]
 
@@ -595,7 +596,7 @@ class Arena:
     def _pattern(self) -> None:
         delay = self.warning_delay
         self.boss_action.start("special", delay + 0.32, delay)
-        self.tell, self.tell_time = self.spec.tell, 1.2
+        self.tell, self.tell_time = tr(self.spec.tell), 1.2
         self.events.append("warning")
         p, b = self.fighter, self.boss
         pattern = self.spec.pattern
@@ -644,7 +645,7 @@ class Arena:
         delay = self.warning_delay + 0.15
         sign = self.signature
         self.boss_action.start("special", delay + 0.32, delay)
-        self.tell, self.tell_time = sign.tell, 1.5
+        self.tell, self.tell_time = tr(sign.tell), 1.5
         self.events.append("warning")
         p, b = self.fighter, self.boss
         damage = (13 + self.stage * 0.7) * 1.25
@@ -689,7 +690,7 @@ class Arena:
                 self.hazards.append(Hazard(x, z, 105, style, delay + i * 0.06, damage=damage))
         else:
             self._pattern()
-            self.tell, self.tell_time = sign.tell, 1.5
+            self.tell, self.tell_time = tr(sign.tell), 1.5
             self.echo_timer = 1.0
         self.hazards = self.hazards[-24:]
 
@@ -917,8 +918,8 @@ class Arena:
                 self.hero.heal(18)
             else:
                 self.hero.charge(18)
-            self.pickup_notice = (
-                ITEMS[item.kind].title + ": " + ", ".join(changes(before, snapshot(self.hero)))
+            self.pickup_notice = notice(
+                ITEMS[item.kind].title, changes(before, snapshot(self.hero))
             )
             item.life = 0
             self.events.append("supply")
@@ -1027,7 +1028,7 @@ class Arena:
             self.phase = phase
             self._call_helpers(phase)
             self.events.append("enrage")
-            self.tell = f"Phase {phase}: the warden grows stronger"
+            self.tell = say("phase", phase=phase)
             self.tell_time = 1.8
             self.hitstop = max(self.hitstop, 0.12)
             self.shake = max(self.shake, 12)

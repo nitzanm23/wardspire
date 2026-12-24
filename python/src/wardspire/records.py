@@ -17,19 +17,12 @@ from typing import Any, Protocol
 
 from .catalog import HEROES
 from .config import WARDENS
+from .words import say
 
-# Actions the player can bind to a key
+# Actions the player can bind to a key. Their names on screen are words.py's action_ keys
 ACTIONS = ("left", "right", "up", "down", "jump", "attack", "special", "dash")
-ACTION_LABELS = {
-    "left": "Move left",
-    "right": "Move right",
-    "up": "Move away (arena)",
-    "down": "Move closer (arena)",
-    "jump": "Jump",
-    "attack": "Attack",
-    "special": "Special",
-    "dash": "Dash",
-}
+# The language setting: "auto" follows the system or the browser until the player picks one
+LANGUAGE_CHOICES = ("auto", "en", "he")
 # pygame key codes, written out so this module does not import pygame
 KEY_CODES = {
     "a": 97,
@@ -141,7 +134,7 @@ def data_folder() -> Path:
 
 @dataclass
 class Settings:
-    """The player's choices: sound, motion and keys."""
+    """The player's choices: sound, motion, keys and language."""
 
     volume: float = 0.8
     music: float = 0.6
@@ -149,6 +142,7 @@ class Settings:
     reduced_motion: bool = False
     layout: str = "keyboard"
     keys: dict[str, int] = field(default_factory=lambda: dict(LAYOUTS["keyboard"]))
+    language: str = "auto"
 
     def use_layout(self, name: str) -> None:
         """Replace every binding with one of the ready layouts."""
@@ -192,14 +186,14 @@ class Records:
         self.runs += 1
         if score > self.best_score:
             self.best_score = score
-            news.append("New best score")
+            news.append(say("new_best"))
         if floor > self.best_floor:
             self.best_floor = floor
-            news.append("New highest floor")
+            news.append(say("new_floor"))
         for realm in realms:
             if not self.defeated[realm]:
                 self.defeated[realm] = True
-                news.append(f"Warden {realm + 1} recorded")
+                news.append(say("new_warden", number=realm + 1))
         self.reached[hero] = max(self.reached[hero], len(realms))
         if summit:
             self.summits += 1
@@ -262,6 +256,8 @@ def load_settings(store: Store) -> Settings:
     settings.music = min(1.0, settings.music)
     if len(set(settings.keys.values())) != len(ACTIONS):
         settings.use_layout("keyboard")
+    if settings.language not in LANGUAGE_CHOICES:
+        settings.language = "auto"
     return settings
 
 

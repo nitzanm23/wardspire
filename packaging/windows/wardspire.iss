@@ -3,7 +3,8 @@
 ; The release workflow runs it as: iscc /DAppVersion=1.0.0 packaging\windows\wardspire.iss
 ; It installs into Program Files (or the user's own folder, if they choose), adds WardSpire to
 ; the Start menu, and has an uninstaller. Saves live in the user's app data folder, so they
-; stay when the app is updated or removed.
+; stay when the app is updated or removed. Setup speaks English or Hebrew, chosen by the Windows
+; display language (Hebrew.isl comes with Inno Setup 6).
 
 #ifndef AppVersion
   #define AppVersion "1.0.0"
@@ -32,6 +33,10 @@ LicenseFile=..\..\LICENSE
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
+
+[Languages]
+Name: "english"; MessagesFile: "compiler:Default.isl"
+Name: "hebrew"; MessagesFile: "compiler:Languages\Hebrew.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked

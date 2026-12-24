@@ -31,6 +31,7 @@ from .config import (
     WIDTH,
 )
 from .generation import Platform, TowerGenerator
+from .words import say, tr
 
 
 @dataclass
@@ -148,7 +149,7 @@ class Climb:
             if reached and goal.name not in self.goals_reached:
                 self.goals_reached.add(goal.name)
                 self.style_score += goal.reward
-                self.message = f"{goal.name}  +{goal.reward}"
+                self.message = say("goal_reward", goal=tr(goal.name), reward=goal.reward)
                 self.message_time = 2.8
                 self.events.append("goal")
 

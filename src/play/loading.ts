@@ -2,8 +2,12 @@
  * WardSpire: what the start-up screen says at each stage, and how far along the bar is.
  *
  * Within the starting bar, each stage owns a share sized by how long it usually takes, so the
- * bar moves at a steady pace instead of jumping at the end.
+ * bar moves at a steady pace instead of jumping at the end. The words for each stage are in
+ * src/i18n/play.ts, in English and Hebrew.
  */
+
+import type { Lang } from "../i18n/lang";
+import { PLAY } from "../i18n/play";
 
 export type Stage =
   "download" | "downloaded" | "python" | "pygame" | "game" | "ready";
@@ -13,23 +17,24 @@ export type Stage =
  * until the player presses Enter the spire. The second fills as Python, pygame and the game
  * start, and the game appears once it is full.
  */
-const STAGES: Record<Stage, { label: string; from: number; to: number }> = {
-  download: { label: "Downloading the game", from: 0, to: 1 },
-  downloaded: { label: "Downloaded. Enter when you're ready", from: 1, to: 1 },
-  python: { label: "Starting Python", from: 0, to: 0.6 },
-  pygame: { label: "Starting pygame", from: 0.6, to: 0.85 },
-  game: { label: "Opening the spire", from: 0.85, to: 1 },
-  ready: { label: "Ready", from: 1, to: 1 },
+const STAGES: Record<Stage, { from: number; to: number }> = {
+  download: { from: 0, to: 1 },
+  downloaded: { from: 1, to: 1 },
+  python: { from: 0, to: 0.6 },
+  pygame: { from: 0.6, to: 0.85 },
+  game: { from: 0.85, to: 1 },
+  ready: { from: 1, to: 1 },
 };
 
 /** The label and the bar's value, from 0 to 1, for a stage that is a share done */
 export function readProgress(
   stage: Stage,
   done = 0,
+  lang: Lang = "en",
 ): { label: string; value: number } {
-  const { label, from, to } = STAGES[stage];
+  const { from, to } = STAGES[stage];
   const share = Math.min(1, Math.max(0, done));
-  return { label, value: from + (to - from) * share };
+  return { label: PLAY[lang].stages[stage], value: from + (to - from) * share };
 }
 
 /** A size in bytes as whole megabytes, such as "12 MB" */

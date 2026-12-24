@@ -5,7 +5,7 @@ pictures always match the current game. Run it from the python folder:
     python scripts/capture.py
 
 Writes docs/screenshots/*.png, docs/demo.gif and public/screens/**/*.webp at the repository's
-root. The GIF needs ffmpeg.
+root, and the Hebrew page's pictures to public/screens/he/, played in Hebrew. The GIF needs ffmpeg.
 """
 
 from __future__ import annotations
@@ -32,6 +32,7 @@ from wardspire.game.app import App
 from wardspire.game.assets import ASSETS
 from wardspire.game.host import memory_host
 from wardspire.records import Records
+from wardspire.words import Language
 
 ROOT = Path(__file__).resolve().parents[2]
 DOCS = ROOT / "docs" / "screenshots"
@@ -51,8 +52,9 @@ class Patient(Pilot):
 class Camera:
     """Plays the game off screen and takes pictures of it."""
 
-    def __init__(self) -> None:
-        self.app = App(memory_host(), pilot=True)
+    def __init__(self, lang: Language = "en") -> None:
+        self.lang = lang
+        self.app = App(memory_host(lang), pilot=True)
         # Records make the menus look lived in, as they do for a returning player
         self.app.records = Records(best_score=48210, best_floor=131, runs=14, summits=1)
         self.app.records.defeated = [i < 7 for i in range(WARDENS)]
@@ -81,19 +83,23 @@ class Camera:
 
     def tall(self, name: str, center: float) -> None:
         """Save a 9:16 slice of the screen around a point, for the README's narrow columns."""
+        if self.lang != "en":
+            return
         raw = pygame.image.tobytes(self.app.screen, "RGB")
         image = Image.frombytes("RGB", self.app.screen.get_size(), raw)
         left = round(min(max(center - 202, 0), image.width - 405))
         image.crop((left, 0, left + 405, image.height)).save(DOCS / f"{name}-tall.png")
 
     def shot(self, name: str, site: bool = False, docs: bool = True) -> Image.Image:
-        """Save what is on the screen now."""
+        """Save what is on the screen now. The README shows the English game only."""
         raw = pygame.image.tobytes(self.app.screen, "RGB")
         image = Image.frombytes("RGB", self.app.screen.get_size(), raw)
-        if docs:
+        if docs and self.lang == "en":
             image.save(DOCS / f"{name}.png", optimize=True)
         if site:
-            image.save(SITE / f"{name}.webp", quality=82, method=6)
+            folder = SITE if self.lang == "en" else SITE / self.lang
+            folder.mkdir(parents=True, exist_ok=True)
+            image.save(folder / f"{name}.webp", quality=82, method=6)
         return image
 
 
@@ -139,11 +145,9 @@ def gif(camera: Camera) -> None:
     shutil.rmtree(folder)
 
 
-def main() -> None:
-    """Take every picture."""
-    DOCS.mkdir(parents=True, exist_ok=True)
-    SITE.mkdir(parents=True, exist_ok=True)
-    camera = Camera()
+def scenes(lang: Language) -> None:
+    """Play the fixed runs in a language and picture them."""
+    camera = Camera(lang)
     app = camera.app
 
     camera.frames(20)
@@ -182,6 +186,13 @@ def main() -> None:
     camera.shot("relic", site=True)
     camera.tall("relic", 480)
 
+
+def main() -> None:
+    """Take every picture."""
+    DOCS.mkdir(parents=True, exist_ok=True)
+    SITE.mkdir(parents=True, exist_ok=True)
+    scenes("en")
+    scenes("he")
     portraits()
     gif(Camera())
     print("Pictures written to docs/ and public/screens/")

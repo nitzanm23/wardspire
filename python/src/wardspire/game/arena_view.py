@@ -22,6 +22,7 @@ from ..arena import BOUNDS, DEATH_TIME, INVULNERABLE, PILLARS, Arena
 from ..catalog import HEROES, REALMS
 from ..config import HEIGHT, WIDTH
 from ..items import ITEMS
+from ..words import say, tr
 from .assets import Assets
 from .effects import STYLE_COLORS, Particles
 from .ui import DANGER, ENERGY, GOLD, HEALTH, INK, MUTED, NIGHT, TEAL, Color, Painter, mix
@@ -649,7 +650,7 @@ class ArenaView:
                     alpha=round(255 * (1 - t)),
                 )
             elif e.kind in ("slip", "counter"):
-                label = "Perfect slip" if e.kind == "slip" else "Counter"
+                label = say("slip") if e.kind == "slip" else say("counter")
                 self.paint.text(
                     scene,
                     label,
@@ -722,10 +723,10 @@ class ArenaView:
             return
         box = pygame.Rect(WIDTH // 2 - 290, 14, 580, 74)
         paint.panel(screen, box, (10, 14, 36, 226), mix(accent, NIGHT, 0.3))
-        paint.text(screen, spec.name, (box.x + 18, box.y + 8), 26, INK, "title", shadow=False)
+        paint.text(screen, tr(spec.name), (box.x + 18, box.y + 8), 26, INK, "title", shadow=False)
         paint.text(
             screen,
-            spec.epithet,
+            tr(spec.epithet),
             (box.right - 18, box.y + 14),
             16,
             MUTED,
@@ -758,7 +759,7 @@ class ArenaView:
         if arena.counter_time and not arena.won:
             paint.text(
                 screen,
-                f"Counter ready  {arena.counter_time:.1f}s",
+                say("counter_ready", time=f"{arena.counter_time:.1f}"),
                 (WIDTH / 2, 138),
                 20,
                 GOLD,
@@ -772,7 +773,7 @@ class ArenaView:
                 screen.blit(self._band(alpha), (0, round(HEIGHT * 0.3) - 62))
                 paint.text(
                     screen,
-                    "Ward broken",
+                    say("ward_broken"),
                     (WIDTH / 2, HEIGHT * 0.3),
                     72,
                     INK,
@@ -782,7 +783,7 @@ class ArenaView:
                 )
                 paint.text(
                     screen,
-                    f"{spec.name} falls",
+                    say("falls", name=tr(spec.name)),
                     (WIDTH / 2, HEIGHT * 0.3 + 54),
                     22,
                     accent,
@@ -806,7 +807,7 @@ class ArenaView:
         slide = round((1 - min(1.0, t * 3)) * 40)
         paint.text(
             screen,
-            f"Realm {arena.warden + 1}  ·  {realm.name}",
+            say("realm_line", number=arena.warden + 1, name=tr(realm.name)),
             (WIDTH / 2, 150),
             20,
             realm.color,
@@ -816,7 +817,7 @@ class ArenaView:
         )
         paint.text(
             screen,
-            realm.warden.name,
+            tr(realm.warden.name),
             (WIDTH / 2 - slide, 212),
             76,
             INK,
@@ -826,7 +827,7 @@ class ArenaView:
         )
         paint.text(
             screen,
-            realm.warden.epithet,
+            tr(realm.warden.epithet),
             (WIDTH / 2 + slide, 268),
             24,
             MUTED,
@@ -835,7 +836,7 @@ class ArenaView:
         )
         paint.text(
             screen,
-            realm.warden.tell,
+            tr(realm.warden.tell),
             (WIDTH / 2, HEIGHT - 132),
             22,
             GOLD,
@@ -851,7 +852,7 @@ class ArenaView:
         paint.panel(screen, (18, HEIGHT - 86, 300, 68), (10, 14, 36, 226))
         portrait = self.assets.portrait("hero", arena.hero_index, 52)
         screen.blit(portrait, portrait.get_rect(midbottom=(52, HEIGHT - 26)))
-        paint.text(screen, kit.name, (86, HEIGHT - 80), 18, kit.color, "strong", shadow=False)
+        paint.text(screen, tr(kit.name), (86, HEIGHT - 80), 18, kit.color, "strong", shadow=False)
         paint.text(
             screen,
             f"{math.ceil(max(0.0, hero.health))}",
@@ -869,7 +870,7 @@ class ArenaView:
         if hero.shield > 0:
             paint.text(
                 screen,
-                f"Shield {hero.shield:.0f}",
+                say("shield", value=f"{hero.shield:.0f}"),
                 (210, HEIGHT - 80),
                 15,
                 TEAL,
@@ -884,30 +885,34 @@ class ArenaView:
         paint.panel(screen, box, (10, 14, 36, 226))
         ready = arena.hero.energy >= kit.cost and arena.special_cooldown <= 0
         slots = [
-            ("attack", kit.weapon, True, 1.0, kit.color),
+            ("attack", tr(kit.weapon), True, 1.0, kit.color),
             (
                 "special",
-                f"{kit.special}  {kit.cost:.0f}",
+                f"{tr(kit.special)}  {kit.cost:.0f}",
                 ready,
                 1 - arena.special_cooldown / 4,
                 GOLD,
             ),
-            ("dash", "Dash", arena.dash_cooldown <= 0, 1 - arena.dash_cooldown / 1.05, TEAL),
+            ("dash", say("dash"), arena.dash_cooldown <= 0, 1 - arena.dash_cooldown / 1.05, TEAL),
         ]
         x = box.x + 14
         for action, label, available, charge, color in slots:
             cap = paint.keycap(screen, paint.key_label(keys[action]), (x, box.y + 22))
+            width = 130 if action != "special" else 150
+            # A long name, as some are in Hebrew, gets smaller type rather than run into the next
+            room, size = x + width - 6 - (cap.right + 8), 17
+            while size > 12 and paint.render(label, size, INK, "strong").get_width() > room:
+                size -= 1
             paint.text(
                 screen,
                 label,
                 (cap.right + 8, box.y + 22),
-                17,
+                size,
                 INK if available else MUTED,
                 "strong",
                 "midleft",
                 shadow=False,
             )
-            width = 130 if action != "special" else 150
             paint.bar(
                 screen,
                 (x, box.y + 44, width - 14, 5),
@@ -924,7 +929,7 @@ class ArenaView:
             )
         paint.text(
             screen,
-            "Slips",
+            say("slips"),
             (box.right - 14, box.y + 12),
             14,
             MUTED,

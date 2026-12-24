@@ -7,25 +7,17 @@
  * Macs can't be told apart reliably from a browser, so the download section lists both.
  */
 
+import type { Lang } from "../i18n/lang";
+import { SITE } from "../i18n/site";
+
 export type Platform = "mac" | "windows" | "other";
 
 export const RELEASES =
   "https://github.com/nitzanm23/wardspire/releases/latest/download/";
 
-const DOWNLOADS: Record<
-  Exclude<Platform, "other">,
-  { file: string; label: string; note: string }
-> = {
-  mac: {
-    file: "WardSpire-macOS-AppleSilicon.dmg",
-    label: "Download for Mac",
-    note: "For Apple silicon. The Intel and Windows versions are in the download section.",
-  },
-  windows: {
-    file: "WardSpire-Windows-Setup.exe",
-    label: "Download for Windows",
-    note: "Windows 10 or 11, 64-bit. The Mac versions are in the download section.",
-  },
+const FILES: Record<Exclude<Platform, "other">, string> = {
+  mac: "WardSpire-macOS-AppleSilicon.dmg",
+  windows: "WardSpire-Windows-Setup.exe",
 };
 
 /** The platform for a user agent and the number of touch points the screen reports */
@@ -37,11 +29,14 @@ export function platformOf(userAgent: string, touchPoints = 0): Platform {
   return "other";
 }
 
-/** The installer, button label and note for a platform, or null when there is none */
+/**
+ * The installer, button label and note for a platform, in the page's language, or null when
+ * there is none
+ */
 export function downloadFor(
   platform: Platform,
+  lang: Lang = "en",
 ): { url: string; label: string; note: string } | null {
   if (platform === "other") return null;
-  const { file, label, note } = DOWNLOADS[platform];
-  return { url: RELEASES + file, label, note };
+  return { url: RELEASES + FILES[platform], ...SITE[lang][platform] };
 }

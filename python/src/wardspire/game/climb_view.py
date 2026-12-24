@@ -15,6 +15,7 @@ from ..catalog import HEROES, REALMS
 from ..config import COMBO_WINDOW, FLOORS_PER_WARDEN, HEIGHT, PLAYER_HEIGHT, PLAYER_WIDTH, WIDTH
 from ..expedition import Expedition
 from ..items import ITEMS, cache_relic
+from ..words import say, tr
 from .assets import Assets
 from .effects import Particles
 from .ui import ENERGY, GOLD, HEALTH, INK, MUTED, Painter, mix
@@ -74,9 +75,10 @@ class ClimbView:
             if abs(p.vx) > 420 or p.spin > 0:
                 self.trail.append((p.x, p.y, p.facing, 0.2))
         if "combo" in events and run.combo.floors >= 2:
-            self.particles.label(foot[0], foot[1] - 70, f"{run.combo.floors} floors", GOLD)
+            label = say("floors", count=run.combo.floors)
+            self.particles.label(foot[0], foot[1] - 70, label, GOLD)
         if "perfect" in events:
-            self.particles.label(foot[0], foot[1] - 70, "Clean landing", accent)
+            self.particles.label(foot[0], foot[1] - 70, say("clean_landing"), accent)
         self.trail = [(x, y, f, life - dt) for x, y, f, life in self.trail if life > dt][-8:]
         self.particles.update(dt)
 
@@ -164,11 +166,12 @@ class ClimbView:
             pygame.draw.line(scene, accent, (side, y), (side, y - 110), 4)
             self._light(scene, (side, y - 118), 46, accent)
             self.paint.gem(scene, (side, y - 118), 12, mix(accent, INK, glow * 0.5))
-        self.paint.text(scene, f"Gate {number}", (WIDTH / 2, y + 20), 20, INK, "strong", "center")
-        self.paint.text(scene, warden.name, (WIDTH / 2, y - 64), 34, accent, "display", "center")
+        gate = say("gate", number=number)
+        self.paint.text(scene, gate, (WIDTH / 2, y + 20), 20, INK, "strong", "center")
         self.paint.text(
-            scene, "Land here to face the warden", (WIDTH / 2, y - 30), 18, MUTED, anchor="center"
+            scene, tr(warden.name), (WIDTH / 2, y - 64), 34, accent, "display", "center"
         )
+        self.paint.text(scene, say("land_here"), (WIDTH / 2, y - 30), 18, MUTED, anchor="center")
 
     def _light(
         self,
@@ -265,9 +268,10 @@ class ClimbView:
         realm = REALMS[run.realm_index]
         accent = realm.color
         paint.panel(screen, (18, 16, 214, 70), (10, 14, 36, 214))
-        paint.text(screen, "Score", (34, 26), 16, MUTED, "strong", shadow=False)
+        paint.text(screen, say("score"), (34, 26), 16, MUTED, "strong", shadow=False)
         paint.text(screen, f"{run.score:,}", (34, 42), 34, INK, "heavy", shadow=False)
-        paint.text(screen, f"Best {best:,}", (214, 30), 15, MUTED, anchor="topright", shadow=False)
+        record = say("best", score=f"{best:,}")
+        paint.text(screen, record, (214, 30), 15, MUTED, anchor="topright", shadow=False)
 
         gate = run.boundary if run.trial is None else FLOORS_PER_WARDEN
         start = gate - FLOORS_PER_WARDEN
@@ -275,7 +279,7 @@ class ClimbView:
         paint.panel(screen, (WIDTH // 2 - 150, 16, 300, 70), (10, 14, 36, 214))
         paint.text(
             screen,
-            f"Floor {run.highest_floor}",
+            say("floor", number=run.highest_floor),
             (WIDTH / 2 - 132, 24),
             28,
             INK,
@@ -284,7 +288,7 @@ class ClimbView:
         )
         paint.text(
             screen,
-            realm.name,
+            tr(realm.name),
             (WIDTH / 2 + 132, 30),
             17,
             accent,
@@ -297,7 +301,7 @@ class ClimbView:
 
         paint.panel(screen, (WIDTH - 232, 16, 214, 70), (10, 14, 36, 214))
         if run.combo.active:
-            label = "Overdrive" if run.combo.overdrive else "Combo"
+            label = say("overdrive") if run.combo.overdrive else say("combo")
             color = GOLD if run.combo.overdrive else HEROES[run.hero_index].color
             paint.text(screen, label, (WIDTH - 216, 24), 18, color, "strong", shadow=False)
             paint.text(
@@ -310,17 +314,17 @@ class ClimbView:
                 "topright",
                 shadow=False,
             )
-            paint.text(
-                screen, f"{run.combo.floors} floors", (WIDTH - 216, 48), 17, MUTED, shadow=False
-            )
+            floors = say("floors", count=run.combo.floors)
+            paint.text(screen, floors, (WIDTH - 216, 48), 17, MUTED, shadow=False)
             paint.bar(screen, (WIDTH - 216, 72, 182, 6), run.combo.timer / COMBO_WINDOW, color)
         else:
-            paint.text(screen, "Skyshards", (WIDTH - 216, 26), 18, MUTED, "strong", shadow=False)
+            shards = say("skyshards")
+            paint.text(screen, shards, (WIDTH - 216, 26), 18, MUTED, "strong", shadow=False)
             paint.gem(screen, (WIDTH - 206, 62), 9, GOLD)
             paint.text(screen, str(run.shards), (WIDTH - 188, 46), 30, INK, "heavy", shadow=False)
             paint.text(
                 screen,
-                f"Best combo {run.combo.best}",
+                say("best_combo_count", count=run.combo.best),
                 (WIDTH - 34, 56),
                 16,
                 MUTED,
@@ -336,7 +340,7 @@ class ClimbView:
             number = run.realm_index + 1
             paint.text(
                 screen,
-                f"Realm {number}",
+                say("realm", number=number),
                 (WIDTH / 2, 150),
                 22,
                 accent,
@@ -345,15 +349,15 @@ class ClimbView:
                 alpha=alpha,
             )
             paint.text(
-                screen, realm.name, (WIDTH / 2, 196), 62, INK, "display", "center", alpha=alpha
+                screen, tr(realm.name), (WIDTH / 2, 196), 62, INK, "display", "center", alpha=alpha
             )
             paint.text(
-                screen, realm.line, (WIDTH / 2, 244), 22, MUTED, anchor="center", alpha=alpha
+                screen, tr(realm.line), (WIDTH / 2, 244), 22, MUTED, anchor="center", alpha=alpha
             )
         elif run.message_time > 0:
             paint.text(screen, run.message, (WIDTH / 2, 130), 26, GOLD, "heavy", "center")
         elif run.combo.overdrive:
-            paint.text(screen, "Overdrive", (WIDTH / 2, 130), 34, GOLD, "display", "center")
+            paint.text(screen, say("overdrive"), (WIDTH / 2, 130), 34, GOLD, "display", "center")
         if run.notice_time > 0:
             alpha = round(255 * min(1.0, run.notice_time * 2))
             paint.text(
@@ -371,7 +375,7 @@ class ClimbView:
         elif run.highest_floor == 0 and run.wardens_cleared == 0:
             paint.text(
                 screen,
-                "Run to build speed, then jump. A running jump goes higher.",
+                say("climb_tip"),
                 (WIDTH / 2, HEIGHT - 118),
                 20,
                 INK,
@@ -387,7 +391,7 @@ class ClimbView:
         paint.panel(screen, (18, HEIGHT - 86, 300, 68), (10, 14, 36, 222))
         portrait = self.assets.portrait("hero", run.hero_index, 52)
         screen.blit(portrait, portrait.get_rect(midbottom=(52, HEIGHT - 26)))
-        paint.text(screen, kit.name, (86, HEIGHT - 80), 18, kit.color, "strong", shadow=False)
+        paint.text(screen, tr(kit.name), (86, HEIGHT - 80), 18, kit.color, "strong", shadow=False)
         health = max(0.0, hero.health) / hero.max_health
         paint.bar(screen, (86, HEIGHT - 56, 214, 10), health, HEALTH)
         paint.bar(screen, (86, HEIGHT - 38, 214, 8), hero.energy / hero.max_energy, ENERGY)
@@ -404,7 +408,7 @@ class ClimbView:
         if hero.shield > 0:
             paint.text(
                 screen,
-                f"Shield {hero.shield:.0f}",
+                say("shield", value=f"{hero.shield:.0f}"),
                 (196, HEIGHT - 80),
                 15,
                 (107, 228, 237),

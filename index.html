@@ -13,19 +13,55 @@
     <!-- Basic Meta -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script data-en-only>
+      // First visit: a browser set to Hebrew opens the Hebrew page. A language picked in the
+      // header or in the game wins over the browser (src/i18n/lang.ts). Left out of /he/
+      try {
+        var picked = localStorage.getItem("wardspire:lang:v1");
+        var first =
+          (navigator.languages && navigator.languages[0]) || navigator.language;
+        if (picked ? picked === "he" : /^(he|iw)\b/i.test(first || ""))
+          location.replace("he/" + location.search + location.hash);
+      } catch (error) {
+        // Storage can be blocked. The page then stays in English
+      }
+    </script>
     <meta
       name="description"
+      data-i18n-attr="content:meta.description"
       content="WardSpire is a climbing game with boss fights. Climb a tower of twelve realms, face each realm's warden in an arena where every attack warns before it lands, and choose relics on the way up. Free in the browser and on Mac and Windows."
     />
     <meta name="author" content="NM Dev · Nitzan Mizrachi" />
     <meta name="theme-color" content="#0b1026" />
     <meta name="color-scheme" content="dark" />
 
-    <title>WardSpire | Climb the Spire, Break the Twelve Wards</title>
+    <title data-i18n="meta.title">
+      WardSpire | Climb the Spire, Break the Twelve Wards
+    </title>
 
     <link rel="icon" href="./favicon.ico" sizes="32x32" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="canonical" href="https://nitzanm23.github.io/wardspire/" />
+    <link
+      rel="canonical"
+      href="https://nitzanm23.github.io/wardspire/"
+      data-i18n-attr="href:meta.url"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://nitzanm23.github.io/wardspire/"
+    />
+    <link
+      rel="alternate"
+      hreflang="he"
+      href="https://nitzanm23.github.io/wardspire/he/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://nitzanm23.github.io/wardspire/"
+    />
 
     <!-- Home screen install (Android, iOS) -->
     <link rel="manifest" href="./manifest.webmanifest" />
@@ -44,14 +80,30 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="WardSpire" />
     <meta
+      property="og:locale"
+      content="en_US"
+      data-i18n-attr="content:meta.locale"
+    />
+    <meta
+      property="og:locale:alternate"
+      content="he_IL"
+      data-i18n-attr="content:meta.localeAlternate"
+    />
+    <meta
       property="og:title"
+      data-i18n-attr="content:meta.title"
       content="WardSpire | Climb the Spire, Break the Twelve Wards"
     />
     <meta
       property="og:description"
+      data-i18n-attr="content:meta.ogDescription"
       content="A climbing game with warden fights, written in Python with pygame. Play it in the browser, or download it for Mac and Windows."
     />
-    <meta property="og:url" content="https://nitzanm23.github.io/wardspire/" />
+    <meta
+      property="og:url"
+      content="https://nitzanm23.github.io/wardspire/"
+      data-i18n-attr="content:meta.url"
+    />
     <meta
       property="og:image"
       content="https://nitzanm23.github.io/wardspire/og-image.jpg"
@@ -60,18 +112,27 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
+      data-i18n-attr="content:meta.imageAlt"
       content="WardSpire: a storm knight fighting the Volt Hydra in a perspective arena, beside the climb"
     />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to the content</a>
+    <a class="skip-link" href="#main" data-i18n="page.a1"
+      >Skip to the content</a
+    >
 
     <!-- ========== HEADER ========== -->
     <header class="site-header">
-      <a class="brand" href="./" aria-label="WardSpire home">
+      <a
+        class="brand"
+        href="./"
+        aria-label="WardSpire home"
+        data-i18n-attr="aria-label:header.label6"
+      >
         <picture>
-          <source media="(max-width: 450px)" srcset="./brand/mark.svg" />
+          <!-- The mark replaces the logo where the full logo stops fitting, which Hebrew reaches first -->
+          <source media="(max-width: 468px)" srcset="./brand/mark.svg" />
           <img src="./brand/logo.svg" width="214" height="38" alt="" />
         </picture>
       </a>
@@ -85,36 +146,69 @@
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16" />
         </svg>
-        Menu
+        <span data-i18n="menu">Menu</span>
       </button>
-      <nav class="site-nav" id="site-nav" aria-label="Page">
-        <a href="#run">How a run goes</a>
-        <a href="#wardens">Wardens</a>
-        <a href="#heroes">Heroes</a>
+      <nav
+        class="site-nav"
+        id="site-nav"
+        aria-label="Page"
+        data-i18n-attr="aria-label:header.label7"
+      >
+        <a href="#run" data-i18n="header.a1">How a run goes</a>
+        <a href="#wardens" data-i18n="header.a2">Wardens</a>
+        <a href="#heroes" data-i18n="header.a3">Heroes</a>
         <a href="#python">Python</a>
-        <a href="#download">Download</a>
+        <a href="#download" data-i18n="header.a4">Download</a>
+        <a
+          class="lang-switch"
+          href="./he/"
+          hreflang="he"
+          lang="he"
+          data-lang="he"
+          data-i18n-attr="href:switch.href, hreflang:switch.lang, lang:switch.lang, data-lang:switch.lang"
+          data-i18n="switch.text"
+          >עברית</a
+        >
       </nav>
-      <a class="button primary small" href="./play/">Play now</a>
+      <a
+        class="button primary small"
+        href="./play/"
+        data-i18n-attr="href:play.href"
+        data-i18n="header.a5"
+        >Play now</a
+      >
     </header>
 
     <main id="main">
       <!-- ========== HERO ========== -->
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-text">
-          <h1 id="hero-title">Climb the spire. Break the twelve wards.</h1>
-          <p class="lede">
+          <h1 id="hero-title" data-i18n="hero.h11">
+            Climb the spire. Break the twelve wards.
+          </h1>
+          <p class="lede" data-i18n="hero.p2">
             WardSpire is a climbing game with boss fights. Race up a tower that
             rises faster the higher you get, and every 25 floors, face the
             warden who guards the next realm, in an arena where every attack
             shows where it will land before it does.
           </p>
           <div class="hero-actions">
-            <a class="button primary" href="./play/">Play in the browser</a>
-            <a class="button" href="#download" data-download-main
+            <a
+              class="button primary"
+              href="./play/"
+              data-i18n-attr="href:play.href"
+              data-i18n="hero.a3"
+              >Play in the browser</a
+            >
+            <a
+              class="button"
+              href="#download"
+              data-download-main
+              data-i18n="hero.a4"
               >Download for Mac or Windows</a
             >
           </div>
-          <p class="hero-note" data-download-note>
+          <p class="hero-note" data-download-note data-i18n="hero.p5">
             Free, with no account. Your records stay on your device.
           </p>
         </div>
@@ -122,8 +216,8 @@
 
       <!-- ========== HOW A RUN GOES ========== -->
       <section class="section" id="run" aria-labelledby="run-title">
-        <h2 id="run-title">How a run goes</h2>
-        <p class="section-lead">
+        <h2 id="run-title" data-i18n="run.h21">How a run goes</h2>
+        <p class="section-lead" data-i18n="run.p2">
           Every run is the same loop, twelve times over, and each loop is a
           little faster and a little harder than the last.
         </p>
@@ -134,11 +228,12 @@
               width="960"
               height="720"
               alt="The climb: a fennec hero mid-combo between icy ledges, with the score, the floor and a combo meter at the top"
+              data-i18n-attr="alt:run.alt11, src:run.src11"
               loading="lazy"
             />
             <div>
-              <h3>Climb</h3>
-              <p>
+              <h3 data-i18n="run.h33">Climb</h3>
+              <p data-i18n="run.p4">
                 Run to build speed, then jump: a running jump goes higher. Land
                 two or more floors up in a row and the combo grows, and long
                 combos are worth far more than the floors themselves. The view
@@ -152,11 +247,12 @@
               width="960"
               height="720"
               alt="A full-width gate ledge with the next warden's name above it"
+              data-i18n-attr="alt:run.alt12, src:run.src12"
               loading="lazy"
             />
             <div>
-              <h3>Reach the gate</h3>
-              <p>
+              <h3 data-i18n="run.h35">Reach the gate</h3>
+              <p data-i18n="run.p6">
                 At floor 25 the tower ends in a gate, with the name of the
                 warden behind it. Skyshards and relic caches on the way fill
                 your energy and make you stronger before you land on it.
@@ -169,11 +265,12 @@
               width="960"
               height="720"
               alt="A warden fight: the Volt Hydra charging along a lane marked in gold, while a storm knight dodges"
+              data-i18n-attr="alt:run.alt13, src:run.src13"
               loading="lazy"
             />
             <div>
-              <h3>Break the ward</h3>
-              <p>
+              <h3 data-i18n="run.h37">Break the ward</h3>
+              <p data-i18n="run.p8">
                 The gate opens into an arena you can cross in every direction.
                 Each warden has its own patterns and helpers, and from its
                 second phase, a signature move: a leap at your mark, a charge
@@ -187,11 +284,12 @@
               width="960"
               height="720"
               alt="Three relic cards to choose from, each showing exactly what it would change"
+              data-i18n-attr="alt:run.alt14, src:run.src14"
               loading="lazy"
             />
             <div>
-              <h3>Take a relic</h3>
-              <p>
+              <h3 data-i18n="run.h39">Take a relic</h3>
+              <p data-i18n="run.p10">
                 A fallen warden leaves three relics. Each one says exactly what
                 it would change before you take it, and it lasts for the rest of
                 the run. Then the climb goes on, into the next realm.
@@ -204,23 +302,25 @@
       <!-- ========== THE FIGHTS ========== -->
       <section class="section split" id="fights" aria-labelledby="fights-title">
         <div>
-          <h2 id="fights-title">Hard fights that are always fair</h2>
+          <h2 id="fights-title" data-i18n="fights.h21">
+            Hard fights that are always fair
+          </h2>
           <ul class="rules">
-            <li>
+            <li data-i18n="fights.li2">
               <strong>Gold warns, red hurts.</strong> Every attack marks the
               floor first, and the mark never moves, so stepping out of it in
               time always works.
             </li>
-            <li>
+            <li data-i18n="fights.li3">
               <strong>Rings roll along the floor.</strong> Jump them. You can
               jump a second time in the air.
             </li>
-            <li>
+            <li data-i18n="fights.li4">
               <strong>Dash through a hit as it lands</strong> for a Perfect
               slip: no damage, energy back, and a stronger next attack. Three
               slips release a pulse that clears the shots around you.
             </li>
-            <li>
+            <li data-i18n="fights.li5">
               <strong>Wardens change as they weaken.</strong> At 70% and 35% of
               its health a warden calls more helpers, attacks more often, and
               uses its signature move.
@@ -233,9 +333,10 @@
             width="960"
             height="720"
             alt="The Volt Hydra falls, with the words Ward broken across the arena"
+            data-i18n-attr="alt:fights.alt7, src:fights.src7"
             loading="lazy"
           />
-          <figcaption>
+          <figcaption data-i18n="fights.figcaption6">
             The camera is fixed and shows the whole arena, so nothing hits you
             from off screen.
           </figcaption>
@@ -244,8 +345,10 @@
 
       <!-- ========== THE TWELVE WARDENS ========== -->
       <section class="section" id="wardens" aria-labelledby="wardens-title">
-        <h2 id="wardens-title">Twelve wardens, from the top down</h2>
-        <p class="section-lead">
+        <h2 id="wardens-title" data-i18n="wardens.h21">
+          Twelve wardens, from the top down
+        </h2>
+        <p class="section-lead" data-i18n="wardens.p2">
           The first six realms are halls inside the spire. Halfway up, the climb
           breaks out of its walls into the open sky. Each warden guards one
           gate, and each one fights its own way.
@@ -260,9 +363,11 @@
               loading="lazy"
             />
             <div>
-              <p class="warden-gate"><span>Gate 300</span> Aurora Summit</p>
-              <h3>Aurora Leviathan</h3>
-              <p class="warden-move">Polar dive</p>
+              <p class="warden-gate" data-i18n="wardens.p3">
+                <span>Gate 300</span> Aurora Summit
+              </p>
+              <h3 data-i18n="wardens.h34">Aurora Leviathan</h3>
+              <p class="warden-move" data-i18n="wardens.p5">Polar dive</p>
             </div>
           </li>
           <li class="warden realm-10">
@@ -274,11 +379,11 @@
               loading="lazy"
             />
             <div>
-              <p class="warden-gate">
+              <p class="warden-gate" data-i18n="wardens.p6">
                 <span>Gate 275</span> Chrono Observatory
               </p>
-              <h3>Hourglass Keeper</h3>
-              <p class="warden-move">Rewind</p>
+              <h3 data-i18n="wardens.h37">Hourglass Keeper</h3>
+              <p class="warden-move" data-i18n="wardens.p8">Rewind</p>
             </div>
           </li>
           <li class="warden realm-9">
@@ -290,9 +395,11 @@
               loading="lazy"
             />
             <div>
-              <p class="warden-gate"><span>Gate 250</span> Neon Tempest</p>
-              <h3>Volt Hydra</h3>
-              <p class="warden-move">Thunder rush</p>
+              <p class="warden-gate" data-i18n="wardens.p9">
+                <span>Gate 250</span> Neon Tempest
+              </p>
+              <h3 data-i18n="wardens.h310">Volt Hydra</h3>
+              <p class="warden-move" data-i18n="wardens.p11">Thunder rush</p>
             </div>
           </li>
           <li class="warden realm-8">
@@ -304,9 +411,11 @@
               loading="lazy"
             />
             <div>
-              <p class="warden-gate"><span>Gate 225</span> Sunspire Ruins</p>
-              <h3>Sunscar Regent</h3>
-              <p class="warden-move">Solar cross</p>
+              <p class="warden-gate" data-i18n="wardens.p12">
+                <span>Gate 225</span> Sunspire Ruins
+              </p>
+              <h3 data-i18n="wardens.h313">Sunscar Regent</h3>
+              <p class="warden-move" data-i18n="wardens.p14">Solar cross</p>
             </div>
           </li>
           <li class="warden realm-7">
@@ -318,9 +427,11 @@
               loading="lazy"
             />
             <div>
-              <p class="warden-gate"><span>Gate 200</span> Sporelight Grove</p>
-              <h3>Mycelial Oracle</h3>
-              <p class="warden-move">Spore bloom</p>
+              <p class="warden-gate" data-i18n="wardens.p15">
+                <span>Gate 200</span> Sporelight Grove
+              </p>
+              <h3 data-i18n="wardens.h316">Mycelial Oracle</h3>
+              <p class="warden-move" data-i18n="wardens.p17">Spore bloom</p>
             </div>
           </li>
           <li class="warden realm-6">
@@ -332,9 +443,11 @@
               loading="lazy"
             />
             <div>
-              <p class="warden-gate"><span>Gate 175</span> Abyssal Archive</p>
-              <h3>Abyssal Archivist</h3>
-              <p class="warden-move">Twin tide</p>
+              <p class="warden-gate" data-i18n="wardens.p18">
+                <span>Gate 175</span> Abyssal Archive
+              </p>
+              <h3 data-i18n="wardens.h319">Abyssal Archivist</h3>
+              <p class="warden-move" data-i18n="wardens.p20">Twin tide</p>
             </div>
           </li>
           <li class="warden realm-5">
@@ -346,9 +459,11 @@
               loading="lazy"
             />
             <div>
-              <p class="warden-gate"><span>Gate 150</span> Astral Crown</p>
-              <h3>Astral Seraph</h3>
-              <p class="warden-move">Falling star</p>
+              <p class="warden-gate" data-i18n="wardens.p21">
+                <span>Gate 150</span> Astral Crown
+              </p>
+              <h3 data-i18n="wardens.h322">Astral Seraph</h3>
+              <p class="warden-move" data-i18n="wardens.p23">Falling star</p>
             </div>
           </li>
           <li class="warden realm-4">
@@ -360,9 +475,11 @@
               loading="lazy"
             />
             <div>
-              <p class="warden-gate"><span>Gate 125</span> Jade Sanctuary</p>
-              <h3>Rootbound Sovereign</h3>
-              <p class="warden-move">Root field</p>
+              <p class="warden-gate" data-i18n="wardens.p24">
+                <span>Gate 125</span> Jade Sanctuary
+              </p>
+              <h3 data-i18n="wardens.h325">Rootbound Sovereign</h3>
+              <p class="warden-move" data-i18n="wardens.p26">Root field</p>
             </div>
           </li>
           <li class="warden realm-3">
@@ -374,9 +491,11 @@
               loading="lazy"
             />
             <div>
-              <p class="warden-gate"><span>Gate 100</span> Ember Foundry</p>
-              <h3>Cindermaw</h3>
-              <p class="warden-move">Magma charge</p>
+              <p class="warden-gate" data-i18n="wardens.p27">
+                <span>Gate 100</span> Ember Foundry
+              </p>
+              <h3 data-i18n="wardens.h328">Cindermaw</h3>
+              <p class="warden-move" data-i18n="wardens.p29">Magma charge</p>
             </div>
           </li>
           <li class="warden realm-2">
@@ -388,9 +507,11 @@
               loading="lazy"
             />
             <div>
-              <p class="warden-gate"><span>Gate 75</span> Amethyst Vault</p>
-              <h3>Prism Warden</h3>
-              <p class="warden-move">Prism cross</p>
+              <p class="warden-gate" data-i18n="wardens.p30">
+                <span>Gate 75</span> Amethyst Vault
+              </p>
+              <h3 data-i18n="wardens.h331">Prism Warden</h3>
+              <p class="warden-move" data-i18n="wardens.p32">Prism cross</p>
             </div>
           </li>
           <li class="warden realm-1">
@@ -402,9 +523,11 @@
               loading="lazy"
             />
             <div>
-              <p class="warden-gate"><span>Gate 50</span> Brass Engine</p>
-              <h3>Brassjaw Colossus</h3>
-              <p class="warden-move">Engine rush</p>
+              <p class="warden-gate" data-i18n="wardens.p33">
+                <span>Gate 50</span> Brass Engine
+              </p>
+              <h3 data-i18n="wardens.h334">Brassjaw Colossus</h3>
+              <p class="warden-move" data-i18n="wardens.p35">Engine rush</p>
             </div>
           </li>
           <li class="warden realm-0">
@@ -416,9 +539,11 @@
               loading="lazy"
             />
             <div>
-              <p class="warden-gate"><span>Gate 25</span> Frostworks</p>
-              <h3>Rimeforge Titan</h3>
-              <p class="warden-move">Glacier drop</p>
+              <p class="warden-gate" data-i18n="wardens.p36">
+                <span>Gate 25</span> Frostworks
+              </p>
+              <h3 data-i18n="wardens.h337">Rimeforge Titan</h3>
+              <p class="warden-move" data-i18n="wardens.p38">Glacier drop</p>
             </div>
           </li>
         </ol>
@@ -426,8 +551,10 @@
 
       <!-- ========== SIX HEROES ========== -->
       <section class="section" id="heroes" aria-labelledby="heroes-title">
-        <h2 id="heroes-title">Six heroes, six ways to fight</h2>
-        <p class="section-lead">
+        <h2 id="heroes-title" data-i18n="heroes.h21">
+          Six heroes, six ways to fight
+        </h2>
+        <p class="section-lead" data-i18n="heroes.p2">
           They climb the same way. In the arena each has a weapon and a special
           of their own, paid for with the energy you gather on the climb.
         </p>
@@ -440,16 +567,16 @@
               alt=""
               loading="lazy"
             />
-            <h3>Pip</h3>
-            <p class="hero-title">Axolotl engineer</p>
-            <p>
+            <h3 data-i18n="heroes.h33">Pip</h3>
+            <p class="hero-title" data-i18n="heroes.p4">Axolotl engineer</p>
+            <p data-i18n="heroes.p5">
               Rapid pulses. Overclock doubles the fire rate for four seconds.
             </p>
             <dl class="hero-kit">
-              <dt>Weapon</dt>
-              <dd>Pulse gauntlet</dd>
-              <dt>Special</dt>
-              <dd>Overclock</dd>
+              <dt data-i18n="heroes.dt6">Weapon</dt>
+              <dd data-i18n="heroes.dd7">Pulse gauntlet</dd>
+              <dt data-i18n="heroes.dt8">Special</dt>
+              <dd data-i18n="heroes.dd9">Overclock</dd>
             </dl>
           </li>
           <li class="hero-card hero-1">
@@ -460,17 +587,17 @@
               alt=""
               loading="lazy"
             />
-            <h3>Cinder</h3>
-            <p class="hero-title">Ember dragon</p>
-            <p>
+            <h3 data-i18n="heroes.h310">Cinder</h3>
+            <p class="hero-title" data-i18n="heroes.p11">Ember dragon</p>
+            <p data-i18n="heroes.p12">
               Three fire sparks a breath. Phoenix burst fans nine flames that
               burn.
             </p>
             <dl class="hero-kit">
-              <dt>Weapon</dt>
-              <dd>Ember breath</dd>
-              <dt>Special</dt>
-              <dd>Phoenix burst</dd>
+              <dt data-i18n="heroes.dt13">Weapon</dt>
+              <dd data-i18n="heroes.dd14">Ember breath</dd>
+              <dt data-i18n="heroes.dt15">Special</dt>
+              <dd data-i18n="heroes.dd16">Phoenix burst</dd>
             </dl>
           </li>
           <li class="hero-card hero-2">
@@ -481,16 +608,16 @@
               alt=""
               loading="lazy"
             />
-            <h3>Rook</h3>
-            <p class="hero-title">Fennec sky pirate</p>
-            <p>
+            <h3 data-i18n="heroes.h317">Rook</h3>
+            <p class="hero-title" data-i18n="heroes.p18">Fennec sky pirate</p>
+            <p data-i18n="heroes.p19">
               Fast blades that pierce. Razor recall throws three that come back.
             </p>
             <dl class="hero-kit">
-              <dt>Weapon</dt>
-              <dd>Sky daggers</dd>
-              <dt>Special</dt>
-              <dd>Razor recall</dd>
+              <dt data-i18n="heroes.dt20">Weapon</dt>
+              <dd data-i18n="heroes.dd21">Sky daggers</dd>
+              <dt data-i18n="heroes.dt22">Special</dt>
+              <dd data-i18n="heroes.dd23">Razor recall</dd>
             </dl>
           </li>
           <li class="hero-card hero-3">
@@ -501,17 +628,19 @@
               alt=""
               loading="lazy"
             />
-            <h3>Orlo</h3>
-            <p class="hero-title">Clockwork astronomer</p>
-            <p>
+            <h3 data-i18n="heroes.h324">Orlo</h3>
+            <p class="hero-title" data-i18n="heroes.p25">
+              Clockwork astronomer
+            </p>
+            <p data-i18n="heroes.p26">
               Stars that seek their target. Time veil slows every foe for four
               seconds.
             </p>
             <dl class="hero-kit">
-              <dt>Weapon</dt>
-              <dd>Star scepter</dd>
-              <dt>Special</dt>
-              <dd>Time veil</dd>
+              <dt data-i18n="heroes.dt27">Weapon</dt>
+              <dd data-i18n="heroes.dd28">Star scepter</dd>
+              <dt data-i18n="heroes.dt29">Special</dt>
+              <dd data-i18n="heroes.dd30">Time veil</dd>
             </dl>
           </li>
           <li class="hero-card hero-4">
@@ -522,14 +651,16 @@
               alt=""
               loading="lazy"
             />
-            <h3>Moss</h3>
-            <p class="hero-title">Mushroom knight</p>
-            <p>Seeds that poison. Bloom sanctuary heals and scatters spores.</p>
+            <h3 data-i18n="heroes.h331">Moss</h3>
+            <p class="hero-title" data-i18n="heroes.p32">Mushroom knight</p>
+            <p data-i18n="heroes.p33">
+              Seeds that poison. Bloom sanctuary heals and scatters spores.
+            </p>
             <dl class="hero-kit">
-              <dt>Weapon</dt>
-              <dd>Spore seeds</dd>
-              <dt>Special</dt>
-              <dd>Bloom sanctuary</dd>
+              <dt data-i18n="heroes.dt34">Weapon</dt>
+              <dd data-i18n="heroes.dd35">Spore seeds</dd>
+              <dt data-i18n="heroes.dt36">Special</dt>
+              <dd data-i18n="heroes.dd37">Bloom sanctuary</dd>
             </dl>
           </li>
           <li class="hero-card hero-5">
@@ -540,17 +671,17 @@
               alt=""
               loading="lazy"
             />
-            <h3>Zephyr</h3>
-            <p class="hero-title">Storm knight</p>
-            <p>
+            <h3 data-i18n="heroes.h338">Zephyr</h3>
+            <p class="hero-title" data-i18n="heroes.p39">Storm knight</p>
+            <p data-i18n="heroes.p40">
               A lance of lightning that pierces. Thunderclap strikes every foe
               nearby.
             </p>
             <dl class="hero-kit">
-              <dt>Weapon</dt>
-              <dd>Storm lance</dd>
-              <dt>Special</dt>
-              <dd>Thunderclap</dd>
+              <dt data-i18n="heroes.dt41">Weapon</dt>
+              <dd data-i18n="heroes.dd42">Storm lance</dd>
+              <dt data-i18n="heroes.dt43">Special</dt>
+              <dd data-i18n="heroes.dd44">Thunderclap</dd>
             </dl>
           </li>
         </ul>
@@ -559,14 +690,16 @@
       <!-- ========== ONE PYTHON GAME ========== -->
       <section class="section split" id="python" aria-labelledby="python-title">
         <div>
-          <h2 id="python-title">One Python game, in two homes</h2>
-          <p class="section-lead">
+          <h2 id="python-title" data-i18n="python.h21">
+            One Python game, in two homes
+          </h2>
+          <p class="section-lead" data-i18n="python.p2">
             WardSpire is written in Python with pygame, and the same code runs
             in both places. On a computer it is a native app. In the browser,
             Pyodide runs Python compiled to WebAssembly, and pygame draws on the
             page.
           </p>
-          <p class="section-lead">
+          <p class="section-lead" data-i18n="python.p3">
             The rules of the game are plain Python with no screen attached, and
             they are tested on their own: a bot plays every hero against every
             warden, and whole runs, through the same keys a player presses.
@@ -575,18 +708,19 @@
         <ol
           class="stack"
           aria-label="How WardSpire is built, from the rules to the screen"
+          data-i18n-attr="aria-label:python.label7"
         >
-          <li>
+          <li data-i18n="python.li4">
             <strong>The rules</strong>
             <span
               >The climb, the fights, the relics. Deterministic, tested</span
             >
           </li>
-          <li>
+          <li data-i18n="python.li5">
             <strong>The game</strong>
             <span>Screens, drawing, sound and keys, with pygame</span>
           </li>
-          <li class="stack-split">
+          <li class="stack-split" data-i18n="python.li6">
             <span
               ><strong>Desktop</strong> A native window, packed with
               PyInstaller</span
@@ -601,21 +735,28 @@
 
       <!-- ========== DOWNLOAD ========== -->
       <section class="section" id="download" aria-labelledby="download-title">
-        <h2 id="download-title">Play it your way</h2>
+        <h2 id="download-title" data-i18n="download.h21">Play it your way</h2>
         <ul class="platforms">
           <li class="platform">
-            <h3>Browser</h3>
-            <p>
+            <h3 data-i18n="download.h32">Browser</h3>
+            <p data-i18n="download.p3">
               Nothing to install. A keyboard, or touch with the screen sideways.
             </p>
-            <a class="button primary" href="./play/">Play now</a>
+            <a
+              class="button primary"
+              href="./play/"
+              data-i18n-attr="href:play.href"
+              data-i18n="download.a4"
+              >Play now</a
+            >
           </li>
           <li class="platform">
-            <h3>Mac</h3>
-            <p>macOS 12 or later.</p>
+            <h3 data-i18n="download.h35">Mac</h3>
+            <p data-i18n="download.p6">macOS 12 or later.</p>
             <a
               class="button"
               href="https://github.com/nitzanm23/wardspire/releases/latest/download/WardSpire-macOS-AppleSilicon.dmg"
+              data-i18n="download.a7"
               >Apple silicon</a
             >
             <a
@@ -626,18 +767,18 @@
           </li>
           <li class="platform">
             <h3>Windows</h3>
-            <p>Windows 10 or 11, 64-bit.</p>
+            <p data-i18n="download.p8">Windows 10 or 11, 64-bit.</p>
             <a
               class="button"
               href="https://github.com/nitzanm23/wardspire/releases/latest/download/WardSpire-Windows-Setup.exe"
+              data-i18n="download.a9"
               >Download</a
             >
           </li>
         </ul>
-        <p class="download-note">
+        <p class="download-note" data-i18n="download.p10">
           The app is not signed yet. On a Mac, open it the first time with
-          right-click, then Open. On Windows, choose More info, then Run anyway.
-          The source is on
+          right-click, then Open. On Windows, choose More info, then Run anyway. The source is on
           <a href="https://github.com/nitzanm23/wardspire">GitHub</a>.
         </p>
       </section>
@@ -652,9 +793,12 @@
         alt=""
         class="footer-logo"
       />
-      <p>Desktop and browser game · Portfolio demonstration</p>
+      <p data-i18n="footer.p1">
+        Desktop and browser game · Portfolio demonstration
+      </p>
       <p>
-        &copy; <span data-year>2026</span> WardSpire. Built by
+        &copy; <span data-year>2026</span>
+        <span data-i18n="footer.built">WardSpire. Built by</span>
         <a
           class="footer-credit"
           href="https://nm-dev.com"

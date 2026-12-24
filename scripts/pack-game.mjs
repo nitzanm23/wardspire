@@ -6,8 +6,9 @@
  * The wardens are left out of the zip: they are most of the game's size, and the game fetches
  * them in the background after it starts (python/src/wardspire/web.py).
  *
- * The zip is written here with Node's zlib, so packing needs no other tool. Text files are
- * compressed. Images, sounds and fonts are stored as they are, since they are compressed already.
+ * The zip is written here with Node's zlib, so packing needs no other tool. Text files and fonts
+ * are compressed, which halves the fonts. Images and sounds are stored as they are, since they
+ * are compressed already.
  */
 
 import {
@@ -25,7 +26,7 @@ import { crc32, deflateRawSync } from "node:zlib";
 const PACKAGE = "python/src/wardspire";
 const OUT = "public/python";
 const WARDEN = /^warden-\d\d\.png$/;
-const STORED = /\.(png|jpg|ogg|ttf)$/;
+const STORED = /\.(png|jpg|ogg)$/;
 
 /**
  * Every file under a folder, as paths, skipping caches

@@ -85,7 +85,7 @@ button {
 
 .skip-link {
   position: absolute;
-  left: 12px;
+  inset-inline-start: 12px;
   top: -60px;
   z-index: 20;
   padding: 10px 16px;
@@ -147,7 +147,10 @@ button {
   font-size: 1rem;
 }
 
+/* A key reads left to right inside Hebrew text too */
 kbd {
+  direction: ltr;
+  unicode-bidi: isolate;
   display: inline-block;
   min-width: 1.7em;
   margin: 0 2px;

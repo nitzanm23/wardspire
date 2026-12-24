@@ -12,6 +12,9 @@ canvas, and the game reads what they hold each step, the same way it reads held 
 
 The page plays the sound (src/play/audio.ts): the game hands it each file once, and then only
 names what to play. A browser that can't decode the files gets pygame's mixer instead.
+
+The page also picks the language the game opens in (src/i18n/lang.ts), and the game tells the
+page when the player picks another one, so the page's own words and the product page follow.
 """
 
 from __future__ import annotations
@@ -30,6 +33,10 @@ from .game.assets import SOUNDS, warden_paths
 from .game.audio import Speaker
 from .game.host import ASSETS, Host
 from .records import ACTIONS
+from .words import Language, language
+
+# Where a picked language is kept for the product page and the game page, as on the other sites
+LANG_KEY = "wardspire:lang:v1"
 
 TOUCH_ACTIONS = ACTIONS
 
@@ -92,10 +99,18 @@ async def web_speaker() -> WebSpeaker | None:
 class WebHost(Host):
     """The browser: saves in localStorage, no Quit button, wardens fetched in the background."""
 
-    def __init__(self, base: str, speaker: Speaker | None = None) -> None:
+    def __init__(
+        self,
+        base: str,
+        speaker: Speaker | None = None,
+        lang: Language = "en",
+        asked: bool = False,
+    ) -> None:
         super().__init__(store=LocalStore(), can_quit=False, name="web")
         self.base = base
         self.web_speaker = speaker
+        self.lang = lang
+        self.asked = asked
         self.queue = [path for path in warden_paths() if not path.exists()]
         self.total = max(1, len(self.queue))
         self.state = ""
@@ -136,6 +151,21 @@ class WebHost(Host):
         """The page's Web Audio player, or None for pygame's mixer."""
         return self.web_speaker
 
+    def language(self) -> Language:
+        """The language the page chose, from its address, a pick or the browser."""
+        return self.lang
+
+    def asked_language(self) -> Language | None:
+        """The language a ?lang= link asked for, which counts as the player's pick."""
+        return self.lang if self.asked else None
+
+    def use_language(self, lang: Language) -> None:
+        """Remember the language for the other pages, and let this page's words follow it."""
+        self.store.write(LANG_KEY, lang)
+        follow = getattr(js, "wardspireLanguage", None)
+        if follow is not None:
+            follow(lang)
+
     async def fetch_all(self) -> None:
         """Fetch every missing warden, the most wanted first. A failed fetch is tried again."""
         failures = 0
@@ -172,9 +202,10 @@ def animation_frames() -> object:
     return next_frame
 
 
-async def start(base: str) -> None:
-    """Run the game on the page. Base is the URL of the folder with the wardens' art."""
-    host = WebHost(base, await web_speaker())
+async def start(base: str, lang: str = "en", asked: bool = False) -> None:
+    """Run the game on the page. Base is the URL of the folder with the wardens' art, lang the
+    language the page chose, and asked whether its address asked for it."""
+    host = WebHost(base, await web_speaker(), language(lang), asked)
     app = App(host)
     downloads = asyncio.ensure_future(host.fetch_all())
     try:

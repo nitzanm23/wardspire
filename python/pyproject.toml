@@ -43,6 +43,8 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+# The Hebrew letter vav looks like a Latin l, and the Hebrew words use it as "and"
+allowed-confusables = ["ו"]
 
 [tool.mypy]
 strict = true

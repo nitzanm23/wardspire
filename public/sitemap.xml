@@ -1,7 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+>
   <url>
     <loc>https://nitzanm23.github.io/wardspire/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nitzanm23.github.io/wardspire/" />
+    <xhtml:link rel="alternate" hreflang="he" href="https://nitzanm23.github.io/wardspire/he/" />
+  </url>
+  <url>
+    <loc>https://nitzanm23.github.io/wardspire/he/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nitzanm23.github.io/wardspire/" />
+    <xhtml:link rel="alternate" hreflang="he" href="https://nitzanm23.github.io/wardspire/he/" />
   </url>
   <url>
     <loc>https://nitzanm23.github.io/wardspire/play/</loc>
