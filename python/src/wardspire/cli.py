@@ -1,4 +1,4 @@
-"""WardSpire: the rules from a terminal, with no window and no pygame.
+"""The rules from a terminal, with no window and no pygame.
 
 `wardspire-bot` shows the game's cast, draws a tower from a seed, and lets the bot fight a
 warden or play a whole run, printing what happened. It is the quickest way to see the rules

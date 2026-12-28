@@ -1,4 +1,4 @@
-"""WardSpire: a warden's arena, the fight in full, with no screen attached.
+"""A warden's arena, the fight in full, with no screen attached.
 
 The arena is a floor seen in perspective. X runs across it and Z away from the camera, and H is
 the height of a jump, so the hero can run in any direction and jump over attacks that travel
@@ -35,15 +35,15 @@ from .words import say, tr
 
 Point = tuple[float, float, float]
 
-# The arena floor, as left, right, near and far edges
+# The arena floor, as left, right, near and far edges.
 BOUNDS = (-780.0, 780.0, 20.0, 1280.0)
-# The four pillars, as x, z and radius
+# The four pillars, as x, z and radius.
 PILLARS = ((-440.0, 430.0, 62.0), (440.0, 430.0, 62.0), (-440.0, 970.0, 62.0), (440.0, 970.0, 62.0))
-# Seconds the hero is safe after a hit, and the length of a dash
+# Seconds the hero is safe after a hit, and the length of a dash.
 INVULNERABLE = 0.75
 DASH_TIME = 0.19
 DASH_COOLDOWN = 1.05
-# Seconds from the final blow to the end of the warden's fall
+# Seconds from the final blow to the end of the warden's fall.
 DEATH_TIME = 2.4
 
 
@@ -265,7 +265,7 @@ class Arena:
         self.dash_time = self.slow_time = self.overclock = self.poison = self.boss_flash = 0.0
         self.tell_time = self.special_flash = self.counter_time = self.pulse_flash = 0.0
         self.hurt_flash = 0.0
-        # Presentation: a short freeze on heavy hits, and how hard the camera shakes
+        # Presentation: a short freeze on heavy hits, and how hard the camera shakes.
         self.hitstop = 0.0
         self.shake = 0.0
         self.slips = self.total_slips = 0
@@ -291,7 +291,6 @@ class Arena:
         player.grounded = True
 
     # --- Small helpers ---
-
     def _effect(
         self,
         x: float,
@@ -357,7 +356,6 @@ class Arena:
         return self.boss.x, self.boss.z, self.boss.h + 45
 
     # --- The hero ---
-
     def _attack(self) -> None:
         if self.hero_action.active:
             return
@@ -422,7 +420,7 @@ class Arena:
             self.hero.heal(24)
             self._effect(p.x, p.z, p.h + 70, "heal", 1.0, self.hero.health - before)
         elif index == 5:
-            # A field of lightning around the hero, not a hit on the whole arena
+            # A field of lightning around the hero, not a hit on the whole arena.
             b = self.boss
             if math.hypot(b.x - p.x, b.z - p.z) < 650:
                 self._damage_boss(44 * self.hero.damage_multiplier, heavy=True)
@@ -530,7 +528,7 @@ class Arena:
             self.dash_cooldown = DASH_COOLDOWN
             self.slip_awarded = False
             self.events.append("dash")
-        # One jump from the ground and one more in the air
+        # One jump from the ground and one more in the air.
         if jump and not self.jump_latch and (p.h <= 0 or self.air_jumps < 1):
             self.air_jumps += int(p.h > 0)
             p.vh = 540
@@ -556,7 +554,6 @@ class Arena:
         self.player.vy = -p.vh
 
     # --- The warden and its helpers ---
-
     @property
     def warning_delay(self) -> float:
         """Seconds between a warning and its attack, shorter for later wardens."""
@@ -636,7 +633,7 @@ class Arena:
                     )
                 )
         if pattern in ("volley", "orbit", "spores", "clock") or self.phase >= 2:
-            # The volley leaves when its warning ends, aimed where the warning was locked
+            # The volley leaves when its warning ends, aimed where the warning was locked.
             self.hazards.append(Hazard(b.x, b.z, 65, "volley", delay, 0.1, p.x, p.z, damage))
         self.hazards = self.hazards[-24:]
 
@@ -661,7 +658,7 @@ class Arena:
             dx, dz = unit(p.x - b.x, p.z - b.z)
             if not dx and not dz:
                 dx = 1.0
-            # Run to the arena's edge, through where the hero stands now
+            # Run to the arena's edge, through where the hero stands now.
             reach = min(
                 (right - 90 - b.x) / dx if dx > 0 else (left + 90 - b.x) / dx if dx < 0 else 9e9,
                 (far - 90 - b.z) / dz if dz > 0 else (near + 90 - b.z) / dz if dz < 0 else 9e9,
@@ -684,7 +681,7 @@ class Arena:
         elif sign.kind == "field":
             style = "roots" if self.spec.pattern == "roots" else "meteor"
             for i in range(6 + self.phase):
-                # The first mark is always under the hero, the rest anywhere on the floor
+                # The first mark is always under the hero, the rest anywhere on the floor.
                 x = p.x if i == 0 else self.random.uniform(left + 100, right - 100)
                 z = p.z if i == 0 else self.random.uniform(near + 100, far - 100)
                 self.hazards.append(Hazard(x, z, 105, style, delay + i * 0.06, damage=damage))
@@ -703,7 +700,7 @@ class Arena:
         distance = math.hypot(p.x - b.x, p.z - b.z)
         orbit = 1 if self.warden % 2 else -1
         speed = 75 + self.stage * 3 + self.phase * 12
-        # Circle the hero at about 400 units, slowing down while a warning is up
+        # Circle the hero at about 400 units, slowing down while a warning is up.
         b.vx = dx * (distance - 400) * 0.45 - dz * speed * orbit
         b.vz = dz * (distance - 400) * 0.45 + dx * speed * orbit
         length = max(1.0, math.hypot(b.vx, b.vz) / speed)
@@ -747,7 +744,7 @@ class Arena:
             m.flash = max(0.0, m.flash - dt)
             dx, dz = unit(p.x - m.x, p.z - m.z)
             distance = math.hypot(p.x - m.x, p.z - m.z)
-            # Rangers keep their distance, hunters close in and flankers come from the side
+            # Rangers keep their distance, hunters close in and flankers come from the side.
             desired = 310 if m.role == "ranger" else 90
             approach = clamp((distance - desired) / 100, -1, 1)
             side = (1 if m.uid % 2 else -1) * (0.8 if m.role == "flanker" else 0.15)
@@ -773,7 +770,7 @@ class Arena:
                     m.action.start("special", 0.6, 0.2)
                 else:
                     m.action.start("attack", 0.42, 0.14)
-                # Aim a little ahead of a moving hero
+                # Aim a little ahead of a moving hero.
                 m.aim = (p.x + p.vx * 0.12, p.z + p.vz * 0.12, p.h + 30)
                 m.timer = max(1.5, 3.1 - self.stage * 0.06)
             if distance < 45 and p.h < 55:
@@ -831,11 +828,10 @@ class Arena:
             )
 
     # --- Shots and pickups ---
-
     def _projectiles(self, dt: float) -> None:
         p = self.fighter
         removed: set[int] = set()
-        # A Slip pulse can replace the list during the loop, so this goes over a copy
+        # A Slip pulse can replace the list during the loop, so this goes over a copy.
         for s in list(self.shots):
             old = (s.x, s.z, s.h)
             s.age += dt
@@ -910,7 +906,7 @@ class Arena:
                 missing = self.hero.max_health - self.hero.health
             else:
                 missing = self.hero.max_energy - self.hero.energy
-            # Nothing to restore: the pickup stays for later
+            # Nothing to restore: the pickup stays for later.
             if missing <= 0.01:
                 continue
             before = snapshot(self.hero)
@@ -926,7 +922,6 @@ class Arena:
         self.pickups = [i for i in self.pickups if i.life > 0][-24:]
 
     # --- The step ---
-
     TIMERS = (
         "cooldown",
         "special_cooldown",
@@ -956,7 +951,7 @@ class Arena:
         """Run one step of dt seconds, and return the events that happened in it."""
         self.events = []
         self.shake = max(0.0, self.shake - dt * 30)
-        # A heavy hit freezes the fight for a few hundredths of a second
+        # A heavy hit freezes the fight for a few hundredths of a second.
         if self.hitstop > 0:
             self.hitstop = max(0.0, self.hitstop - dt)
             self.jump_latch = jump
@@ -990,7 +985,7 @@ class Arena:
             self._special()
         if attack and self.cooldown <= 0:
             self._attack()
-        # Time veil slows the enemies, not the hero
+        # Time veil slows the enemies, not the hero.
         edt = dt * (0.55 if self.slow_time else 1)
         self._warden_step(edt)
         self._hazards(edt)

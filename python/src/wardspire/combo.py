@@ -1,4 +1,4 @@
-"""WardSpire: the climbing combo.
+"""The climbing combo.
 
 A combo jump lands at least two floors above the floor it left, on a floor never reached
 before. Each one adds floors to the chain and raises the multiplier, and the next has to land

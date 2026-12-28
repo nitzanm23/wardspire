@@ -13,11 +13,11 @@ import type { Stage } from "../play/loading";
 export interface PlayMessages {
   title: string;
   stages: Record<Stage, string>;
-  /** The first visit's note, with the download's size */
+  /** The first visit's note, with the download's size. */
   note(size: string): string;
   start: string;
   failed: string;
-  /** The key line above the canvas, as HTML with each key in a <kbd> */
+  /** The key line above the canvas, as HTML with each key in a <kbd>. */
   keys: string;
   fullscreen: string;
   canvas: string;

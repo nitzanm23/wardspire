@@ -1,4 +1,4 @@
-"""WardSpire: the game app. Screens, input, the fixed-step loop, saving and sound.
+"""The game app. Screens, input, the fixed-step loop, saving and sound.
 
 The app owns one run at a time and moves between screens. The run is stepped at a fixed 120
 steps a second whatever the frame rate, so the game plays the same at 30 or 144 frames a second
@@ -45,7 +45,7 @@ from .ui import Painter
 MENUS = ("title", "heroes", "trials", "records", "settings", "guide")
 LIVE = ("play", "pause", "reward", "results", "loading")
 FADE = 0.22
-# Seconds the game keeps running after a fall or a won trial, before the results
+# Seconds the game keeps running after a fall or a won trial, before the results.
 ENDING = 1.4
 
 
@@ -55,7 +55,7 @@ class App:
     def __init__(self, host: Host, pilot: bool = False, fullscreen: bool = False) -> None:
         self.host = host
         # Only what the game uses: pygame.init() would also open pygame's mixer, which the
-        # browser doesn't need, since the page plays the sound there
+        # browser doesn't need, since the page plays the sound there.
         pygame.display.init()
         pygame.font.init()
         speaker = host.speaker() or MixerSpeaker()
@@ -72,7 +72,7 @@ class App:
         self.arena = ArenaView(self.assets, self.paint)
         self.settings = load_settings(host.store)
         self.records = load_records(host.store)
-        # A ?lang= link on the web counts as the player's pick, and is saved like one
+        # A ?lang= link on the web counts as the player's pick, and is saved like one.
         asked = host.asked_language()
         if asked is not None:
             self.settings.language = asked
@@ -100,7 +100,6 @@ class App:
         self.frames = 0
 
     # --- Screens ---
-
     @property
     def unlocked_realms(self) -> int:
         """How many realms a climb may start from: one more than the most wardens in a run."""
@@ -132,7 +131,6 @@ class App:
             self.pressed[key] = False
 
     # --- Runs ---
-
     def start(self, trial: int | None = None) -> None:
         """Start a climb with the chosen hero, or a trial against one warden."""
         self.record_run()
@@ -168,7 +166,6 @@ class App:
         self.audio.apply()
 
     # --- Actions ---
-
     def act(self, action: str, change: int = 1) -> None:
         """Run a button's action. Change is the direction for adjustable buttons."""
         name, _, value = action.partition(":")
@@ -236,7 +233,7 @@ class App:
         elif what == "hero":
             self.hero = (self.hero + change) % len(HEROES)
         elif what == "language":
-            # Two languages, so either way goes to the other one. A pick is no longer "auto"
+            # Two languages, so either way goes to the other one. A pick is no longer "auto".
             index = LANGUAGES.index(current())
             lang = LANGUAGES[(index + change) % len(LANGUAGES)]
             self.settings.language = lang
@@ -272,7 +269,6 @@ class App:
             self.act("title")
 
     # --- Input ---
-
     def key(self, key: int) -> None:
         """A key press."""
         if self.binding:
@@ -310,7 +306,7 @@ class App:
             and self.focus != "adjust:realm"
         ):
             # The heroes are in a row, so Right moves along it: to the next one, or, in a
-            # mirrored row that starts on the right, to the one before
+            # mirrored row that starts on the right, to the one before.
             forward = (key == pygame.K_RIGHT) != (current() == "he")
             self.act("adjust:hero", 1 if forward else -1)
             return
@@ -394,7 +390,6 @@ class App:
         )
 
     # --- The loop ---
-
     def update(self, dt: float) -> None:
         """Advance the game by a frame's time."""
         self.paint.time += dt

@@ -1,4 +1,4 @@
-"""WardSpire: run tests. Gates, relics, items, and whole fights and runs played by the bot."""
+"""Run tests. Gates, relics, items, and whole fights and runs played by the bot."""
 
 from __future__ import annotations
 

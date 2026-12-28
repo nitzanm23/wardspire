@@ -1,4 +1,4 @@
-"""WardSpire: the game's words, in English and Hebrew.
+"""The game's words, in English and Hebrew.
 
 Everything the game writes on screen comes from here. `say(key, **values)` fills a template in
 the language in use, and `tr(text)` gives a name from the catalog (a hero, a realm, a warden, a
@@ -20,7 +20,7 @@ from .catalog_he import NAMES
 Language = Literal["en", "he"]
 LANGUAGES: tuple[Language, ...] = ("en", "he")
 # Each language named in itself, for the Settings button, so it can be found by someone who
-# can't read the other
+# can't read the other.
 NATIVE: dict[Language, str] = {"en": "English", "he": "עברית"}
 
 _current: list[Language] = ["en"]
@@ -57,7 +57,7 @@ def counted(count: int, one: str, many: str) -> str:
     return say(one) if count == 1 else say(many, count=count)
 
 
-# In the Hebrew, \u2066 and \u2069 keep a number with its sign or its unit left to right
+# In the Hebrew, \u2066 and \u2069 keep a number with its sign or its unit left to right.
 TEXT: dict[Language, dict[str, str]] = {
     "en": {
         # --- Title ---

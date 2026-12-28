@@ -22,7 +22,7 @@ import { browserStorage, pageLang, rememberLanguagePicks } from "../i18n/lang";
 import { startMenu } from "./menu";
 import { downloadFor, platformOf } from "./platform";
 
-/** Points the main button at this computer's installer, when there is one */
+/** Points the main button at this computer's installer, when there is one. */
 function startDownload(): void {
   const platform = platformOf(navigator.userAgent, navigator.maxTouchPoints);
   const button = document.querySelector<HTMLAnchorElement>(

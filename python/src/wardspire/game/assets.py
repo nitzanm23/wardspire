@@ -1,4 +1,4 @@
-"""WardSpire: loading art and fonts, and keeping what was already prepared.
+"""Loading art and fonts, and keeping what was already prepared.
 
 Everything is loaded the first time it is needed and kept in bounded caches, so a long session
 uses the same memory as a short one. Actor frames come from atlases that the asset script
@@ -29,14 +29,14 @@ FONT_FILES = {
     "strong": "BarlowSemiCondensed-SemiBold.ttf",
     "heavy": "BarlowSemiCondensed-Bold.ttf",
     # Hebrew, for any text with Hebrew in it: Frank Ruhl Libre for Grenze, Heebo for Barlow.
-    # Both are cut down to Latin and Hebrew, at the weights the game uses
+    # Both are cut down to Latin and Hebrew, at the weights the game uses.
     "he-display": "FrankRuhlLibre-Black.ttf",
     "he-title": "FrankRuhlLibre-Bold.ttf",
     "he-body": "Heebo-Medium.ttf",
     "he-strong": "Heebo-SemiBold.ttf",
     "he-heavy": "Heebo-Bold.ttf",
 }
-# Every sound in assets/sounds, by its file name. scripts/build_sounds.py composes them
+# Every sound in assets/sounds, by its file name. scripts/build_sounds.py composes them.
 SOUNDS = sorted(path.stem for path in (ASSETS / "sounds").glob("*.ogg"))
 
 
@@ -88,7 +88,6 @@ class Assets:
         self.fonts: dict[tuple[str, int], pygame.font.Font] = {}
 
     # --- Fonts ---
-
     def font(self, family: str, size: int) -> pygame.font.Font:
         """A font by family name and pixel size."""
         key = (family, size)
@@ -97,7 +96,6 @@ class Assets:
         return self.fonts[key]
 
     # --- Scenes ---
-
     def backdrop(self, realm: int, shade: pygame.Surface | None = None) -> pygame.Surface:
         """A realm's painted backdrop, a little larger than the screen for parallax.
 
@@ -130,7 +128,6 @@ class Assets:
         return result
 
     # --- Actors ---
-
     def ready(self, group: str, index: int) -> bool:
         """Whether an actor's atlas is on disk. On the web, wardens arrive after the start."""
         return not self.host.missing([actor_path(group, index)])

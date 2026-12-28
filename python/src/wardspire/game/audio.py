@@ -1,4 +1,4 @@
-"""WardSpire: sound effects for game events, and music for each part of the game.
+"""Sound effects for game events, and music for each part of the game.
 
 The simulation reports what happened as event names, and this module decides what they sound
 like. A sound that already played this frame is not played again, so ten hits in one step are
@@ -21,7 +21,7 @@ from ..records import Settings
 from .assets import SOUNDS
 from .host import ASSETS
 
-# Which sound each event makes, when it isn't named the same
+# Which sound each event makes, when it isn't named the same.
 EVENT_SOUNDS = {
     "warden_down": "boss_down",
     "helper_down": "hit",
@@ -32,7 +32,7 @@ EVENT_SOUNDS = {
     "arena_start": "level",
     "pulse": "perfect",
 }
-# Each sound's level, set by ear against the others: loud, dense sounds are turned down
+# Each sound's level, set by ear against the others: loud, dense sounds are turned down.
 LEVELS = {
     "attack": 0.4,
     "hit": 0.45,

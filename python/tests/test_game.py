@@ -1,4 +1,4 @@
-"""WardSpire: game tests. The real screens, drawn off screen, driven by keys and clicks."""
+"""Game tests. The real screens, drawn off screen, driven by keys and clicks."""
 
 from __future__ import annotations
 
@@ -213,7 +213,7 @@ def test_a_host_speaker_plays_instead_of_pygames_mixer(monkeypatch: pytest.Monke
     monkeypatch.setattr(host, "speaker", lambda: speaker)
     app = App(host)
     try:
-        # The browser plays the sound itself, so pygame's mixer is never opened there
+        # The browser plays the sound itself, so pygame's mixer is never opened there.
         assert pygame.mixer.get_init() is None
         app.audio.play("jump")
         app.audio.play("jump")

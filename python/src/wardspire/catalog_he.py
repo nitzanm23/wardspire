@@ -1,4 +1,4 @@
-"""WardSpire: the catalog's names and lines in Hebrew.
+"""The catalog's names and lines in Hebrew.
 
 Keyed by the English text in catalog.py, items.py and climb.py, so the catalog keeps one list
 of heroes, realms, wardens and relics with their numbers. A test checks that every name and line

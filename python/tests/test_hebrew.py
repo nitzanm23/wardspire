@@ -1,4 +1,4 @@
-"""WardSpire: Hebrew tests. The words, the order pygame draws them in, and the mirrored menus."""
+"""Hebrew tests. The words, the order pygame draws them in, and the mirrored menus."""
 
 from __future__ import annotations
 
@@ -48,8 +48,6 @@ def shown_catalog() -> set[str]:
 
 
 # --- The words ---
-
-
 def test_every_catalog_text_on_screen_has_its_hebrew_and_none_is_left_over() -> None:
     assert set(NAMES) == shown_catalog()
     assert all(re.search("[א-ת]", hebrew) for hebrew in NAMES.values())
@@ -98,8 +96,6 @@ def test_the_simulation_writes_in_the_language_in_use() -> None:
 
 
 # --- The order pygame draws in ---
-
-
 @pytest.mark.parametrize(
     ("text", "drawn"),
     [
@@ -119,8 +115,6 @@ def test_hebrew_is_reordered_as_a_browser_shows_it(text: str, drawn: str) -> Non
 
 
 # --- The game in Hebrew ---
-
-
 @pytest.fixture
 def hebrew_app() -> Iterator[App]:
     game = App(memory_host("he"))
@@ -207,7 +201,7 @@ def test_a_climb_and_a_fight_draw_in_hebrew(hebrew_app: App) -> None:
 
 @pytest.mark.parametrize("lang", ["en", "he"])
 def test_every_relic_card_fits_above_its_number(lang: Language) -> None:
-    # Two lines of effect and two of preview are all a card holds above its keycap
+    # Two lines of effect and two of preview are all a card holds above its keycap.
     game = App(memory_host(lang))
     try:
         for hero in range(len(HEROES)):

@@ -2,6 +2,7 @@
  * WardSpire: the game page. A slim bar, and the canvas as large as the window allows at 4:3.
  */
 
+/* ========== PAGE ========== */
 .play {
   display: grid;
   grid-template-rows: auto 1fr;
@@ -13,7 +14,8 @@
     var(--night);
 }
 
-/* Fixed heights here and in the loader, so the web fonts arriving can't move anything */
+/* ========== BAR ========== */
+/* Fixed heights here and in the loader, so the web fonts arriving can't move anything. */
 .play-bar {
   display: flex;
   align-items: center;
@@ -86,7 +88,6 @@
 }
 
 /* ========== LOADER ========== */
-
 .loader {
   position: absolute;
   inset: 0;
@@ -130,7 +131,7 @@
   transition: width 0.3s;
 }
 
-/* The bar fills from the right in Hebrew, so its color runs the same way */
+/* The bar fills from the right in Hebrew, so its color runs the same way. */
 .loader-bar span:dir(rtl) {
   background: linear-gradient(270deg, var(--teal), var(--gold));
 }
@@ -170,12 +171,11 @@
 }
 
 /* ========== TOUCH SCREENS ========== */
-
 /*
  * The canvas takes the middle, and the stick and the buttons take a column on each side, so
  * thumbs never cover the game. The controls show only while a run is playing.
  */
-/* Read in CSS, not set by the script, so the layout never shifts as the page starts */
+/* Read in CSS, not set by the script, so the layout never shifts as the page starts. */
 @media (pointer: coarse) and (hover: none) {
   .play {
     --controls: 176px;
@@ -196,7 +196,7 @@
   }
 }
 
-/* The stick stays under the left thumb and the buttons under the right one, in both languages */
+/* The stick stays under the left thumb and the buttons under the right one, in both languages. */
 .touch {
   display: none;
   direction: ltr;

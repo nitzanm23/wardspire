@@ -1,4 +1,4 @@
-"""WardSpire: the look of every screen. Colors, type, panels, bars and buttons.
+"""The look of every screen. Colors, type, panels, bars and buttons.
 
 Screens describe what to show and the painter draws it the same way everywhere. Rendered
 text and panels are cached, because drawing the same words every frame is the most expensive
@@ -30,7 +30,7 @@ from .assets import Assets, Bounded
 
 Color = tuple[int, int, int]
 
-# Where an anchor goes when the layout is mirrored
+# Where an anchor goes when the layout is mirrored.
 FLIPPED = {
     "topleft": "topright",
     "topright": "topleft",
@@ -79,11 +79,10 @@ class Painter:
         self.buttons: list[Button] = []
         self.cursor = (-1.0, -1.0)
         self.time = 0.0
-        # Lay the screen out from the right, for the Hebrew menus
+        # Lay the screen out from the right, for the Hebrew menus.
         self.mirror = False
 
     # --- Mirroring ---
-
     def at(self, x: float) -> float:
         """A distance from the left edge, from the right edge when mirrored."""
         return WIDTH - x if self.mirror else x
@@ -105,7 +104,6 @@ class Painter:
             self.mirror = mirror
 
     # --- Text ---
-
     def font(self, text: str, family: str, size: int) -> pygame.font.Font:
         """The font for a text: the Hebrew one of the family when the text has Hebrew."""
         return self.assets.font(f"he-{family}" if has_hebrew(text) else family, size)
@@ -337,7 +335,7 @@ class Painter:
         mirror = self.mirror
         for (key, label), width in zip(items, widths, strict=True):
             box = self.keycap(surface, key, (x, center[1]))
-            # The label follows its key in reading order: on its right, or mirrored on its left
+            # The label follows its key in reading order: on its right, or mirrored on its left.
             with self.unmirrored():
                 if mirror:
                     self.text(surface, label, (box.x - 8, center[1]), 18, MUTED, anchor="midright")
@@ -379,7 +377,7 @@ class Painter:
             x = round(self.at(right))
             self.code_mark(surface, pygame.Rect(x, round(middle - mark / 2), mark, mark), INK)
             surface.blit(name, name.get_rect(midleft=(x + mark + 4, middle)))
-            # The lead's own trailing space sits on its left once it is reordered
+            # The lead's own trailing space sits on its left once it is reordered.
             surface.blit(lead, lead.get_rect(midleft=(x + mark + 4 + name.get_width(), middle)))
             return
         x = round(right - lead.get_width() - mark - 4 - name.get_width())

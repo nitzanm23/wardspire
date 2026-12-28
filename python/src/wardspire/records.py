@@ -1,4 +1,4 @@
-"""WardSpire: settings and records, and how they are saved.
+"""Settings and records, and how they are saved.
 
 Both are plain dataclasses turned into JSON. Reading never fails: a missing, damaged or older
 value falls back to its default one field at a time, so one bad field can't erase the rest.
@@ -19,11 +19,11 @@ from .catalog import HEROES
 from .config import WARDENS
 from .words import say
 
-# Actions the player can bind to a key. Their names on screen are words.py's action_ keys
+# Actions the player can bind to a key. Their names on screen are words.py's action_ keys.
 ACTIONS = ("left", "right", "up", "down", "jump", "attack", "special", "dash")
-# The language setting: "auto" follows the system or the browser until the player picks one
+# The language setting: "auto" follows the system or the browser until the player picks one.
 LANGUAGE_CHOICES = ("auto", "en", "he")
-# pygame key codes, written out so this module does not import pygame
+# pygame key codes, written out so this module does not import pygame.
 KEY_CODES = {
     "a": 97,
     "d": 100,
@@ -64,7 +64,7 @@ LAYOUTS: dict[str, dict[str, int]] = {
         "dash": KEY_CODES["lshift"],
     },
 }
-# Keys the game keeps for itself: pause and back, confirm, and mute
+# Keys the game keeps for itself: pause and back, confirm, and mute.
 RESERVED = frozenset({27, 13, 109, 9})
 
 SETTINGS_KEY = "wardspire:settings:v1"
@@ -172,9 +172,9 @@ class Records:
     best_floor: int = 0
     runs: int = 0
     summits: int = 0
-    # The highest realm each hero reached, by hero
+    # The highest realm each hero reached, by hero.
     reached: list[int] = field(default_factory=lambda: [0] * len(HEROES))
-    # Every warden ever defeated, by realm, and the fastest trial against each, in seconds
+    # Every warden ever defeated, by realm, and the fastest trial against each, in seconds.
     defeated: list[bool] = field(default_factory=lambda: [False] * WARDENS)
     trial_times: list[float] = field(default_factory=lambda: [0.0] * WARDENS)
 

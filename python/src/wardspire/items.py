@@ -1,4 +1,4 @@
-"""WardSpire: what each pickup does, and the exact change it made.
+"""What each pickup does, and the exact change it made.
 
 A notice after a pickup always says what actually changed ("+12 health", not "+18" when the
 hero was 12 short of full), so it compares the hero before and after. The words come in the

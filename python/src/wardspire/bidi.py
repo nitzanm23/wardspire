@@ -1,4 +1,4 @@
-"""WardSpire: Hebrew text in the order pygame should draw it.
+"""Hebrew text in the order pygame should draw it.
 
 pygame draws a string's characters from left to right, in the order they are stored, and
 Hebrew is stored in reading order, right to left. `visual()` reorders a line the way a browser
@@ -21,7 +21,7 @@ from __future__ import annotations
 import re
 
 LTR_ISOLATE, POP_ISOLATE = "\u2066", "\u2069"
-# The right to left and left to right marks carry no glyph here
+# The right to left and left to right marks carry no glyph here.
 MARKS = "\u200e\u200f"
 HEBREW = re.compile(r"[\u0590-\u05ff\ufb1d-\ufb4f]")
 MIRRORED = str.maketrans("()[]{}<>", ")(][}{><")
@@ -55,7 +55,7 @@ def visual(text: str) -> str:
     text = text.translate({ord(mark): None for mark in MARKS})
     if not has_hebrew(text):
         return text.replace(LTR_ISOLATE, "").replace(POP_ISOLATE, "")
-    # Units to order: single characters, and each isolate's text as one left to right block
+    # Units to order: single characters, and each isolate's text as one left to right block.
     units: list[str] = []
     kinds: list[str] = []
     last = 0
@@ -71,7 +71,7 @@ def visual(text: str) -> str:
         kinds.append(_kind(char))
     count = len(kinds)
     # A sign or a separator between two digits belongs to the number (1,234, 1.5), and so do
-    # the terminators right next to one (70%). What is left of them is neutral
+    # the terminators right next to one (70%). What is left of them is neutral.
     for i in range(1, count - 1):
         if kinds[i] in ("ES", "CS") and kinds[i - 1] == kinds[i + 1] == "EN":
             kinds[i] = "EN"
@@ -84,7 +84,7 @@ def visual(text: str) -> str:
                 for k in range(i, j):
                     kinds[k] = "EN"
     kinds = ["ON" if kind in ("ES", "CS", "ET") else kind for kind in kinds]
-    # A number after a Latin word, with no Hebrew between, reads with it (Version 1.0)
+    # A number after a Latin word, with no Hebrew between, reads with it (Version 1.0).
     strong = "R"
     for i, kind in enumerate(kinds):
         if kind in ("L", "R"):
@@ -92,7 +92,7 @@ def visual(text: str) -> str:
         elif kind == "EN" and strong == "L":
             kinds[i] = "L"
     # Neutrals between two runs of the same direction take it, where a number counts as right
-    # to left. Any other neutral takes the line's direction, right to left
+    # to left. Any other neutral takes the line's direction, right to left.
     i = 0
     while i < count:
         if kinds[i] not in ("ON", "ISO"):
@@ -108,7 +108,7 @@ def visual(text: str) -> str:
                 kinds[k] = "L" if before == after == "L" else "R"
         i = j
     # Levels: 1 for right to left, 2 for left to right inside it. Reversing every run at
-    # level 2, then the whole line, leaves those runs left to right and the rest reversed
+    # level 2, then the whole line, leaves those runs left to right and the rest reversed.
     levels = [1 if kind == "R" else 2 for kind in kinds]
     order = list(range(count))
     i = 0

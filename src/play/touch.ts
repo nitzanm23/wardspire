@@ -12,10 +12,10 @@ export type Action =
 
 export type TouchState = Record<Action, boolean> & { pause: boolean };
 
-// How far the stick must lean, as a share of its reach, before it counts
+// How far the stick must lean, as a share of its reach, before it counts.
 const DEAD_ZONE = 0.32;
 
-/** A state with nothing held */
+/** A state with nothing held. */
 export function emptyState(): TouchState {
   return {
     left: false,
@@ -46,7 +46,7 @@ export function stickDirections(
   };
 }
 
-/** Wires the stick and the buttons to a state the game reads */
+/** Wires the stick and the buttons to a state the game reads. */
 export function startTouch(root: HTMLElement, state: TouchState): void {
   const stick = root.querySelector<HTMLElement>("[data-stick]")!;
   const knob = root.querySelector<HTMLElement>("[data-knob]")!;
@@ -100,6 +100,6 @@ export function startTouch(root: HTMLElement, state: TouchState): void {
     .addEventListener("click", () => {
       state.pause = true;
     });
-  // A long press would open the browser's menu over the buttons
+  // A long press would open the browser's menu over the buttons.
   root.addEventListener("contextmenu", (event) => event.preventDefault());
 }

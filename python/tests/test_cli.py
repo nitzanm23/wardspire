@@ -1,4 +1,4 @@
-"""WardSpire: command line tests. The cast, towers, and the bot's fights and runs."""
+"""Command line tests. The cast, towers, and the bot's fights and runs."""
 
 from __future__ import annotations
 

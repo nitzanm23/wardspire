@@ -10,7 +10,7 @@ import { crc32, inflateRawSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { packGame, zip } from "../scripts/pack-game.mjs";
 
-/** Every file in a zip, read back through its central directory, with the CRC checked */
+/** Every file in a zip, read back through its central directory, with the CRC checked. */
 function unzip(archive: Buffer): Map<string, Buffer> {
   const end = archive.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
   const count = archive.readUInt16LE(end + 10);

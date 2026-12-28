@@ -1,4 +1,4 @@
-"""WardSpire: build the game's art and sound from the source sheets.
+"""Build the game's art and sound from the source sheets.
 
 The source sheets are large, generated images kept outside the repository. This script turns
 them into the small files the game ships with, and it is the only place where art is edited:
@@ -34,7 +34,7 @@ OUT = Path(__file__).resolve().parents[1] / "src" / "wardspire" / "assets"
 # rearing up is taller than when it crouches, as it should be.
 CANVAS = {"hero": 144, "boss": 300, "minion": 104}
 GROUP = {"hero": "hero", "boss": "warden", "minion": "helper"}
-# Sheets with a solid matte around the figure, removed by flooding in from the edges
+# Sheets with a solid matte around the figure, removed by flooding in from the edges.
 HALO = {"boss-volt"}
 COLUMNS, ROWS = 8, 6
 SCENE = (1040, 800)
@@ -107,7 +107,7 @@ def actors(source: Path) -> list[dict[str, object]]:
                 atlas.alpha_composite(tile, (column * canvas, row * canvas))
         name = f"{GROUP[group]}-{entry['index']:02d}.png"
         quantize(atlas).save(OUT / "actors" / name, optimize=False)
-        # A small portrait from the first idle frame, so menus never load a whole atlas
+        # A small portrait from the first idle frame, so menus never load a whole atlas.
         idle = atlas.crop((0, 0, canvas, canvas))
         idle = idle.crop(idle.getchannel("A").point(lambda a: 255 if a >= 60 else 0).getbbox())
         height = PORTRAIT[group]
@@ -132,7 +132,7 @@ def realms(source: Path) -> None:
             )
             backdrop = cover(cell, SCENE)
             if cell.height < SCENE[1] / 2:
-                # The wide cells are scaled up a lot, so soften them into a depth of field
+                # The wide cells are scaled up a lot, so soften them into a depth of field.
                 backdrop = backdrop.filter(ImageFilter.GaussianBlur(1.6))
             backdrop.save(OUT / "realms" / f"realm-{index:02d}.jpg", quality=84, optimize=True)
             index += 1

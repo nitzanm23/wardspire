@@ -1,4 +1,4 @@
-"""WardSpire: particles and trails. Only for the eye, never part of the game's rules.
+"""Particles and trails. Only for the eye, never part of the game's rules.
 
 Particles have their own random generator, so effects never change what the simulation does.
 Every list has a limit, so a long combo can't slow the game down.
@@ -12,7 +12,7 @@ from random import Random
 
 Color = tuple[int, int, int]
 
-# Shot and impact colors, by weapon or attack style
+# Shot and impact colors, by weapon or attack style.
 STYLE_COLORS: dict[str, Color] = {
     "pulse": (91, 229, 225),
     "fire": (255, 150, 80),

@@ -11,12 +11,13 @@
 import type { Lang } from "../i18n/lang";
 import { PLAY, type PlayMessages } from "../i18n/play";
 
-/** The words shown now, for the parts of main.ts that write as they go */
+/** The words shown now, for the parts of main.ts that write as they go. */
 let current: PlayMessages = PLAY.en;
 
+/** The words shown now. */
 export const words = (): PlayMessages => current;
 
-/** Writes the page's words in a language, and sets its direction */
+/** Writes the page's words in a language, and sets its direction. */
 export function applyPlayLanguage(doc: Document, lang: Lang): void {
   current = PLAY[lang];
   doc.documentElement.lang = lang;
@@ -33,7 +34,7 @@ export function applyPlayLanguage(doc: Document, lang: Lang): void {
   const keys = doc.querySelector<HTMLElement>("[data-keys]");
   if (keys) keys.innerHTML = current.keys;
   doc.querySelector("#canvas")?.setAttribute("aria-label", current.canvas);
-  // Home is the product page in the same language
+  // Home is the product page in the same language.
   doc
     .querySelector(".play-home")
     ?.setAttribute("href", lang === "he" ? "../he/" : "../");

@@ -1,4 +1,4 @@
-"""WardSpire: the hero's health, energy and relics for one run.
+"""The hero's health, energy and relics for one run.
 
 Every stat has a cap, so a long run can't grow without limit.
 """

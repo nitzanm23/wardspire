@@ -1,4 +1,4 @@
-"""WardSpire: compose every sound effect and the four music loops, from code.
+"""Compose every sound effect and the four music loops, from code.
 
 Nothing is recorded or sampled: each sound is built from oscillators, noise, envelopes and
 filters, so the whole soundtrack is original, small and can be changed here and rebuilt.
@@ -33,8 +33,6 @@ Wave = np.ndarray
 
 
 # --- Building blocks ---
-
-
 def time(seconds: float) -> Wave:
     """The sample times of a sound of a length."""
     return np.arange(round(seconds * RATE)) / RATE
@@ -45,7 +43,7 @@ def tone(frequency: float | Wave, seconds: float, shape: str = "sine") -> Wave:
     t = time(seconds)
     f = np.asarray(frequency, dtype=float)
     if f.ndim:
-        # A sweep shorter than the sound holds its last frequency
+        # A sweep shorter than the sound holds its last frequency.
         f = np.pad(f[: len(t)], (0, max(0, len(t) - len(f))), mode="edge")
     else:
         f = np.full(t.shape, float(f))
@@ -59,7 +57,7 @@ def tone(frequency: float | Wave, seconds: float, shape: str = "sine") -> Wave:
     for k in range(1, harmonics + 1):
         if shape == "square" and k % 2 == 0:
             continue
-        # Harmonics above 16 kHz are left out, so nothing aliases
+        # Harmonics above 16 kHz are left out, so nothing aliases.
         audible = (f * k < 16000).astype(float)
         result += audible * np.sin(k * phase) / k
     return result * (2 / np.pi)
@@ -184,8 +182,6 @@ def note(name: str) -> float:
 
 
 # --- Effects ---
-
-
 def fx_move() -> Wave:
     """Moving between menu buttons: a soft wooden tick."""
     body = tone(1250, 0.05) * decay(0.05, 90)
@@ -321,7 +317,7 @@ def fx_dash() -> Wave:
     """A dash: a fast whoosh that sweeps through the band."""
     n = noise(0.22)
     cut = sweep(600, 5000, 0.22)
-    # Filtered in slices, as the band moves
+    # Filtered in slices, as the band moves.
     out = np.zeros_like(n)
     step = 441
     for i in range(0, len(n), step):
@@ -442,13 +438,13 @@ EFFECTS: dict[str, Callable[[], Wave]] = {
 
 
 # --- Music ---
-
-
 def kick(seconds: float = 0.4) -> Wave:
+    """A kick drum: a falling sine, driven a little and cut short."""
     return drive(tone(sweep(150, 45, 0.12, 0.5), seconds) * decay(seconds, 9, 0.001), 1.5)
 
 
 def snare(seconds: float = 0.25) -> Wave:
+    """A snare: a short tone under a burst of band-passed noise."""
     return mix(
         (tone(190, seconds) * decay(seconds, 30), 0.4),
         (bandpass(noise(seconds), 1200, 8000) * decay(seconds, 18), 0.7),
@@ -456,6 +452,7 @@ def snare(seconds: float = 0.25) -> Wave:
 
 
 def hat(seconds: float = 0.06, open_: bool = False) -> Wave:
+    """A hi-hat: high noise, closed and short or open and ringing."""
     return highpass(noise(seconds), 7000) * decay(seconds, 14 if open_ else 70)
 
 
@@ -466,6 +463,7 @@ def pad(frequencies: list[float], seconds: float, cutoff: float = 1600) -> Wave:
 
 
 def bass(frequency: float, seconds: float, cutoff: float = 700) -> Wave:
+    """A bass note: a saw and a sine an octave down, filtered, with a quick attack."""
     return lowpass(
         mix((tone(frequency, seconds, "saw"), 0.6), (tone(frequency / 2, seconds), 0.6)), cutoff
     ) * adsr(seconds, 0.005, 0.04)
@@ -660,8 +658,6 @@ SONGS = {"menu": song_menu, "climb": song_climb, "combat": song_combat, "reward"
 
 
 # --- Writing ---
-
-
 def write_ogg(sound: Wave, path: Path, quality: int) -> None:
     """Write a sound as OGG Vorbis, mono or stereo."""
     data = np.clip(sound, -1, 1)
@@ -689,7 +685,7 @@ def main() -> None:
     for name, make in EFFECTS.items():
         sound = make()
         peak = np.max(np.abs(sound)) or 1
-        # A 4 ms fade at the end, so no sound stops with a click
+        # A 4 ms fade at the end, so no sound stops with a click.
         fade = np.minimum(1.0, np.arange(len(sound))[::-1] / (RATE * 0.004))
         write_ogg(sound / peak * 0.89 * fade, OUT / "sounds" / f"{name}.ogg", 5)
         print(f"  {name}")

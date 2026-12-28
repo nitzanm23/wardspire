@@ -24,7 +24,7 @@ export default defineConfig({
     __APP_VERSION__: JSON.stringify(version),
   },
   plugins: [hebrewPage(PAGE_HE)],
-  // Pyodide loads its own files at run time, so Vite must leave it as it is
+  // Pyodide loads its own files at run time, so Vite must leave it as it is.
   optimizeDeps: { exclude: ["pyodide"] },
   build: {
     target: "es2022",
@@ -35,7 +35,7 @@ export default defineConfig({
       input: { site: resolve("index.html"), play: resolve("play/index.html") },
     },
   },
-  // Vitest reads this file too. Page tests opt into a simulated browser per file
+  // Vitest reads this file too. Page tests opt into a simulated browser per file.
   test: {
     include: ["tests/**/*.test.ts"],
     environment: "node",

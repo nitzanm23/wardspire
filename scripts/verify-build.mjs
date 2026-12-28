@@ -34,7 +34,7 @@ const required = [
   "screens/fight.webp",
   "screens/finale.webp",
   "screens/relic.webp",
-  // The same pictures played in Hebrew, for the Hebrew page
+  // The same pictures played in Hebrew, for the Hebrew page.
   "screens/he/climb.webp",
   "screens/he/gate.webp",
   "screens/he/fight.webp",
@@ -91,6 +91,7 @@ assert.ok(existsSync("dist/python/sizes.json"), "Missing the download sizes");
 
 // --- The product page never loads Python ---
 const assets = readdirSync("dist/assets");
+
 // --- The Hebrew page: right to left, sharing the English page's script and styles ---
 const hebrew = readFileSync("dist/he/index.html", "utf8");
 assert.ok(

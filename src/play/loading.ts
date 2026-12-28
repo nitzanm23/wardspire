@@ -26,7 +26,7 @@ const STAGES: Record<Stage, { from: number; to: number }> = {
   ready: { from: 1, to: 1 },
 };
 
-/** The label and the bar's value, from 0 to 1, for a stage that is a share done */
+/** The label and the bar's value, from 0 to 1, for a stage that is a share done. */
 export function readProgress(
   stage: Stage,
   done = 0,
@@ -37,7 +37,7 @@ export function readProgress(
   return { label: PLAY[lang].stages[stage], value: from + (to - from) * share };
 }
 
-/** A size in bytes as whole megabytes, such as "12 MB" */
+/** A size in bytes as whole megabytes, such as "12 MB". */
 export function megabytes(bytes: number): string {
   return `${Math.max(1, Math.round(bytes / 1_000_000))} MB`;
 }

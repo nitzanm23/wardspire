@@ -1,12 +1,14 @@
 <!doctype html>
 <html lang="en">
   <!--
-    WardSpire: the product page, with the downloads and the way into the web game.
+    WardSpire: product page, with the downloads and the way into the web game (portfolio demo).
     Sections: Header, Hero (the cover painting and the two ways to play), How a run goes, The
       fights, The twelve wardens, Six heroes, One Python game, Download, Footer.
     src/site/main.ts points the main download button at the installer for this computer and runs
       the Menu button on narrow screens. The page never loads Python: the game itself is at
       play/.
+    This file is the English page and the source of the Hebrew one at /he/: scripts/hebrew-page.ts
+      swaps in the text from src/i18n/page-he.ts for every data-i18n and data-i18n-attr key.
   -->
 
   <head>
@@ -131,7 +133,8 @@
         data-i18n-attr="aria-label:header.label6"
       >
         <picture>
-          <!-- The mark replaces the logo where the full logo stops fitting, which Hebrew reaches first -->
+          <!-- The mark replaces the logo where the full logo stops fitting, which Hebrew
+               reaches first -->
           <source media="(max-width: 468px)" srcset="./brand/mark.svg" />
           <img src="./brand/logo.svg" width="214" height="38" alt="" />
         </picture>

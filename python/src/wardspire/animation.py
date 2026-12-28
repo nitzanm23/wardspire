@@ -1,4 +1,4 @@
-"""WardSpire: which drawing of a character to show, and when an attack lets go.
+"""Which drawing of a character to show, and when an attack lets go.
 
 Every character has one sheet of 8 columns and 6 rows. Rows 0, 1 and 2 are the front, back and
 side views of moving, and rows 3, 4 and 5 the same three views of fighting. The left view is
@@ -22,7 +22,7 @@ from typing import Literal
 
 Direction = Literal["south", "north", "east", "west"]
 
-# Each clip: whether it is on the fighting rows, its columns, and its frames per second
+# Each clip: whether it is on the fighting rows, its columns, and its frames per second.
 CLIPS: dict[str, tuple[bool, tuple[int, ...], float]] = {
     "idle": (False, (0, 1), 3),
     "run": (False, (2, 3, 4, 5), 11),

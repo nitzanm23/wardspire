@@ -20,13 +20,13 @@ import type { Plugin, Rollup } from "vite";
 
 export type PageStrings = Record<string, string>;
 
-/** Removes the translation markers, which only the build reads */
+/** Removes the translation markers, which only the build reads. */
 export const stripMarkers = (html: string): string =>
   html
     .replace(/\s+data-i18n(?:-attr)?="[^"]*"/g, "")
     .replace(/\s+data-en-only(?:="")?(?=\s*>)/g, "");
 
-/** Attributes that carry no value, which the parser writes back as name="" */
+/** Attributes that carry no value, which the parser writes back as name="". */
 const BARE = [
   "async",
   "checked",
@@ -44,19 +44,19 @@ const BARE = [
   "selected",
 ];
 
-/** Writes the parsed page back the way the source is written: bare flags, no trailing spaces */
+/** Writes the parsed page back the way the source is written: bare flags, no trailing spaces. */
 const tidy = (html: string): string =>
   html
     .replace(new RegExp(`\\s(${BARE.join("|")})=""`, "g"), " $1")
     .replace(/[ \t]+$/gm, "");
 
-/** A relative URL as seen from one folder down, for the page in he/ */
+/** A relative URL as seen from one folder down, for the page in he/. */
 function upOneFolder(url: string): string {
   if (url === "./") return url; // the home link stays on the Hebrew home page
   return url.startsWith("./") ? `../${url.slice(2)}` : url;
 }
 
-/** The Hebrew page: index.html with the Hebrew strings in place and the layout right to left */
+/** The Hebrew page: index.html with the Hebrew strings in place and the layout right to left. */
 export function localizePage(html: string, strings: PageStrings): string {
   const window = new Window({
     settings: {
@@ -94,7 +94,7 @@ export function localizePage(html: string, strings: PageStrings): string {
     for (const element of doc.querySelectorAll("[data-i18n]"))
       element.innerHTML = text(element.getAttribute("data-i18n") ?? "");
 
-    // After the links above, so a translated href is used as written
+    // After the links above, so a translated href is used as written.
     for (const element of doc.querySelectorAll("[data-i18n-attr]"))
       for (const pair of (element.getAttribute("data-i18n-attr") ?? "").split(
         ",",
@@ -118,7 +118,7 @@ export function localizePage(html: string, strings: PageStrings): string {
   }
 }
 
-/** Reads a style sheet out of the build's output, if the page links one Vite built */
+/** Reads a style sheet out of the build's output, if the page links one Vite built. */
 function sheetSource(href: string, bundle: Rollup.OutputBundle): string | null {
   const sheet = Object.values(bundle).find(
     (file) => file.type === "asset" && href.endsWith(`/${file.fileName}`),
@@ -178,7 +178,7 @@ export function preloadFonts(
 }
 
 /**
- * Builds and serves the Hebrew page next to the English one
+ * Builds and serves the Hebrew page next to the English one.
  * @param page the English page's path in the build, as Vite names it
  */
 export function hebrewPage(strings: PageStrings, page = "/index.html"): Plugin {
@@ -219,7 +219,7 @@ export function hebrewPage(strings: PageStrings, page = "/index.html"): Plugin {
       order: "post",
       handler(html, context) {
         const bundle = context.bundle;
-        // In a build this is the finished English page, with its hashed scripts and styles
+        // In a build this is the finished English page, with its hashed scripts and styles.
         if (
           bundle &&
           context.path === page &&

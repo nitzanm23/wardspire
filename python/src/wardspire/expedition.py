@@ -1,4 +1,4 @@
-"""WardSpire: a whole run. Climb a realm, fight its warden, take a relic, climb the next.
+"""A whole run. Climb a realm, fight its warden, take a relic, climb the next.
 
 The tower is built only up to the next warden's gate, so there is nothing to climb past a
 warden still standing. Landing on the gate opens the arena. Defeating the warden restores some
@@ -64,7 +64,7 @@ class Expedition(Climb):
         self.notice_time = 0.0
         self.journal: list[str] = []
         self.fights: list[FightRecord] = []
-        # A banner with the realm's name, shown as each realm begins
+        # A banner with the realm's name, shown as each realm begins.
         self.banner_time = 3.0
         self.gate: Platform | None = None
         super().__post_init__()

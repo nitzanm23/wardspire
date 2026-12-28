@@ -12,7 +12,7 @@ const EAGER =
   /var (\w+)=new Int32Array\(new WebAssembly\.Memory\(\{shared:!0,initial:1,maximum:1\}\)\.buffer\);function (\w+)\((\w+)\)\{try\{return Atomics\.wait\(\1,0,0,\3\),!0\}catch\{return!1\}\}/;
 
 /**
- * Pyodide's code with the shared memory made on first use, and whether it changed
+ * Pyodide's code with the shared memory made on first use, and whether it changed.
  * @param {string} code the text of pyodide.asm.mjs
  * @returns {{ code: string, changed: boolean }}
  */

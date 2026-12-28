@@ -1,4 +1,4 @@
-"""WardSpire: drawing the climb. The realm behind, the ledges, the hero, and the climb's HUD.
+"""Drawing the climb. The realm behind, the ledges, the hero, and the climb's HUD.
 
 The view only reads the run. Particles react to the run's events, but they live here and have
 their own random numbers, so drawing can never change how the climb plays.
@@ -20,7 +20,7 @@ from .assets import Assets
 from .effects import Particles
 from .ui import ENERGY, GOLD, HEALTH, INK, MUTED, Painter, mix
 
-# How tall the hero is drawn on the climb, as a share of the frame
+# How tall the hero is drawn on the climb, as a share of the frame.
 HERO_SCALE = 0.62
 
 
@@ -83,7 +83,6 @@ class ClimbView:
         self.particles.update(dt)
 
     # --- Scene ---
-
     def draw(self, scene: pygame.Surface, run: Expedition, reduced: bool) -> None:
         """Draw the climb's world, without the HUD."""
         self._backdrop(scene, run, reduced)
@@ -261,7 +260,6 @@ class ClimbView:
             )
 
     # --- HUD ---
-
     def hud(self, screen: pygame.Surface, run: Expedition, best: int) -> None:
         """Draw the climb's score, progress, combo and the hero's meters."""
         paint = self.paint

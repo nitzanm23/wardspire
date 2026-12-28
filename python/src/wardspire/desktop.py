@@ -1,4 +1,4 @@
-"""WardSpire: the desktop game, in a native window.
+"""The desktop game, in a native window.
 
 `wardspire` opens the game in a window, and `--fullscreen` opens it full screen. `--data`
 keeps the settings and records in another folder, which is handy for trying the game as a
@@ -55,7 +55,7 @@ def main() -> None:
     parser.add_argument("--version", action="version", version=f"WardSpire {__version__}")
     args = parser.parse_args()
     if args.self_test:
-        # Off screen and silent, even on a computer with a display
+        # Off screen and silent, even on a computer with a display.
         os.environ["SDL_VIDEODRIVER"] = "dummy"
         os.environ["SDL_AUDIODRIVER"] = "dummy"
         sys.exit(asyncio.run(self_test()))

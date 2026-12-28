@@ -7,30 +7,38 @@
  */
 
 :root {
+  /* ========== NIGHT ========== */
   --night: #0b1026;
   --deep: #141c3c;
   --raised: #1c2650;
+
+  /* ========== TEXT ========== */
   --ink: #e7ebf7;
   --mist: #a6afd0;
   --faint: #7f89b0;
+
+  /* ========== ACCENTS ========== */
   --gold: #f4b43c;
   --gold-deep: #c98a17;
   --teal: #4fe0cf;
   --danger: #ff6270;
 
+  /* ========== SURFACES ========== */
   --line: rgb(231 235 247 / 0.12);
   --line-strong: rgb(231 235 247 / 0.24);
   --card: rgb(20 28 60 / 0.72);
   --shadow: 0 24px 60px rgb(3 5 16 / 0.55);
 
+  /* ========== TYPE ========== */
   /* Frank Ruhl Libre and Heebo carry the Hebrew, as they do in the game. Only their Hebrew
-     files are loaded, and only where Hebrew shows */
+     files are loaded, and only where Hebrew shows. */
   --font-display:
     "Grenze", "Frank Ruhl Libre", "Iowan Old Style", Georgia, serif;
   --font:
     "Barlow Semi Condensed", "Heebo", "Avenir Next Condensed", system-ui,
     -apple-system, "Segoe UI", sans-serif;
 
+  /* ========== SHAPE ========== */
   --radius: 10px;
   --radius-panel: 16px;
   --gutter: clamp(18px, 4vw, 44px);

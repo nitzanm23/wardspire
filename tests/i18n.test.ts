@@ -29,7 +29,7 @@ const source = readFileSync("index.html", "utf8");
 const hebrew = localizePage(source, PAGE_HE);
 const marker = /\sdata-(?:i18n(?:-attr)?="|en-only[\s=>])/;
 
-/** Every key the page asks for, from data-i18n and data-i18n-attr */
+/** Every key the page asks for, from data-i18n and data-i18n-attr. */
 function pageKeys(html: string): Set<string> {
   const keys = new Set<string>();
   for (const [, key] of html.matchAll(/data-i18n="([^"]+)"/g)) keys.add(key!);
@@ -168,7 +168,7 @@ describe("the game page's language", () => {
 });
 
 describe("the game page's words", () => {
-  /** Every string a catalog makes, calling each function with a sample value */
+  /** Every string a catalog makes, calling each function with a sample value. */
   function everyString(messages: PlayMessages): string[] {
     const out: string[] = [];
     const walk = (value: unknown): void => {

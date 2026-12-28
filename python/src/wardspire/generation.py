@@ -1,4 +1,4 @@
-"""WardSpire: the tower, one floor at a time, always reachable.
+"""The tower, one floor at a time, always reachable.
 
 Floors come in groups of six, each group with its own pattern: a sweep across the tower, a
 switchback, rising terraces or a scatter. They get narrower and farther apart as the climb goes
@@ -99,7 +99,7 @@ class TowerGenerator:
             )
             center = self._center(n)
             reach = rest_jump_reach(gap)
-            # The floor's left edge, kept where a standing jump from the last floor lands safely
+            # The floor's left edge, kept where a standing jump from the last floor lands safely.
             low = self.last.x + 50 - reach - width
             high = self.last.x + self.last.width - 50 + reach
             x = max(24.0, low, min(WIDTH - width - 24.0, high, center - width / 2))

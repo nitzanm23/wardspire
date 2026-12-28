@@ -1,4 +1,4 @@
-"""WardSpire: the climb, step by step, with no screen attached.
+"""The climb, step by step, with no screen attached.
 
 The climber runs, jumps and lands on floors while the view rises on its own, faster as the
 climb goes on. Falling below the view ends the run. Speed matters: a running jump goes higher,
@@ -130,7 +130,7 @@ class Climb:
         p.landing = 0.15
         if p.jumped:
             self.events.append("combo" if self.combo.land(climbed, fresh) else "land")
-            # A first landing near the middle of a floor rewards control, once per floor
+            # A first landing near the middle of a floor rewards control, once per floor.
             if fresh and abs(p.x + PLAYER_WIDTH / 2 - platform.center) < 22:
                 self.perfects += 1
                 self.style_score += 25
@@ -166,7 +166,7 @@ class Climb:
         p.landing = max(0.0, p.landing - dt)
         if self.combo.tick(dt):
             self.events.append("bank")
-        # A jump pressed a moment early, or a moment after leaving a floor, still counts
+        # A jump pressed a moment early, or a moment after leaving a floor, still counts.
         p.jump_buffer = 0.13 if jump else max(0.0, p.jump_buffer - dt)
         p.coyote = 0.10 if p.grounded else max(0.0, p.coyote - dt)
         self._run(dt, max(-1, min(1, direction)))
@@ -246,7 +246,7 @@ class Climb:
             p.y, p.vy, p.grounded = platform.y - PLAYER_HEIGHT, 0, True
             return
         # A landing caught on an edge is moved onto the floor and loses its speed, so the
-        # climber doesn't stand in the air or walk straight off in the next step
+        # climber doesn't stand in the air or walk straight off in the next step.
         resolved = max(platform.x - PLAYER_WIDTH + 1, min(platform.x + platform.width - 1, p.x))
         if resolved != p.x:
             p.vx = 0

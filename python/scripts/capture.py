@@ -1,4 +1,4 @@
-"""WardSpire: screenshots, the README's GIF and the website's pictures, from the real game.
+"""Screenshots, the README's GIF and the website's pictures, from the real game.
 
 Every picture is drawn by the game itself, off screen, while the bot plays fixed runs, so the
 pictures always match the current game. Run it from the python folder:
@@ -55,7 +55,7 @@ class Camera:
     def __init__(self, lang: Language = "en") -> None:
         self.lang = lang
         self.app = App(memory_host(lang), pilot=True)
-        # Records make the menus look lived in, as they do for a returning player
+        # Records make the menus look lived in, as they do for a returning player.
         self.app.records = Records(best_score=48210, best_floor=131, runs=14, summits=1)
         self.app.records.defeated = [i < 7 for i in range(WARDENS)]
         self.app.records.reached = [3, 5, 7, 2, 4, 6]

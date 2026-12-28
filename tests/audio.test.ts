@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { type Context, Player } from "../src/play/audio";
 
-/** A stand-in Web Audio context that records what was started and stopped */
+/** A stand-in Web Audio context that records what was started and stopped. */
 function fakeContext(decodes = true) {
   const started: { buffer: unknown; loop: boolean }[] = [];
   const stopped: unknown[] = [];

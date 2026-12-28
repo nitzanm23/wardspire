@@ -1,4 +1,4 @@
-"""WardSpire: who is in the game. Heroes, realms with their wardens, helpers and relics.
+"""Who is in the game. Heroes, realms with their wardens, helpers and relics.
 
 This module is only data, frozen so nothing can change it during a run. The simulation reads
 the numbers (damage, cooldowns, attack patterns) and the screens read the names and colors.
@@ -302,7 +302,7 @@ class Helper:
     special: str
     role: str
     style: str
-    # Shots per attack, shots per special (every third attack), and shot speed
+    # Shots per attack, shots per special (every third attack), and shot speed.
     shots: int
     burst: int
     speed: float
@@ -317,7 +317,7 @@ HELPERS: tuple[Helper, ...] = (
     Helper("Tide Ray", "Twin water pearls", "Four-wave crest", "hunter", "tide", 2, 4, 285),
 )
 
-# Which two helper species each warden calls, by warden
+# Which two helper species each warden calls, by warden.
 SUMMONS: tuple[tuple[int, int], ...] = (
     (0, 2),
     (1, 0),
@@ -332,7 +332,7 @@ SUMMONS: tuple[tuple[int, int], ...] = (
     (1, 2),
     (5, 0),
 )
-# The helpers that charge at the player with their special
+# The helpers that charge at the player with their special.
 CHARGERS = frozenset({0, 1, 5})
 
 

@@ -5,7 +5,6 @@
  */
 
 /* ========== RESET ========== */
-
 *,
 *::before,
 *::after {
@@ -76,7 +75,6 @@ button {
 }
 
 /* ========== FOCUS ========== */
-
 :focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 3px;
@@ -101,7 +99,6 @@ button {
 }
 
 /* ========== BUTTONS ========== */
-
 .button {
   display: inline-flex;
   align-items: center;
@@ -147,7 +144,7 @@ button {
   font-size: 1rem;
 }
 
-/* A key reads left to right inside Hebrew text too */
+/* A key reads left to right inside Hebrew text too. */
 kbd {
   direction: ltr;
   unicode-bidi: isolate;

@@ -1,7 +1,7 @@
-# CI/CD for WardSpire
+# CI/CD for WardSpire.
 #
 # On every push to main:  Python + site checks  ->  package dist/  ->  deploy to GitHub Pages
-# On every pull request:  the same checks only (nothing is published)
+# On every pull request:  the same checks only (nothing is published).
 #
 # The desktop installers are built by release.yml, on a version tag.
 # One-time setup in the repository: Settings -> Pages -> Source: "GitHub Actions".

@@ -1,4 +1,4 @@
-"""WardSpire: drawing a warden's arena in perspective, and the fight's HUD.
+"""Drawing a warden's arena in perspective, and the fight's HUD.
 
 The camera is fixed and shows the whole arena, so every warning is on screen and the fight is
 fair. A fixed camera also means the floor and the pillars are drawn once per fight, not once
@@ -27,14 +27,14 @@ from .assets import Assets
 from .effects import STYLE_COLORS, Particles
 from .ui import DANGER, ENERGY, GOLD, HEALTH, INK, MUTED, NIGHT, TEAL, Color, Painter, mix
 
-# The fixed camera: its height above the floor, its downward tilt, its lens and its place
+# The fixed camera: its height above the floor, its downward tilt, its lens and its place.
 CAMERA_HEIGHT = 1300.0
 PITCH = 0.88
 FOCAL = 760.0
 CAMERA_Z = -425.0
 HORIZON = 345.0
 SIN, COS = math.sin(PITCH), math.cos(PITCH)
-# How large each kind of actor is drawn, against its depth
+# How large each kind of actor is drawn, against its depth.
 SIZE = {"hero": 1.6, "warden": 2.05, "helper": 1.55}
 
 
@@ -92,14 +92,13 @@ class ArenaView:
         self.props: list[Prop] = []
         self.warden = -1
         self.decals = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)
-        # Where the decals were drawn last frame: only that part is cleared and drawn
+        # Where the decals were drawn last frame: only that part is cleared and drawn.
         self.dirty: list[pygame.Rect] = []
         self.particles = Particles(320)
         self.boss_trail = 1.0
         self.time = 0.0
 
     # --- Built once per fight ---
-
     def prepare(self, warden: int) -> None:
         """Draw the floor, the edges and the pillars of a warden's arena."""
         if warden == self.warden and self.stage is not None:
@@ -183,7 +182,7 @@ class ArenaView:
             floor.blit(
                 pygame.transform.scale(strip, (span, 1)), (round(WIDTH / 2 - width / 2 * scale), y)
             )
-        # Light falls off toward the back of the arena
+        # Light falls off toward the back of the arena.
         haze = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)
         for y in range(top, bottom + 1):
             t = (y - top) / max(1, bottom - top)
@@ -205,7 +204,7 @@ class ArenaView:
                 (x + math.cos(b) * radius * 0.7, z + math.sin(b) * radius * 0.7, height),
                 (x + math.cos(a) * radius * 0.7, z + math.sin(a) * radius * 0.7, height),
             ]
-            # Faces turned toward the camera are drawn last, and lit from the left
+            # Faces turned toward the camera are drawn last, and lit from the left.
             faces.append((math.sin(mid), 0.35 + 0.35 * (1 - math.cos(mid)) / 2, quad))
         pygame.draw.polygon(image, (4, 6, 16), ground_circle(x, z, radius * 1.25, 1, 24))
         for _, light, quad in sorted(faces):
@@ -225,7 +224,6 @@ class ArenaView:
         return Prop(z, image.subsurface(rect).copy(), rect.topleft, crystal, accent)
 
     # --- Every frame ---
-
     def update(self, dt: float, arena: Arena, events: list[str], reduced: bool) -> None:
         """Advance the view's own effects."""
         self.time += dt
@@ -272,7 +270,7 @@ class ArenaView:
         for rect in self.dirty:
             self.decals.fill((0, 0, 0, 0), rect)
         self.dirty = []
-        # Marks on the floor stay on the floor, even a ring that has rolled past its edge
+        # Marks on the floor stay on the floor, even a ring that has rolled past its edge.
         left, right, near, far = BOUNDS
         top, bottom = point(0, far)[1], point(0, near)[1]
         scene.set_clip(
@@ -709,7 +707,6 @@ class ArenaView:
             self._light(scene, (sx, sy), round(260 * scale * arena.pulse_flash), GOLD, 90)
 
     # --- HUD ---
-
     def hud(
         self, screen: pygame.Surface, arena: Arena, keys: dict[str, int], reduced: bool
     ) -> None:
@@ -750,7 +747,7 @@ class ArenaView:
                 (DANGER if arena.phase == 3 else GOLD) if filled else (60, 68, 104),
             )
         if arena.tell_time > 0 and not arena.won:
-            # The warning sits on its own dark plate, so a warden behind it can't hide it
+            # The warning sits on its own dark plate, so a warden behind it can't hide it.
             width = paint.render(arena.tell, 22, GOLD, "heavy").get_width() + 36
             plate = pygame.Rect(0, 0, width, 34)
             plate.center = (WIDTH // 2, 112)
@@ -899,7 +896,7 @@ class ArenaView:
         for action, label, available, charge, color in slots:
             cap = paint.keycap(screen, paint.key_label(keys[action]), (x, box.y + 22))
             width = 130 if action != "special" else 150
-            # A long name, as some are in Hebrew, gets smaller type rather than run into the next
+            # A long name, as some are in Hebrew, gets smaller type rather than run into the next.
             room, size = x + width - 6 - (cap.right + 8), 17
             while size > 12 and paint.render(label, size, INK, "strong").get_width() > room:
                 size -= 1

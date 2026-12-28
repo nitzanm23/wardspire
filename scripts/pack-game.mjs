@@ -29,7 +29,7 @@ const WARDEN = /^warden-\d\d\.png$/;
 const STORED = /\.(png|jpg|ogg)$/;
 
 /**
- * Every file under a folder, as paths, skipping caches
+ * Every file under a folder, as paths, skipping caches.
  * @param {string} folder
  * @returns {string[]}
  */
@@ -89,7 +89,7 @@ export function zip(files) {
 }
 
 /**
- * Writes the game zip and copies the wardens' art. Returns the zip's size in bytes
+ * Writes the game zip and copies the wardens' art. Returns the zip's size in bytes.
  * @returns {number}
  */
 export function packGame() {

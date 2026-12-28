@@ -9,7 +9,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-// The names the game itself uses (python/src/wardspire/catalog.py), in its order
+// The names the game itself uses (python/src/wardspire/catalog.py), in its order.
 const catalog = readFileSync("python/src/wardspire/catalog.py", "utf8");
 const WARDENS = [...catalog.matchAll(/Warden\(\s*"([^"]+)"/g)].map((m) => m[1]);
 const HEROES = [...catalog.matchAll(/Hero\(\s*"([^"]+)"/g)].map((m) => m[1]);

@@ -33,7 +33,7 @@ import { emptyState, startTouch, type TouchState } from "./touch";
 const BASE = import.meta.env.BASE_URL;
 const PYTHON = `${BASE}python/`;
 const PYODIDE = `${PYTHON}pyodide/`;
-// Keys that would scroll the page while the game has them
+// Keys that would scroll the page while the game has them.
 const GAME_KEYS = new Set([
   " ",
   "ArrowUp",
@@ -50,7 +50,7 @@ const status = document.querySelector<HTMLElement>("[data-status]")!;
 const bar = document.querySelector<HTMLElement>("[data-progress]")!;
 const startButton = document.querySelector<HTMLButtonElement>("[data-start]")!;
 const note = document.querySelector<HTMLElement>("[data-note]")!;
-// Set once the player presses Enter the spire, while the download may still be running
+// Set once the player presses Enter the spire, while the download may still be running.
 let starting = false;
 const fullscreen =
   document.querySelector<HTMLButtonElement>("[data-fullscreen]")!;
@@ -61,13 +61,13 @@ const language = playLanguage(
   navigator.languages,
 );
 applyPlayLanguage(document, language.lang);
-// The game tells the page when the player picks another language in its Settings
+// The game tells the page when the player picks another language in its Settings.
 (
   window as unknown as { wardspireLanguage: (lang: string) => void }
 ).wardspireLanguage = (lang) =>
   applyPlayLanguage(document, lang === "he" ? "he" : "en");
 
-/** Shows a stage of the start-up and how far it got */
+/** Shows a stage of the start-up and how far it got. */
 function report(stage: Stage, done = 0, detail = ""): void {
   const { label, value } = readProgress(stage, done, language.lang);
   status.textContent = detail ? `${label}, ${detail}` : label;
@@ -76,7 +76,7 @@ function report(stage: Stage, done = 0, detail = ""): void {
 
 /**
  * Downloads files into the browser's cache, reporting the bytes as they arrive against their
- * real total, read from sizes.json
+ * real total, read from sizes.json.
  */
 async function download(files: Record<string, number>): Promise<ArrayBuffer[]> {
   const total = Object.values(files).reduce((sum, size) => sum + size, 0);
@@ -104,7 +104,7 @@ async function download(files: Record<string, number>): Promise<ArrayBuffer[]> {
   );
 }
 
-/** Fetches everything the game needs, so starting it later is quick. Returns the game's zip */
+/** Fetches everything the game needs, so starting it later is quick. Returns the game's zip. */
 async function warmUp(): Promise<ArrayBuffer> {
   report("download");
   const response = await fetch(`${PYTHON}sizes.json`);
@@ -117,7 +117,7 @@ async function warmUp(): Promise<ArrayBuffer> {
   return files[0]!;
 }
 
-/** Empties the bar at once, without its animation, for the second bar */
+/** Empties the bar at once, without its animation, for the second bar. */
 function resetBar(): void {
   bar.style.transition = "none";
   bar.style.width = "0%";
@@ -125,13 +125,13 @@ function resetBar(): void {
   bar.style.transition = "";
 }
 
-/** Waits for the page to draw, so a new label shows before Python takes the main thread */
+/** Waits for the page to draw, so a new label shows before Python takes the main thread. */
 const painted = (ms = 0): Promise<void> =>
   new Promise((resolve) =>
     requestAnimationFrame(() => setTimeout(resolve, ms)),
   );
 
-/** Starts Python and pygame from the cache, unpacks the game, and runs it */
+/** Starts Python and pygame from the cache, unpacks the game, and runs it. */
 async function start(archive: Promise<ArrayBuffer>): Promise<void> {
   starting = true;
   startButton.hidden = true;
@@ -147,17 +147,17 @@ async function start(archive: Promise<ArrayBuffer>): Promise<void> {
   report("game");
   await painted();
   python.unpackArchive(game, "zip", { extractDir: "/home/pyodide/game" });
-  // pygame's greeting would be the console's only line, so it is turned off
+  // pygame's greeting would be the console's only line, so it is turned off.
   python.runPython(
     "import os, sys\n" +
       "os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'\n" +
       "sys.path.insert(0, '/home/pyodide/game')",
   );
-  // The local server exposes Python to the browser console, for profiling
+  // The local server exposes Python to the browser console, for profiling.
   if (import.meta.env.DEV)
     (window as unknown as { pyodide: PyodideAPI }).pyodide = python;
   report("ready");
-  // The full bar shows for a moment, so the wait visibly ends
+  // The full bar shows for a moment, so the wait visibly ends.
   await painted(350);
   loader.hidden = true;
   fullscreen.hidden = !document.fullscreenEnabled;
@@ -170,7 +170,7 @@ async function start(archive: Promise<ArrayBuffer>): Promise<void> {
   );
 }
 
-/** Shows what went wrong, with a way to try again */
+/** Shows what went wrong, with a way to try again. */
 function fail(error: unknown): void {
   console.error(error);
   loader.hidden = false;
@@ -186,7 +186,7 @@ fullscreen.addEventListener("click", () => {
   else void frame.requestFullscreen();
 });
 
-// Touch screens get the stick and the buttons, which the game reads as held keys
+// Touch screens get the stick and the buttons, which the game reads as held keys.
 if (matchMedia(TOUCH_ONLY).matches) {
   const state = emptyState();
   (window as unknown as { wardspireTouch: TouchState }).wardspireTouch = state;
@@ -201,7 +201,7 @@ startButton.hidden = false;
 startButton.addEventListener(
   "click",
   () => {
-    // Made in the click itself, since browsers only let a page play sound after one
+    // Made in the click itself, since browsers only let a page play sound after one.
     const player = startAudio();
     if (player)
       (window as unknown as { wardspireAudio: Player }).wardspireAudio = player;

@@ -11,7 +11,7 @@
 #endif
 
 [Setup]
-; The same id in every version, so a new installer updates the installed app in place
+; The same id in every version, so a new installer updates the installed app in place.
 AppId={{7B5FE6A1-2A42-422B-A3D6-A3D7F04BFCD8}
 AppName=WardSpire
 AppVersion={#AppVersion}

@@ -1,4 +1,4 @@
-"""WardSpire: a bot that plays the game through the same inputs as a player.
+"""A bot that plays the game through the same inputs as a player.
 
 It never edits health, positions, scores or the tower: it only presses left, right, jump,
 attack, special and dash. The tests use it to show that every hero can beat every warden, that
@@ -22,10 +22,10 @@ from .climb import Climb, Player
 from .config import ACCELERATION, AIR_ACCELERATION, PLAYER_WIDTH, STEP, WARDENS
 from .expedition import Expedition
 
-# One step's input: direction, jump, attack, special, dash and depth (W is -1, S is +1)
+# One step's input: direction, jump, attack, special, dash and depth (W is -1, S is +1).
 Controls = tuple[int, bool, bool, bool, bool, int]
 ClimbInput = tuple[int, bool]
-# Run-ups to try before a jump, in steps
+# Run-ups to try before a jump, in steps.
 RUN_UPS = (0, 3, 6, 10, 16, 22, 30, 42, 56)
 
 
@@ -81,7 +81,7 @@ def _try_jump(
             if gain <= 0:
                 return None
             # Prefer landings with room to brake: a long jump that ends at a far edge can be
-            # legal but leave no way to line up the next one
+            # legal but leave no way to line up the next one.
             p = clone.player
             support = next(s for s in clone.platforms if s.number == p.last_floor)
             ahead = support.x + support.width - p.x
@@ -99,7 +99,7 @@ def fight(run: Expedition) -> Controls:
     p, b = a.fighter, a.boss
     dx, dz = p.x - b.x, p.z - b.z
     length = max(1.0, math.hypot(dx, dz))
-    # Circle the warden at about 440 units
+    # Circle the warden at about 440 units.
     radial = (440 - length) * 0.9
     vx = -dz / length * 230 - dx / length * radial
     vz = dx / length * 230 - dz / length * radial
@@ -141,7 +141,7 @@ def _escape(
     return (hx / ll * 340, hz / ll * 340) if ll > 1 else (340.0, 0.0)
 
 
-# Relics the bot prefers, when healthy and when hurt
+# Relics the bot prefers, when healthy and when hurt.
 STRONG = ("power", "haste", "echo", "vitality", "ward", "reservoir")
 SAFE = ("vitality", "ward", "power", "haste", "echo", "reservoir")
 

@@ -20,7 +20,7 @@ const FILES: Record<Exclude<Platform, "other">, string> = {
   windows: "WardSpire-Windows-Setup.exe",
 };
 
-/** The platform for a user agent and the number of touch points the screen reports */
+/** The platform for a user agent and the number of touch points the screen reports. */
 export function platformOf(userAgent: string, touchPoints = 0): Platform {
   if (/iPhone|iPad|Android|Mobile/i.test(userAgent)) return "other";
   if (/Macintosh|Mac OS X/i.test(userAgent))
@@ -31,7 +31,7 @@ export function platformOf(userAgent: string, touchPoints = 0): Platform {
 
 /**
  * The installer, button label and note for a platform, in the page's language, or null when
- * there is none
+ * there is none.
  */
 export function downloadFor(
   platform: Platform,

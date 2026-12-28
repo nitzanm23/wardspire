@@ -29,7 +29,7 @@ mkdirSync(OUT, { recursive: true });
 for (const file of FILES) {
   const from = `${PYODIDE}/${file}`;
   const to = `${OUT}/${file}`;
-  // Copy only what is missing or older than node_modules, so "npm test" stays quick
+  // Copy only what is missing or older than node_modules, so "npm test" stays quick.
   if (
     !existsSync(to) ||
     statSync(to).size !== statSync(from).size ||
@@ -38,7 +38,7 @@ for (const file of FILES) {
     copyFileSync(from, to);
 }
 
-// Pyodide's JavaScript is copied through the change, and written only when it differs
+// Pyodide's JavaScript is copied through the change, and written only when it differs.
 const loader = lazySharedMemory(
   readFileSync(`${PYODIDE}/pyodide.asm.mjs`, "utf8"),
 );
@@ -54,7 +54,7 @@ const pygame = lock.packages["pygame-ce"];
 const wheel = `${OUT}/${pygame.file_name}`;
 
 /**
- * The SHA-256 of a file's bytes, in hex
+ * The SHA-256 of a file's bytes, in hex.
  * @param {Buffer} bytes
  */
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");

@@ -1,4 +1,4 @@
-"""WardSpire: the web game, run by Pyodide on the page's canvas.
+"""The web game, run by Pyodide on the page's canvas.
 
 The page loads Python, pygame and this package, then calls `start(base)`. Saves go to the
 browser's localStorage. The wardens' art, the largest files, is not in the first download:
@@ -35,7 +35,7 @@ from .game.host import ASSETS, Host
 from .records import ACTIONS
 from .words import Language, language
 
-# Where a picked language is kept for the product page and the game page, as on the other sites
+# Where a picked language is kept for the product page and the game page, as on the other sites.
 LANG_KEY = "wardspire:lang:v1"
 
 TOUCH_ACTIONS = ACTIONS

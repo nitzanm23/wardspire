@@ -1,4 +1,4 @@
-"""WardSpire: what differs between the desktop game and the web game.
+"""What differs between the desktop game and the web game.
 
 The game itself is the same Python on both. A `Host` gives it the few things that are not:
 where settings are saved, whether a file is already on disk, whether the game may quit, and what
@@ -39,7 +39,7 @@ def system_language() -> Language:
     if sys.platform == "win32":
         import ctypes
 
-        # The primary language id of the user's display language. 0x0D is Hebrew
+        # The primary language id of the user's display language. 0x0D is Hebrew.
         ui = ctypes.windll.kernel32.GetUserDefaultUILanguage()  # type: ignore[attr-defined]
         return "he" if ui & 0x3FF == 0x0D else "en"
     if sys.platform == "darwin":

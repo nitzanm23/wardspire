@@ -1,4 +1,4 @@
-# Release builds for WardSpire
+# Release builds for WardSpire.
 #
 # On a version tag (git tag v1.0.0 && git push origin v1.0.0):
 #   build the desktop app for macOS (Apple silicon and Intel) and Windows  ->  self-test each
@@ -63,12 +63,12 @@ jobs:
         run: pyinstaller --noconfirm packaging/wardspire.spec
 
       # Plays a climb and a warden fight with the bot through the real screens, off screen.
-      # Fails if the build is missing a file, such as a picture, a sound or a font
+      # Fails if the build is missing a file, such as a picture, a sound or a font.
       - name: Self-test the app (macOS)
         if: runner.os == 'macOS'
         run: dist/WardSpire.app/Contents/MacOS/WardSpire --self-test
 
-      # The Windows app has no console, so the step waits for it and reads its exit code
+      # The Windows app has no console, so the step waits for it and reads its exit code.
       - name: Self-test the app (Windows)
         if: runner.os == 'Windows'
         shell: pwsh

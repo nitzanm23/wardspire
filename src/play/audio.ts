@@ -7,11 +7,11 @@
  * pygame. The context is made in the click on Enter the spire, which lets the browser play.
  */
 
-/** Seconds a song takes to fade in, and the song before it to fade out */
+/** Seconds a song takes to fade in, and the song before it to fade out. */
 const FADE_IN = 0.6;
 const FADE_OUT = 0.3;
 
-/** The parts of the Web Audio API the player uses, so tests can give it a stand-in */
+/** The parts of the Web Audio API the player uses, so tests can give it a stand-in. */
 export type Context = Pick<
   AudioContext,
   "currentTime" | "destination" | "state" | "decodeAudioData" | "resume"
@@ -25,7 +25,7 @@ interface Playing {
   gain: GainNode;
 }
 
-/** Plays the game's sounds, and one looping song at a time */
+/** Plays the game's sounds, and one looping song at a time. */
 export class Player {
   private readonly buffers = new Map<string, AudioBuffer>();
   private scene = "";
@@ -34,10 +34,10 @@ export class Player {
 
   constructor(private readonly context: Context) {}
 
-  /** Decodes a file and keeps it under a name. Resolves false if the browser can't decode it */
+  /** Decodes a file and keeps it under a name. Resolves false if the browser can't decode it. */
   async add(name: string, bytes: Uint8Array): Promise<boolean> {
     try {
-      // decodeAudioData takes the buffer over, so it gets a copy of just these bytes
+      // decodeAudioData takes the buffer over, so it gets a copy of just these bytes.
       const copy = bytes.slice().buffer;
       this.buffers.set(name, await this.context.decodeAudioData(copy));
     } catch {
@@ -47,7 +47,7 @@ export class Player {
     return true;
   }
 
-  /** Plays a sound once, at a volume from 0 to 1. A sound not decoded yet is skipped */
+  /** Plays a sound once, at a volume from 0 to 1. A sound not decoded yet is skipped. */
   play(name: string, volume: number): void {
     const buffer = this.buffers.get(name);
     if (!buffer || this.context.state !== "running") return;
@@ -59,7 +59,7 @@ export class Player {
     source.start();
   }
 
-  /** Fades in a scene's song in place of the one playing. It starts once it is decoded */
+  /** Fades in a scene's song in place of the one playing. It starts once it is decoded. */
   music(scene: string): void {
     if (scene === this.scene) return;
     this.scene = scene;
@@ -67,7 +67,7 @@ export class Player {
     if (this.buffers.has(`music:${scene}`)) this.startSong();
   }
 
-  /** Sets the songs' volume, from 0 to 1 */
+  /** Sets the songs' volume, from 0 to 1. */
   volume(level: number): void {
     this.level = level;
     if (!this.playing) return;
@@ -76,7 +76,7 @@ export class Player {
     gain.setTargetAtTime(level, this.context.currentTime, 0.05);
   }
 
-  /** Lets the browser play again, if it paused the sound until the next tap or key */
+  /** Lets the browser play again, if it paused the sound until the next tap or key. */
   resume(): void {
     if (this.context.state === "suspended") void this.context.resume();
   }
@@ -107,7 +107,7 @@ export class Player {
   }
 }
 
-/** Makes the page's player, in a click, and keeps it playing after the browser pauses it */
+/** Makes the page's player, in a click, and keeps it playing after the browser pauses it. */
 export function startAudio(): Player | null {
   if (typeof AudioContext === "undefined") return null;
   const player = new Player(new AudioContext());
