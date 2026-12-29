@@ -10,4 +10,4 @@ The game is this one Python package, the same on the website and on the desktop:
 - desktop.py starts the game in a window, and web.py starts it on a page, through Pyodide.
 """
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"

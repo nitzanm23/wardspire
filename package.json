@@ -1,6 +1,6 @@
 {
   "name": "wardspire",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "A climbing game with warden fights, written in Python with pygame and running in the browser and as a desktop game, with automated tests and CI quality checks.",
   "license": "MIT",
