@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 from collections import OrderedDict
+from collections.abc import Callable
 from functools import lru_cache
 from pathlib import Path
 
@@ -57,12 +58,12 @@ class Bounded[K, V](OrderedDict[K, V]):
         super().__init__()
         self.size = size
 
-    def get_or(self, key: K, make: object) -> V:
+    def get_or(self, key: K, make: Callable[[], V]) -> V:
         """The value for key, made by calling make() when it is missing."""
         if key in self:
             self.move_to_end(key)
             return self[key]
-        value: V = make()  # type: ignore[operator]
+        value = make()
         self[key] = value
         if len(self) > self.size:
             self.popitem(last=False)

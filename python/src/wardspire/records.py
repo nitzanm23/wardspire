@@ -13,7 +13,10 @@ import os
 import sys
 from dataclasses import asdict, dataclass, field, fields
 from pathlib import Path
-from typing import Any, Protocol
+from typing import TYPE_CHECKING, Any, Protocol
+
+if TYPE_CHECKING:
+    from _typeshed import DataclassInstance
 
 from .catalog import HEROES
 from .config import WARDENS
@@ -209,7 +212,7 @@ class Records:
         return False
 
 
-def _load[T](kind: type[T], text: str | None) -> T:
+def _load[T: DataclassInstance](kind: type[T], text: str | None) -> T:
     """A dataclass from JSON text, keeping every field that has the right type and shape."""
     result = kind()
     try:
@@ -218,7 +221,7 @@ def _load[T](kind: type[T], text: str | None) -> T:
         return result
     if not isinstance(data, dict):
         return result
-    for item in fields(kind):  # type: ignore[arg-type]
+    for item in fields(kind):
         value, default = data.get(item.name), getattr(result, item.name)
         if _same_shape(value, default):
             setattr(result, item.name, value)

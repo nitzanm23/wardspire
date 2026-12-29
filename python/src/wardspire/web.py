@@ -20,9 +20,10 @@ page when the player picks another one, so the page's own words and the product 
 from __future__ import annotations
 
 import asyncio
-from collections.abc import Iterable
+from collections.abc import Awaitable, Callable, Iterable
 from contextlib import suppress
 from pathlib import Path
+from typing import Protocol
 
 import js
 from pyodide.ffi import create_once_callable, to_js
@@ -58,23 +59,33 @@ class LocalStore:
             js.localStorage.setItem(key, text)
 
 
+class PagePlayer(Protocol):
+    """The calls the page's Web Audio player (src/play/audio.ts) answers."""
+
+    def play(self, name: str, volume: float) -> None: ...
+
+    def music(self, scene: str) -> None: ...
+
+    def volume(self, volume: float) -> None: ...
+
+
 class WebSpeaker:
     """The page's Web Audio player, which already has the files."""
 
-    def __init__(self, player: object) -> None:
+    def __init__(self, player: PagePlayer) -> None:
         self.player = player
 
     def sound(self, name: str, volume: float) -> None:
         """Play a sound once, at a volume from 0 to 1."""
-        self.player.play(name, volume)  # type: ignore[attr-defined]
+        self.player.play(name, volume)
 
     def song(self, scene: str) -> None:
         """Fade in a scene's music, looping, in place of the music playing."""
-        self.player.music(scene)  # type: ignore[attr-defined]
+        self.player.music(scene)
 
     def song_volume(self, volume: float) -> None:
         """Set the music's volume, from 0 to 1."""
-        self.player.volume(volume)  # type: ignore[attr-defined]
+        self.player.volume(volume)
 
 
 async def web_speaker() -> WebSpeaker | None:
@@ -187,7 +198,7 @@ class WebHost(Host):
                 await asyncio.sleep(min(30, 2**failures))
 
 
-def animation_frames() -> object:
+def animation_frames() -> Callable[[], Awaitable[float]]:
     """Frame pacing in the browser: wait for the page's next animation frame."""
     last: list[float] = []
 
@@ -209,6 +220,6 @@ async def start(base: str, lang: str = "en", asked: bool = False) -> None:
     app = App(host)
     downloads = asyncio.ensure_future(host.fetch_all())
     try:
-        await app.loop(animation_frames())  # type: ignore[arg-type]
+        await app.loop(animation_frames())
     finally:
         downloads.cancel()
