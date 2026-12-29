@@ -104,9 +104,10 @@ jobs:
       - name: Validate HTML
         run: npx --yes html-validate@11.21.1 --config .github/htmlvalidate.json dist/index.html dist/he/index.html dist/play/index.html
 
-      # Serves dist/ with "vite preview" under /wardspire/ and runs Lighthouse 3 times on each
-      # page (Chrome is preinstalled on GitHub's Ubuntu runners). The build fails if
-      # Accessibility, Best Practices or SEO drop below 95. Performance is a warning only.
+      # Serves dist/ with "vite preview" under /wardspire/ and runs Lighthouse 3 times on each page
+      # (Chrome is preinstalled on GitHub's Ubuntu runners). The build fails if Accessibility, Best
+      # Practices or SEO drop below 95. Performance must reach 80 on the median of the three runs,
+      # and the JavaScript each page loads must stay within its budget.
       - name: Run Lighthouse CI
         run: npx --yes @lhci/cli@0.16.1 autorun --config=.github/lighthouserc.json
 
