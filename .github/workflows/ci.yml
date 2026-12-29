@@ -35,6 +35,7 @@ jobs:
   python:
     name: Check the Python package
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       matrix:
         python-version: ["3.12", "3.14"]
@@ -73,6 +74,7 @@ jobs:
   validate:
     name: Check, build, validate HTML & Lighthouse
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Check out the code
         uses: actions/checkout@v7
@@ -123,6 +125,7 @@ jobs:
     needs: [python, validate] # runs only if the Python and site checks passed
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
       pages: read # let configure-pages read the Pages settings
@@ -148,6 +151,7 @@ jobs:
     name: Deploy to GitHub Pages
     needs: package
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       pages: write # publish to GitHub Pages
       id-token: write # prove to Pages that this run comes from this repository
