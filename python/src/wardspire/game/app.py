@@ -1,4 +1,4 @@
-"""The game app. Screens, input, the fixed-step loop, saving and sound.
+"""The game app. Screens, input, the fixed-step loop, saving, and sound.
 
 The app owns one run at a time and moves between screens. The run is stepped at a fixed 120
 steps a second whatever the frame rate, so the game plays the same at 30 or 144 frames a second

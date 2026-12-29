@@ -3,7 +3,7 @@
  *
  * One entry for every data-i18n and data-i18n-attr key in index.html. scripts/hebrew-page.ts
  * puts these into a copy of the page at build time, which becomes /he/. Values may hold inline
- * HTML where the English element does. The heroes, realms and wardens are named as the game
+ * HTML where the English element does. The heroes, realms, and wardens are named as the game
  * names them in Hebrew (python/src/wardspire/catalog_he.py). Links into the game carry ?lang=he,
  * so the game opens in Hebrew too. A test fails if a key is missing here or no longer used.
  */

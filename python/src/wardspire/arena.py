@@ -35,9 +35,9 @@ from .words import say, tr
 
 Point = tuple[float, float, float]
 
-# The arena floor, as left, right, near and far edges.
+# The arena floor, as left, right, near, and far edges.
 BOUNDS = (-780.0, 780.0, 20.0, 1280.0)
-# The four pillars, as x, z and radius.
+# The four pillars, as x, z, and radius.
 PILLARS = ((-440.0, 430.0, 62.0), (440.0, 430.0, 62.0), (-440.0, 970.0, 62.0), (440.0, 970.0, 62.0))
 # Seconds the hero is safe after a hit, and the length of a dash.
 INVULNERABLE = 0.75
@@ -178,7 +178,7 @@ class Hazard:
 
 @dataclass
 class Effect:
-    """A short-lived mark for the screen to draw: an impact, a number or a dash trail."""
+    """A short-lived mark for the screen to draw: an impact, a number, or a dash trail."""
 
     x: float
     z: float
@@ -485,7 +485,7 @@ class Arena:
             self.events.append("hurt")
 
     def _slip(self) -> None:
-        """A dash through a real hit: no damage, energy back and a stronger next attack."""
+        """A dash through a real hit: no damage, energy back, and a stronger next attack."""
         if self.slip_awarded:
             return
         self.slip_awarded = True
@@ -744,7 +744,7 @@ class Arena:
             m.flash = max(0.0, m.flash - dt)
             dx, dz = unit(p.x - m.x, p.z - m.z)
             distance = math.hypot(p.x - m.x, p.z - m.z)
-            # Rangers keep their distance, hunters close in and flankers come from the side.
+            # Rangers keep their distance, hunters close in, and flankers come from the side.
             desired = 310 if m.role == "ranger" else 90
             approach = clamp((distance - desired) / 100, -1, 1)
             side = (1 if m.uid % 2 else -1) * (0.8 if m.role == "flanker" else 0.15)

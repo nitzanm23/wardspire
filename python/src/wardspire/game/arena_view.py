@@ -27,7 +27,7 @@ from .assets import Assets
 from .effects import STYLE_COLORS, Particles
 from .ui import DANGER, ENERGY, GOLD, HEALTH, INK, MUTED, NIGHT, TEAL, Color, Painter, mix
 
-# The fixed camera: its height above the floor, its downward tilt, its lens and its place.
+# The fixed camera: its height above the floor, its downward tilt, its lens, and its place.
 CAMERA_HEIGHT = 1300.0
 PITCH = 0.88
 FOCAL = 760.0
@@ -39,7 +39,7 @@ SIZE = {"hero": 1.6, "warden": 2.05, "helper": 1.55}
 
 
 def project(x: float, z: float, h: float = 0) -> tuple[float, float, float]:
-    """A point of the arena on the screen: x, y and the scale at its depth."""
+    """A point of the arena on the screen: x, y, and the scale at its depth."""
     dy, dz = h - CAMERA_HEIGHT, z - CAMERA_Z
     depth = -SIN * dy + COS * dz
     scale = FOCAL / max(80.0, depth)
@@ -100,7 +100,7 @@ class ArenaView:
 
     # --- Built once per fight ---
     def prepare(self, warden: int) -> None:
-        """Draw the floor, the edges and the pillars of a warden's arena."""
+        """Draw the floor, the edges, and the pillars of a warden's arena."""
         if warden == self.warden and self.stage is not None:
             return
         self.warden = warden

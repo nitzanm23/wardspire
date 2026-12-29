@@ -2,7 +2,7 @@
  * WardSpire: the page menu on narrow screens.
  *
  * On narrow screens the section links fold behind a Menu button. The button says whether the
- * menu is open, and Escape, a click outside or picking a link closes it. The CSS folds the links
+ * menu is open, and Escape, a click outside, or picking a link closes it. The CSS folds the links
  * only when scripting is on, so without JavaScript the button stays hidden and the links wrap
  * onto their own row under the header.
  */

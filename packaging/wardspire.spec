@@ -5,7 +5,7 @@
 #     pyinstaller packaging/wardspire.spec
 #
 # It makes dist/WardSpire/ (Windows, a folder with WardSpire.exe) or dist/WardSpire.app (macOS).
-# The game's art, sounds and fonts are data files, so they are collected here: PyInstaller only
+# The game's art, sounds, and fonts are data files, so they are collected here: PyInstaller only
 # follows Python imports. The release workflow then runs the build with --self-test, which plays
 # through the real screens and fails if any file is missing.
 

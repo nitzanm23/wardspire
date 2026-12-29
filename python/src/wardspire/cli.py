@@ -4,7 +4,7 @@
 warden or play a whole run, printing what happened. It is the quickest way to see the rules
 at work, and to check a balance change before playing it:
 
-    wardspire-bot cast                      the heroes, the realms and their wardens
+    wardspire-bot cast                      the heroes, the realms, and their wardens
     wardspire-bot tower --seed 42           the first floors of a tower
     wardspire-bot trial rook rimeforge      the bot as Rook against the Rimeforge Titan
     wardspire-bot trials zephyr             Zephyr against every warden

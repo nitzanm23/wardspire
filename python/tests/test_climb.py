@@ -1,4 +1,4 @@
-"""Climb tests. The combo, landings, walls, pickups and the tower's reachability."""
+"""Climb tests. The combo, landings, walls, pickups, and the tower's reachability."""
 
 from __future__ import annotations
 

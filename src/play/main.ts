@@ -1,7 +1,7 @@
 /**
  * WardSpire: starts the Python game on the page.
  *
- * As soon as the page opens, it downloads Python, pygame and the game into the browser's cache,
+ * As soon as the page opens, it downloads Python, pygame, and the game into the browser's cache,
  * without running them, and the first bar fills. Pressing Enter the spire starts them, with a
  * second bar: Pyodide loads from that cache, the game's zip is unpacked into Pyodide's file
  * system, and the game takes over the canvas. Python runs only after the click, which also

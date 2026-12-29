@@ -1,4 +1,4 @@
-"""The look of every screen. Colors, type, panels, bars and buttons.
+"""The look of every screen. Colors, type, panels, bars, and buttons.
 
 Screens describe what to show and the painter draws it the same way everywhere. Rendered
 text and panels are cached, because drawing the same words every frame is the most expensive
@@ -70,7 +70,7 @@ def mix(a: Color, b: Color, t: float) -> Color:
 
 
 class Painter:
-    """Draws text, panels, bars and buttons in the game's style."""
+    """Draws text, panels, bars, and buttons in the game's style."""
 
     def __init__(self, assets: Assets) -> None:
         self.assets = assets

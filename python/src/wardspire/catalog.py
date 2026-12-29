@@ -1,4 +1,4 @@
-"""Who is in the game. Heroes, realms with their wardens, helpers and relics.
+"""Who is in the game. Heroes, realms with their wardens, helpers, and relics.
 
 This module is only data, frozen so nothing can change it during a run. The simulation reads
 the numbers (damage, cooldowns, attack patterns) and the screens read the names and colors.
@@ -117,7 +117,7 @@ class Warden:
 
 @dataclass(frozen=True)
 class Realm:
-    """A realm of 25 floors: its name, color, line and the warden at its gate."""
+    """A realm of 25 floors: its name, color, line, and the warden at its gate."""
 
     name: str
     color: Color

@@ -14,7 +14,7 @@ export type Stage =
 
 /**
  * Two bars, one after the other. The first fills as the files download, and stays full
- * until the player presses Enter the spire. The second fills as Python, pygame and the game
+ * until the player presses Enter the spire. The second fills as Python, pygame, and the game
  * start, and the game appears once it is full.
  */
 const STAGES: Record<Stage, { from: number; to: number }> = {

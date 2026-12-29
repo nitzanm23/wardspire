@@ -261,7 +261,7 @@ class ClimbView:
 
     # --- HUD ---
     def hud(self, screen: pygame.Surface, run: Expedition, best: int) -> None:
-        """Draw the climb's score, progress, combo and the hero's meters."""
+        """Draw the climb's score, progress, combo, and the hero's meters."""
         paint = self.paint
         realm = REALMS[run.realm_index]
         accent = realm.color

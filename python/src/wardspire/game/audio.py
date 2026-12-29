@@ -117,7 +117,7 @@ class Audio:
         self.speaker.sound(name, self.settings.volume * LEVELS.get(name, 0.75))
 
     def music(self, scene: str) -> None:
-        """Play a scene's music: menu, climb, combat or reward. The same scene keeps playing."""
+        """Play a scene's music: menu, climb, combat, or reward. The same scene keeps playing."""
         if scene == self.scene:
             return
         self.scene = scene

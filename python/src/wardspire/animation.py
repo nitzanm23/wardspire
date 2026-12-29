@@ -1,7 +1,7 @@
 """Which drawing of a character to show, and when an attack lets go.
 
-Every character has one sheet of 8 columns and 6 rows. Rows 0, 1 and 2 are the front, back and
-side views of moving, and rows 3, 4 and 5 the same three views of fighting. The left view is
+Every character has one sheet of 8 columns and 6 rows. Rows 0, 1, and 2 are the front, back, and
+side views of moving, and rows 3, 4, and 5 the same three views of fighting. The left view is
 the right view flipped. The columns hold the poses:
 
     column    moving rows          fighting rows
@@ -52,10 +52,10 @@ def facing(dx: float, dz: float, previous: Direction = "south") -> Direction:
 def cell(
     clip: str, direction: Direction, time: float = 0, progress: float | None = None
 ) -> tuple[int, int, bool]:
-    """The row, the column and whether to flip, for a clip at a time or at an action's progress.
+    """The row, the column, and whether to flip, for a clip at a time or at an action's progress.
 
     Looping clips pick their frame from the time. Attacks pass their progress from 0 to 1, so
-    the windup, release and recovery poses follow the ActionClock.
+    the windup, release, and recovery poses follow the ActionClock.
     """
     fighting, frames, fps = CLIPS[clip]
     if progress is not None:

@@ -1,6 +1,6 @@
 """Settings and records, and how they are saved.
 
-Both are plain dataclasses turned into JSON. Reading never fails: a missing, damaged or older
+Both are plain dataclasses turned into JSON. Reading never fails: a missing, damaged, or older
 value falls back to its default one field at a time, so one bad field can't erase the rest.
 Where the text is kept is up to a `Store`. The desktop game keeps files in the user's data
 folder and the web game keeps localStorage entries, under keys such as `wardspire:records:v1`.
@@ -137,7 +137,7 @@ def data_folder() -> Path:
 
 @dataclass
 class Settings:
-    """The player's choices: sound, motion, keys and language."""
+    """The player's choices: sound, motion, keys, and language."""
 
     volume: float = 0.8
     music: float = 0.6

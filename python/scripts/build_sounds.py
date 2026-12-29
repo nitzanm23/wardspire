@@ -1,16 +1,16 @@
 """Compose every sound effect and the four music loops, from code.
 
 Nothing is recorded or sampled: each sound is built from oscillators, noise, envelopes and
-filters, so the whole soundtrack is original, small and can be changed here and rebuilt.
+filters, so the whole soundtrack is original, small, and can be changed here and rebuilt.
 The same seed always gives the same files.
 
 - Effects are short and mono. Hits have a body (a falling sine) and a crack (filtered noise).
   Magic has bells (FM synthesis) and shimmer. Menus have soft wooden ticks and chimes.
 - Music is written as chord progressions and patterns on a step grid, played by a few
-  instruments (pads, plucks, bass, bells and drums), with reverb. Each loop's reverb tail is
+  instruments (pads, plucks, bass, bells, and drums), with reverb. Each loop's reverb tail is
   folded back onto its start, so the loop repeats with no seam.
 
-Run it from the python folder (needs numpy, scipy and ffmpeg):
+Run it from the python folder (needs numpy, scipy, and ffmpeg):
     python scripts/build_sounds.py
 """
 
@@ -526,7 +526,7 @@ class Song:
 
 
 def song_menu() -> Wave:
-    """The title and the menus: slow, open and a little mysterious."""
+    """The title and the menus: slow, open, and a little mysterious."""
     song = Song(72, 8)
     progression = ["Dm9", "Bbmaj7", "Fmaj7", "C6"] * 2
     melody = {
@@ -556,7 +556,7 @@ def song_menu() -> Wave:
 
 
 def song_climb() -> Wave:
-    """The climb: bright, driving and hopeful."""
+    """The climb: bright, driving, and hopeful."""
     song = Song(126, 16)
     progression = ["Am", "F", "C", "G"] * 4
     for bar, name in enumerate(progression):
@@ -586,7 +586,7 @@ def song_climb() -> Wave:
 
 
 def song_combat() -> Wave:
-    """A warden fight: dark, fast and heavy."""
+    """A warden fight: dark, fast, and heavy."""
     song = Song(140, 16)
     progression = ["Dm", "Bb", "Gm", "A"] * 4
     for bar, name in enumerate(progression):

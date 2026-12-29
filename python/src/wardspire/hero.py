@@ -1,4 +1,4 @@
-"""The hero's health, energy and relics for one run.
+"""The hero's health, energy, and relics for one run.
 
 Every stat has a cap, so a long run can't grow without limit.
 """
@@ -12,7 +12,7 @@ from .catalog import RELIC_KEYS
 
 @dataclass
 class HeroState:
-    """Health, energy, shield and the relics found so far."""
+    """Health, energy, shield, and the relics found so far."""
 
     health: float = 100
     max_health: float = 100

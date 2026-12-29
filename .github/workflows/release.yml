@@ -64,7 +64,7 @@ jobs:
         run: pyinstaller --noconfirm packaging/wardspire.spec
 
       # Plays a climb and a warden fight with the bot through the real screens, off screen.
-      # Fails if the build is missing a file, such as a picture, a sound or a font.
+      # Fails if the build is missing a file, such as a picture, a sound, or a font.
       - name: Self-test the app (macOS)
         if: runner.os == 'macOS'
         run: dist/WardSpire.app/Contents/MacOS/WardSpire --self-test

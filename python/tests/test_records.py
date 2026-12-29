@@ -1,4 +1,4 @@
-"""Settings and records tests. Defaults, damaged saves, key binding and results."""
+"""Settings and records tests. Defaults, damaged saves, key binding, and results."""
 
 from __future__ import annotations
 

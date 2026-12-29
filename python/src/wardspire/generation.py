@@ -1,7 +1,7 @@
 """The tower, one floor at a time, always reachable.
 
 Floors come in groups of six, each group with its own pattern: a sweep across the tower, a
-switchback, rising terraces or a scatter. They get narrower and farther apart as the climb goes
+switchback, rising terraces, or a scatter. They get narrower and farther apart as the climb goes
 on. Every 25th floor is a wide gate where a warden waits.
 
 Each new floor is placed within reach of the one below for a jump from standing still, with a

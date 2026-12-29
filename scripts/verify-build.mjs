@@ -3,7 +3,7 @@
  *
  * Runs after "vite build" (npm run build) and fails the build if dist/ is missing a page (the
  * product page in English and Hebrew, and the game), the brand files, icons, screenshots,
- * fonts, the manifest or sitemap, the Pyodide runtime, pygame, the packed game or the wardens'
+ * fonts, the manifest or sitemap, the Pyodide runtime, pygame, the packed game, or the wardens'
  * art, or if Python ended up in the product page's download.
  */
 
@@ -72,7 +72,7 @@ for (const page of ["index.html", "he/index.html", "play/index.html"]) {
   );
 }
 
-// --- Python: Pyodide, pygame and the game, served by the site itself ---
+// --- Python: Pyodide, pygame, and the game, served by the site itself ---
 const lock = JSON.parse(
   readFileSync("dist/python/pyodide/pyodide-lock.json", "utf8"),
 );

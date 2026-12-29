@@ -1,10 +1,10 @@
 """The catalog's names and lines in Hebrew.
 
 Keyed by the English text in catalog.py, items.py and climb.py, so the catalog keeps one list
-of heroes, realms, wardens and relics with their numbers. A test checks that every name and line
+of heroes, realms, wardens, and relics with their numbers. A test checks that every name and line
 the screens show has its Hebrew here, and that nothing here is left over.
 
-The heroes' names are written out in Hebrew letters. The wardens, realms and relics are
+The heroes' names are written out in Hebrew letters. The wardens, realms, and relics are
 translated, so a Hebrew player reads what they are.
 """
 
@@ -79,7 +79,7 @@ NAMES: dict[str, str] = {
     "One leap ahead of time": "קפיצה אחת לפני הזמן",
     "Aurora Summit": "פסגת הזוהר",
     "Meet the dawn above the clouds": "פגשו את השחר מעל העננים",
-    # --- Wardens: name, epithet and the warning before their attack ---
+    # --- Wardens: name, epithet, and the warning before their attack ---
     "Rimeforge Titan": "טיטאן כור הכפור",
     "Heart of the frozen engine": "לבו של המנוע הקפוא",
     "Frost pulse: jump over the ring": "פעימת כפור: קפצו מעל הטבעת",

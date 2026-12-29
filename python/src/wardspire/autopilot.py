@@ -1,7 +1,7 @@
 """A bot that plays the game through the same inputs as a player.
 
-It never edits health, positions, scores or the tower: it only presses left, right, jump,
-attack, special and dash. The tests use it to show that every hero can beat every warden, that
+It never edits health, positions, scores, or the tower: it only presses left, right, jump,
+attack, special, and dash. The tests use it to show that every hero can beat every warden, that
 the tower can be climbed for thousands of floors, and that whole runs work from start to end.
 The desktop self-test and the screenshot tool use it too.
 
@@ -22,7 +22,7 @@ from .climb import Climb, Player
 from .config import ACCELERATION, AIR_ACCELERATION, PLAYER_WIDTH, STEP, WARDENS
 from .expedition import Expedition
 
-# One step's input: direction, jump, attack, special, dash and depth (W is -1, S is +1).
+# One step's input: direction, jump, attack, special, dash, and depth (W is -1, S is +1).
 Controls = tuple[int, bool, bool, bool, bool, int]
 ClimbInput = tuple[int, bool]
 # Run-ups to try before a jump, in steps.

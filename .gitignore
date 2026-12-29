@@ -33,7 +33,7 @@ __pycache__/
 .ruff_cache/
 build/
 
-# Built by scripts/prepare-python.mjs: Pyodide, pygame and the packed game
+# Built by scripts/prepare-python.mjs: Pyodide, pygame, and the packed game
 public/python/
 
 # Built by PyInstaller and the installer scripts

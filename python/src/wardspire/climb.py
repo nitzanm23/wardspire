@@ -1,6 +1,6 @@
 """The climb, step by step, with no screen attached.
 
-The climber runs, jumps and lands on floors while the view rises on its own, faster as the
+The climber runs, jumps, and lands on floors while the view rises on its own, faster as the
 climb goes on. Falling below the view ends the run. Speed matters: a running jump goes higher,
 and landing two or more floors up in a row builds the combo.
 
@@ -71,7 +71,7 @@ GOALS = (
 
 @dataclass
 class Climb:
-    """One climb up the tower: the floors, the climber, the combo and the score."""
+    """One climb up the tower: the floors, the climber, the combo, and the score."""
 
     seed: int | None = None
     events: list[str] = field(default_factory=list)

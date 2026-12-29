@@ -30,7 +30,7 @@ export function platformOf(userAgent: string, touchPoints = 0): Platform {
 }
 
 /**
- * The installer, button label and note for a platform, in the page's language, or null when
+ * The installer, button label, and note for a platform, in the page's language, or null when
  * there is none.
  */
 export function downloadFor(

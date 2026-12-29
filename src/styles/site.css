@@ -555,7 +555,7 @@
   }
 }
 
-/* The links fold into the Menu button where the five links, the language link and Play now stop
+/* The links fold into the Menu button where the five links, the language link, and Play now stop
    fitting on one line beside the logo. Hebrew needs more room than English, so its width sets
    this one breakpoint for both pages. Keep in step with src/site/main.ts. */
 @media (max-width: 985px) {

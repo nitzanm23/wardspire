@@ -7,7 +7,7 @@ left: Hebrew runs are reversed, Latin words and numbers inside them stay left to
 spaces and punctuation between take the direction around them, and brackets turn to face the
 right way. "קומה 131 · 7" keeps its numbers apart, while "Pip, Rook" stays one English run.
 
-This covers what the game writes: Hebrew sentences with names, numbers, keys and notation in
+This covers what the game writes: Hebrew sentences with names, numbers, keys, and notation in
 them, on one line and at one level. Hebrew needs no shaping, since its letters don't join. A
 line with no Hebrew comes back as it is.
 

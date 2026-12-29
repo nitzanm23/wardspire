@@ -95,7 +95,7 @@ jobs:
         run: npm run check
 
       # Builds dist/ and runs scripts/verify-build.mjs, which fails if the pages, brand assets,
-      # screenshots, manifest, Pyodide, pygame or the packed game are missing, or if Python
+      # screenshots, manifest, Pyodide, pygame, or the packed game are missing, or if Python
       # ended up in the product page's download.
       - name: Build the website
         run: npm run build

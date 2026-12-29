@@ -36,7 +36,7 @@ STYLE_COLORS: dict[str, Color] = {
 
 @dataclass
 class Particle:
-    """A dot that moves, slows, falls a little and fades."""
+    """A dot that moves, slows, falls a little, and fades."""
 
     x: float
     y: float

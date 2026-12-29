@@ -1,4 +1,4 @@
-"""The menus. Title, hero choice, trials, relics, results, settings and the guide.
+"""The menus. Title, hero choice, trials, relics, results, settings, and the guide.
 
 Each screen draws itself from the app's state and records its buttons with the painter. The
 app moves the focus between those buttons with the arrow keys, by their place on the screen,
@@ -105,7 +105,7 @@ class Screens:
 
     # --- Title ---
     def title(self, screen: pygame.Surface, app: App) -> None:
-        """The first screen: the cover, the name and the main menu."""
+        """The first screen: the cover, the name, and the main menu."""
         paint = self.paint
         self.backdrop(screen, app, "left")
         mark(screen, (paint.at(100), 112), 88)
@@ -461,7 +461,7 @@ class Screens:
 
     # --- Settings ---
     def settings(self, screen: pygame.Surface, app: App) -> None:
-        """Sound, motion, keys and language."""
+        """Sound, motion, keys, and language."""
         paint = self.paint
         s = app.settings
         self.backdrop(screen, app)

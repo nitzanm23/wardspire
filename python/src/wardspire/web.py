@@ -1,6 +1,6 @@
 """The web game, run by Pyodide on the page's canvas.
 
-The page loads Python, pygame and this package, then calls `start(base)`. Saves go to the
+The page loads Python, pygame, and this package, then calls `start(base)`. Saves go to the
 browser's localStorage. The wardens' art, the largest files, is not in the first download:
 a background task fetches it one warden at a time, the next warden needed first, while the
 player is still on the title screen or climbing. If a fight starts before its warden arrived,
@@ -163,7 +163,7 @@ class WebHost(Host):
         return self.web_speaker
 
     def language(self) -> Language:
-        """The language the page chose, from its address, a pick or the browser."""
+        """The language the page chose, from its address, a pick, or the browser."""
         return self.lang
 
     def asked_language(self) -> Language | None:

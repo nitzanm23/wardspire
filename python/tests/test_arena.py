@@ -1,4 +1,4 @@
-"""Fight tests. Warnings, collisions in depth, Slips, specials, phases and fairness."""
+"""Fight tests. Warnings, collisions in depth, Slips, specials, phases, and fairness."""
 
 from __future__ import annotations
 

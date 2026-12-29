@@ -152,7 +152,7 @@ class Assets:
         scale: float = 1.0,
         flash: bool = False,
     ) -> pygame.Surface:
-        """One frame of an animation clip, facing a direction, scaled and maybe flashing.
+        """One frame of an animation clip, facing a direction, scaled, and maybe flashing.
 
         Its feet are at the bottom center, so it is drawn with its midbottom on the ground.
         """
