@@ -80,7 +80,7 @@ def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="wardspire-bot", description=__doc__.splitlines()[0])
     parser.add_argument("--version", action="version", version=f"WardSpire {__version__}")
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("cast", help="the heroes, the realms and their wardens")
+    commands.add_parser("cast", help="the heroes, the realms, and their wardens")
     tower_parser = commands.add_parser("tower", help="the floors a seed makes")
     tower_parser.add_argument("--seed", type=int, default=42)
     tower_parser.add_argument("--floors", type=int, default=FLOORS_PER_WARDEN)

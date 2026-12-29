@@ -88,4 +88,4 @@ writeFileSync(
   "public/python/sizes.json",
   JSON.stringify(sizes, null, 2) + "\n",
 );
-console.log("Python, pygame and the game are ready in public/python/");
+console.log("Python, pygame, and the game are ready in public/python/");

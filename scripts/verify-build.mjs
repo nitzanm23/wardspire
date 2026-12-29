@@ -133,5 +133,5 @@ for (const font of [
   );
 
 console.log(
-  "Build verified: pages, assets, screenshots, fonts, Pyodide, pygame, the packed game and the wardens' art.",
+  "Build verified: pages, assets, screenshots, fonts, Pyodide, pygame, the packed game, and the wardens' art.",
 );
