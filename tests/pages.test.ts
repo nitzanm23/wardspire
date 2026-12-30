@@ -38,7 +38,7 @@ describe.each(Object.entries(pages))("the %s page", (_, { file, url }) => {
     expect(meta("og:title")).toBe(page.title);
   });
 
-  it("has its description, author, theme color and canonical address", () => {
+  it("has its description, author, theme color, and canonical address", () => {
     expect(meta("description")?.length).toBeGreaterThan(80);
     expect(meta("author")).toBe("NM Dev · Nitzan Mizrachi");
     expect(meta("theme-color")).toBe("#0b1026");
@@ -157,7 +157,7 @@ describe("the site files", () => {
   const visible = (folder: string) =>
     readdirSync(folder).filter((name) => !name.startsWith("."));
 
-  it("include the brand files, icons and screenshots the pages use", () => {
+  it("include the brand files, icons, and screenshots the pages use", () => {
     expect(visible("public/brand").sort()).toEqual([
       "logo-light.svg",
       "logo.svg",
@@ -194,7 +194,7 @@ describe("the site files", () => {
 });
 
 describe("the version", () => {
-  it("is the same in the Python package, its pyproject and package.json", () => {
+  it("is the same in the Python package, its pyproject, and package.json", () => {
     const pyproject = /^version = "(.+)"$/m.exec(
       readFileSync("python/pyproject.toml", "utf8"),
     );

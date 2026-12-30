@@ -1,4 +1,4 @@
-"""Screenshots, the README's GIF and the website's pictures, from the real game.
+"""Screenshots, the README's GIF, and the website's pictures, from the real game.
 
 Every picture is drawn by the game itself, off screen, while the bot plays fixed runs, so the
 pictures always match the current game. Run it from the python folder:
